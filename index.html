@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<!--
+  CV Maker Soomaali — bogga soo dejinta (GitHub Pages)
+  ======================================================
+  TODO (ka hor inta aan la daabicin, beddel labadan):
+    1. USERNAME  -> GitHub username-kaaga
+    2. REPO      -> magaca repository-ga website-ka
+  Waxay ku jiraan saddex meelood:
+    - DOWNLOAD_URL / GITHUB_USER / GITHUB_REPO (script-ka hoose)
+    - badhamada "Soo dejiso" (href)
+  Release-ka waa inuu jiraa: tag "v1.3", fayl "CV-MAKER-SOM-v1.3.apk"
+-->
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV Maker Soomaali — Samee CV qurux badan, si fudud</title>
+<meta name="description" content="CV Maker Soomaali: samee CV xirfad leh telefoonkaaga, Af-Soomaali lagu hagayo. 16 template, warqad codsi, PDF nadiif ah, offline, bilaash.">
+<meta name="theme-color" content="#0b6e4f">
+<style>
+  :root{
+    --green:#0b6e4f; --green2:#12a150; --teal:#0e8a7b;
+    --ink:#14201b; --muted:#5a6b63; --bg:#f4f8f6; --card:#ffffff;
+    --line:#e2ece7; --radius:20px;
+    --shadow:0 10px 30px rgba(11,110,79,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:linear-gradient(120deg,var(--green),var(--teal));
+    color:#fff; box-shadow:0 4px 18px rgba(11,110,79,.25);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.15rem;letter-spacing:.2px}
+  .logo-mark{
+    width:42px;height:42px;border-radius:12px;background:#fff;color:var(--green);
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;
+    box-shadow:0 4px 12px rgba(0,0,0,.18);
+  }
+  .logo small{display:block;font-weight:500;font-size:.72rem;opacity:.85;letter-spacing:.4px}
+  .nav-links{display:none;gap:26px;font-weight:600;font-size:.95rem}
+  .nav-links a{opacity:.92}
+  .nav-links a:hover{opacity:1;text-decoration:underline}
+  @media(min-width:720px){.nav-links{display:flex}}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(700px 380px at 85% -10%, rgba(18,161,80,.35), transparent 60%),
+      radial-gradient(600px 340px at -10% 110%, rgba(14,138,123,.30), transparent 60%),
+      linear-gradient(135deg,#084c36, var(--green) 55%, var(--teal));
+    color:#fff; padding:56px 0 64px; overflow:hidden;
+  }
+  .hero-grid{display:grid;gap:44px;align-items:center}
+  @media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr}}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+    padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600;
+  }
+  .hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin:18px 0 14px;font-weight:900;letter-spacing:-.5px}
+  .hero p.lead{font-size:1.08rem;opacity:.94;max-width:34em}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}
+  .pill{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);
+    padding:5px 13px;border-radius:999px;font-size:.83rem;font-weight:600}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.02rem;
+    padding:15px 28px;border-radius:16px;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-download{background:#fff;color:var(--green);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+  .btn-download:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(0,0,0,.3)}
+  .btn-ghost{border:2px solid rgba(255,255,255,.55);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .meta{margin-top:16px;font-size:.92rem;opacity:.92}
+  .counter{margin-top:8px;font-size:.95rem;font-weight:700}
+  .counter[hidden]{display:none}
+
+  /* ---------- Phone mock (pure CSS) ---------- */
+  .phone-zone{display:flex;justify-content:center;position:relative}
+  .phone{
+    width:min(300px,80vw);aspect-ratio:9/19;background:#0d1512;border-radius:38px;
+    padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(2deg);
+  }
+  .phone-screen{background:#f7faf8;border-radius:28px;height:100%;overflow:hidden;display:flex;flex-direction:column}
+  .ph-head{background:linear-gradient(120deg,var(--green),var(--teal));color:#fff;padding:16px 16px 14px}
+  .ph-head .t{font-weight:800;font-size:.95rem}
+  .ph-head .s{font-size:.68rem;opacity:.88}
+  .ph-body{padding:14px;flex:1}
+  .cv-card{background:#fff;border-radius:14px;box-shadow:0 6px 18px rgba(11,110,79,.12);padding:14px}
+  .cv-name{font-weight:900;font-size:1rem;color:var(--ink)}
+  .cv-role{color:var(--green2);font-weight:700;font-size:.75rem;margin-bottom:8px}
+  .cv-sec{font-size:.62rem;font-weight:800;letter-spacing:1.2px;color:var(--green);
+    border-bottom:2px solid var(--green2);padding-bottom:3px;margin:10px 0 6px}
+  .line{height:7px;border-radius:4px;background:#dfe9e3;margin:5px 0}
+  .line.w90{width:90%}.line.w75{width:75%}.line.w60{width:60%}.line.w45{width:45%}
+  .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+  .chip{font-size:.6rem;font-weight:700;background:#e6f4ec;color:var(--green);
+    padding:3px 8px;border-radius:999px}
+  .tpl-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:14px}
+  .tpl{aspect-ratio:3/4;border-radius:8px;background:#fff;border:2px solid var(--line);position:relative;overflow:hidden}
+  .tpl::before{content:"";position:absolute;left:0;right:0;top:0;height:26%}
+  .tpl.a::before{background:var(--green)} .tpl.b::before{background:#1d4ed8}
+  .tpl.c::before{background:#b45309} .tpl.d::before{background:#6d28d9}
+  .tpl.sel{border-color:var(--green2);box-shadow:0 0 0 2px rgba(18,161,80,.35)}
+  .tpl .new{position:absolute;top:3px;right:3px;background:#f97316;color:#fff;
+    font-size:.5rem;font-weight:900;padding:1px 5px;border-radius:6px}
+  .ph-nav{display:flex;justify-content:space-around;padding:10px 6px;border-top:1px solid var(--line);
+    font-size:.6rem;font-weight:700;color:var(--muted);background:#fff}
+  .ph-nav .on{color:var(--green);background:#e6f4ec;padding:3px 10px;border-radius:999px}
+  .float-badge{
+    position:absolute;background:#fff;color:var(--ink);border-radius:14px;
+    box-shadow:0 14px 30px rgba(0,0,0,.22);padding:10px 14px;font-size:.8rem;font-weight:800;
+  }
+  .fb1{top:6%;left:0;transform:rotate(-4deg)}
+  .fb2{bottom:8%;right:0;transform:rotate(3deg)}
+  .float-badge span{color:var(--green2)}
+
+  /* ---------- Sections ---------- */
+  section{padding:64px 0 8px}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 36px}
+  .sec-head h2{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:900;letter-spacing:-.4px}
+  .sec-head p{color:var(--muted);margin-top:8px}
+  .grid{display:grid;gap:18px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);transition:transform .15s ease;
+  }
+  .card:hover{transform:translateY(-3px)}
+  .icon{
+    width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+    font-size:1.5rem;background:linear-gradient(135deg,#e6f4ec,#d3ecdd);margin-bottom:14px;
+  }
+  .card h3{font-size:1.08rem;font-weight:800;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.95rem}
+
+  /* ---------- Steps ---------- */
+  .steps{display:grid;gap:18px;counter-reset:step}
+  @media(min-width:860px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 22px;box-shadow:var(--shadow);position:relative}
+  .step::before{
+    counter-increment:step;content:counter(step);
+    width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;
+    font-weight:900;font-size:1.1rem;margin-bottom:14px;
+  }
+  .step h3{font-weight:800;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:.94rem}
+  .note{
+    margin-top:22px;background:#fff8e6;border:1px solid #f3dfae;color:#7a5b12;
+    border-radius:16px;padding:16px 20px;font-size:.95rem;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:760px;margin:0 auto}
+  details{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px 22px;margin-bottom:12px;box-shadow:var(--shadow);
+  }
+  summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--green2);font-size:1.3rem;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin-top:10px;font-size:.96rem}
+
+  /* ---------- Feedback / CTA ---------- */
+  .cta-card{
+    background:linear-gradient(135deg,#084c36,var(--green) 60%,var(--teal));
+    color:#fff;border-radius:28px;padding:44px 28px;text-align:center;
+    box-shadow:0 24px 50px rgba(11,110,79,.3);
+  }
+  .cta-card h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:900;margin-bottom:10px}
+  .cta-card p{opacity:.93;max-width:36em;margin:0 auto 24px}
+  .fb-form{max-width:520px;margin:0 auto;text-align:left}
+  .fb-form label{display:block;font-weight:700;font-size:.92rem;margin:14px 0 6px}
+  .fb-form input,.fb-form textarea,.fb-form select{
+    width:100%;padding:13px 15px;border-radius:14px;border:none;font:inherit;font-size:.98rem;
+    background:rgba(255,255,255,.96);color:var(--ink);
+  }
+  .fb-form textarea{min-height:96px;resize:vertical}
+  .btn-wa{
+    margin-top:20px;width:100%;justify-content:center;background:#25d366;color:#08351c;
+    border:none;cursor:pointer;font:inherit;
+  }
+  .btn-wa:hover{transform:translateY(-2px)}
+  .fb-hint{font-size:.85rem;opacity:.88;margin-top:12px;text-align:center}
+
+  footer{margin-top:72px;background:#0c1f17;color:#cfe3d8;padding:40px 0 30px}
+  .foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+  .foot .logo{color:#fff}
+  footer p{font-size:.9rem;opacity:.85}
+  footer a{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="logo-mark">CV</span>
+      <span>CV Maker Soomaali<small>Samee CV-gaaga telefoonkaaga</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Astaamaha</a>
+      <a href="#install">Rakibidda</a>
+      <a href="#faq">Su'aalaha</a>
+      <a href="#feedback">Aragtidaada</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">📱 Android Application · Bilaash</span>
+        <h1>Samee CV qurux badan, si fudud.</h1>
+        <p class="lead">
+          CV Maker Soomaali wuxuu ku hagayaa Af-Soomaali tallaabo tallaabo,
+          wuxuuna kuu sameeyaa CV xirfad leh oo PDF nadiif ah — telefoonkaaga
+          oo keliya, internet la'aan.
+        </p>
+        <div class="pills">
+          <span class="pill">16 template</span>
+          <span class="pill">CV Af-Soomaali buuxa</span>
+          <span class="pill">Warqad codsi</span>
+          <span class="pill">Offline</span>
+          <span class="pill">PDF nadiif ah</span>
+        </div>
+        <div class="cta-row">
+          <!-- TODO: USERNAME iyo REPO beddel -->
+          <a class="btn btn-download" id="downloadBtn"
+             href="https://github.com/cvmaker-soomaali/cvmaker-soomaali.github.io/releases/download/v1.3/CV-MAKER-SOM-v1.3.apk">
+            ⬇️ Soo dejiso APK-ga
+          </a>
+          <a class="btn btn-ghost" href="#features">Astaamaha eeg</a>
+        </div>
+        <p class="meta">Nooca <strong>1.3</strong> · Android · Bilaash · ~101 KB</p>
+        <p class="counter" id="downloadCounter" hidden></p>
+      </div>
+
+      <div class="phone-zone" aria-hidden="true">
+        <div class="float-badge fb1">📄 PDF <span>nadiif ah</span></div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="ph-head">
+              <div class="t">CV Maker Soomaali</div>
+              <div class="s">Dooro template-kaaga</div>
+            </div>
+            <div class="ph-body">
+              <div class="cv-card">
+                <div class="cv-name">Faadumo Cali</div>
+                <div class="cv-role">Macallin · Muqdisho</div>
+                <div class="cv-sec">SOO KOOBID</div>
+                <div class="line w90"></div><div class="line w75"></div>
+                <div class="cv-sec">KHIBRADDA SHAQADA</div>
+                <div class="line w90"></div><div class="line w60"></div><div class="line w75"></div>
+                <div class="cv-sec">XIRFADAHA</div>
+                <div class="chips"><span class="chip">Ingiriisi</span><span class="chip">Computer</span><span class="chip">Hoggaamin</span></div>
+              </div>
+              <div class="tpl-row">
+                <div class="tpl a sel"></div>
+                <div class="tpl b"><span class="new">NEW</span></div>
+                <div class="tpl c"><span class="new">NEW</span></div>
+                <div class="tpl d"></div>
+              </div>
+            </div>
+            <div class="ph-nav">
+              <span class="on">Guriga</span><span>CV-gayga</span><span>Warqad</span><span>Settings</span>
+            </div>
+          </div>
+        </div>
+        <div class="float-badge fb2">🌙 Dark / Light</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Maxaad ka helaysaa?</h2>
+        <p>Wax kasta oo aad u baahan tahay si aad CV-gaaga u diyaariso oo shaqo u codsato — hal app gudaheed.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">🎨</div>
+          <h3>16 template oo xirfad leh</h3>
+          <p>Template-yo kala duwan shaqo kasta: NGO, dowladda, caafimaad, macallin, farsamo, ganacsi iyo kuwo kale — midabkaagana waad dooranaysaa.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🇸🇴</div>
+          <h3>CV Af-Soomaali buuxa</h3>
+          <p>Luqadda CV-ga waad dooranaysaa: Af-Soomaali ama Ingiriisi. Cinwaannada oo dhan luqadda aad dooratay ayay noqonayaan, hagitaankuna waa Soomaali.</p>
+        </div>
+        <div class="card">
+          <div class="icon">✉️</div>
+          <h3>Warqad codsi diyaar ah</h3>
+          <p>Warqad codsi shaqo oo Soomaali ama Ingiriisi ah, jumladaha diyaarka ahna waad taabanaysaa oo waa lagu darayaa — kadib waad tafatiri kartaa.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📄</div>
+          <h3>Bogagga adigaa maamula</h3>
+          <p>Dooro inta bog ee CV-gaagu noqonayo (1–3). Badhamada <strong>“Ku soo koob”</strong> iyo <strong>“Buuxi bogagga”</strong> ayaa xogtaada bogagga ku habaynaya.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🌙</div>
+          <h3>Dark / Light iyo midab</h3>
+          <p>Settings-ka ka beddel midabka app-ka, una beddel dark ama light sida indhahaagu rabaan.</p>
+        </div>
+        <div class="card">
+          <div class="icon">💾</div>
+          <h3>Backup file</h3>
+          <p>CV-yadaada file ahaan u kaydsan kartaa (Google Drive ama meel kasta), telefoon cusubna waad ku soo celin kartaa. Xogtaadu ma lumayso.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📴</div>
+          <h3>Offline — internet uma baahnid</h3>
+          <p>App-ku gebi ahaanba offline ayuu shaqeeyaa. Xogtaadu telefoonkaaga oo keliya ayay ku jirtaa, cid kale ma aragto.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🖨️</div>
+          <h3>PDF nadiif ah</h3>
+          <p>CV-gaagu wuxuu noqonayaa PDF nadiif ah oo calaamad (watermark) lahayn — WhatsApp ku dir ama daabac.</p>
+        </div>
+        <div class="card">
+          <div class="icon">⭐</div>
+          <h3>Tusaalooyin diyaar ah</h3>
+          <p>4 tusaale oo diyaar ah (Macallin, NGO, Kalkaaliye, Xisaabiye) si aad u aragto sida CV fiican u egyahay ka hor intaadan bilaabin.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INSTALL ================= -->
+  <section id="install">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Sida loo rakibo</h2>
+        <p>Afar tallaabo oo fudud — hal daqiiqo gudaheed waad diyaar tahay.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Soo dejiso</h3>
+          <p>Taabo badhanka <strong>“Soo dejiso APK-ga”</strong> ee boggan kore, faylku telefoonkaaga ayuu ku soo degayaa.</p>
+        </div>
+        <div class="step">
+          <h3>Faylka taabo</h3>
+          <p>Faylka soo degay taabo (<strong>CV-MAKER-SOM-v1.3.apk</strong>) — Downloads-kaaga ayaad ka helaysaa.</p>
+        </div>
+        <div class="step">
+          <h3>Ogolow rakibidda</h3>
+          <p>Haddii telefoonku ku weydiiyo <strong>“Install unknown apps”</strong>, ogolow (Allow) — waa ogolaansho caadi ah oo app-yada website-ka laga soo dejisto.</p>
+        </div>
+        <div class="step">
+          <h3>Install taabo</h3>
+          <p><strong>Install</strong> taabo, kadib app-ka fur oo CV-gaaga samee. Guul! 🎉</p>
+        </div>
+      </div>
+      <p class="note">
+        ⚠️ <strong>Ammaan:</strong> app-ka kaliya boggan rasmiga ah ka soo dejiso.
+        CV Maker Soomaali wax ogolaansho (permission) ah ma codsado, internet-na ma isticmaalo.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Su'aalaha inta badan la isweydiiyo</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Bilaash ma yahay?</summary>
+          <p>Haa, gebi ahaanba waa bilaash. Template-yada oo dhan, warqadda codsiga iyo PDF-ka nadiifka ah — wax lacag ah laguma weydiinayo.</p>
+        </details>
+        <details>
+          <summary>Internet ma u baahan yahay?</summary>
+          <p>Maya. App-ku offline ayuu shaqeeyaa marka aad rakibto kadib. Xogtaada oo dhan telefoonkaaga ayay ku jirtaa.</p>
+        </details>
+        <details>
+          <summary>iPhone ma ku shaqeeyaa?</summary>
+          <p>Maya, hadda waa Android oo keliya. Haddii aad iPhone leedahay, qof Android leh ayaa CV-gaaga ku sameyn kara oo PDF-ka kuu soo diri kara.</p>
+        </details>
+        <details>
+          <summary>CV-gayga ma lumayaa haddii aan telefoon beddelo?</summary>
+          <p>Maya, haddii aad backup samayso. Settings-ka ka samee <strong>backup file</strong>, ku kaydi Google Drive-kaaga ama email-kaaga, telefoonka cusubna ku soo celi.</p>
+        </details>
+        <details>
+          <summary>Sideen CV-ga u dirayaa shaqo-bixiyaha?</summary>
+          <p>Markaad CV-ga dhammayso, PDF ahaan u kaydi ama si toos ah WhatsApp ugu dir qofka shaqada bixinaya.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEEDBACK ================= -->
+  <section id="feedback">
+    <div class="wrap">
+      <div class="cta-card">
+        <h2>Aragtidaada noo soo dir 💬</h2>
+        <p>App-ku ma ku caawiyay? Wax cilad ah ma aragtay? Fikrad cusub ma haysaa?
+           Fariintaadu WhatsApp ayay ku furmaysaa — adigaa riixaya Send.</p>
+        <form class="fb-form" id="feedbackForm">
+          <label for="fbName">Magacaaga (ikhtiyaari)</label>
+          <input id="fbName" type="text" placeholder="Tusaale: Axmed" autocomplete="name">
+          <label for="fbType">Nooca fariinta</label>
+          <select id="fbType">
+            <option>Aragti guud</option>
+            <option>Cilad (bug) ayaan arkay</option>
+            <option>Fikrad cusub</option>
+            <option>Caawimaad ayaan u baahanahay</option>
+          </select>
+          <label for="fbMsg">Fariintaada</label>
+          <textarea id="fbMsg" placeholder="Halkan ku qor aragtidaada..." required></textarea>
+          <button class="btn btn-wa" type="submit">💬 WhatsApp ku dir</button>
+          <p class="fb-hint">ama si toos ah noola soo xiriir:
+            <a href="https://wa.me/252687632096?text=Salaam!%20CV%20Maker%20Soomaali%20ayaan%20su%27aal%20ka%20qabaa."
+               target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">WhatsApp</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#top">
+      <span class="logo-mark">CV</span>
+      <span>CV Maker Soomaali<small style="color:#cfe3d8">Nooca 1.3 · Android</small></span>
+    </a>
+    <p>© <span id="year"></span> CV Maker Soomaali — Soomaali u sameeyay Soomaali. 🇸🇴</p>
+    <p><a href="#install">Rakibidda</a> · <a href="#faq">Su'aalaha</a> · <a href="#feedback">Nala soo xiriir</a></p>
+  </div>
+</footer>
+
+<script>
+  /* =====================================================
+     TODO: beddel labadan ka hor daabicidda
+     ===================================================== */
+  var GITHUB_USER = "cvmaker-soomaali";   // TODO: GitHub username
+  var GITHUB_REPO = "cvmaker-soomaali.github.io";       // TODO: repository name
+  var WHATSAPP_NUMBER = "252687632096";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ---- Download counter (GitHub API) ----
+     Haddii API-gu shaqayn waayo, counter-ka waa la qarinayaa —
+     waligiis "..." ma muujinayo. */
+  (function () {
+    if (GITHUB_USER === "USERNAME" || GITHUB_REPO === "REPO") return; // TODO weli lama beddelin
+    fetch("https://api.github.com/repos/" + GITHUB_USER + "/" + GITHUB_REPO + "/releases")
+      .then(function (r) { if (!r.ok) throw new Error("api"); return r.json(); })
+      .then(function (releases) {
+        var total = 0;
+        (releases || []).forEach(function (rel) {
+          (rel.assets || []).forEach(function (a) { total += a.download_count || 0; });
+        });
+        if (total > 0) {
+          var el = document.getElementById("downloadCounter");
+          el.textContent = "⬇️ " + total.toLocaleString() + " jeer ayaa la soo dejistay";
+          el.hidden = false;
+        }
+      })
+      .catch(function () { /* si aamusan u qari */ });
+  })();
+
+  /* ---- Feedback form -> WhatsApp ---- */
+  document.getElementById("feedbackForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("fbName").value.trim();
+    var type = document.getElementById("fbType").value;
+    var msg  = document.getElementById("fbMsg").value.trim();
+    if (!msg) return;
+    var text = "Salaam! CV Maker Soomaali — " + type + ".\n" + msg +
+               (name ? "\n— " + name : "");
+    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank");
+  });
+</script>
+</body>
+</html>

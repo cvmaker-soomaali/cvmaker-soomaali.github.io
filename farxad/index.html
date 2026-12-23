@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="so">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hadiyad Hibaaq 🌸</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#1e3a8a,#2563eb 45%,#db2777 130%);color:#fff;min-height:100svh;overflow:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;opacity:.5}
+.hearts span{position:absolute;bottom:-40px;animation:rise 9s linear infinite}
+@keyframes rise{to{transform:translateY(-110svh) rotate(40deg);opacity:0}}
+main{max-width:520px;margin:0 auto;padding:28px 20px 110px;min-height:100svh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.page{display:none;animation:fade .5s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.big{font-size:76px;line-height:1.1}
+h1{font-size:42px;margin:14px 0}
+h2{font-size:30px;margin:12px 0}
+p{font-size:19px;line-height:1.65;color:#e0e7ff}
+.gold{color:#fcd34d}
+.card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:22px;margin:16px 0;backdrop-filter:blur(4px)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.tile{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:16px;padding:20px 10px;font-size:34px;cursor:pointer;color:#fff}
+.tile small{display:none;font-size:15px;line-height:1.5;margin-top:8px;color:#fef3c7}
+.tile.open small{display:block}
+#heartBtn{font-size:110px;background:none;border:none;cursor:pointer;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+#compliment{min-height:64px;font-size:21px;color:#fef3c7}
+video{width:min(320px,86vw);border-radius:20px;border:4px solid #fcd34d;box-shadow:0 18px 50px rgba(0,0,0,.45);background:#000}
+nav{position:fixed;left:0;right:0;bottom:0;padding:16px 20px calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;max-width:520px;margin:0 auto}
+nav button{background:#fff;color:#1e3a8a;border:none;border-radius:999px;padding:13px 26px;font-size:17px;font-weight:700;cursor:pointer}
+nav button:disabled{opacity:.35}
+.dots{letter-spacing:5px;font-size:13px;color:#bfdbfe}
+.sig{margin-top:18px;font-size:20px;color:#fcd34d;font-weight:700}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<main>
+<section class="page on">
+<div class="big">🎁</div>
+<h1>Hibaaq 🌸</h1>
+<p>Wax yar oo gaar ah ayaan kuu diyaariyay.<br>Bog bog u soco ilaa dhammaadka —<br>yaabka ugu dambeeya waa <b class="gold">adiga</b>.</p>
+</section>
+
+<section class="page">
+<div class="big">💐</div>
+<h2>Ubaxyo adiga kuu ah</h2>
+<p>Ubax kasta oo qurux badan wuu xishoodaa<br>markuu arko dhoola-caddayntaada, Hibaaq.<br>Adigaa ka qurux badan ubax kasta.</p>
+</section>
+
+<section class="page">
+<div class="big">🌙✨</div>
+<h2>Dayax iyo xiddigo</h2>
+<div class="card"><p>Dayaxu wuu ifaa habeenkii,<br>xiddiguhuna way dhalaalaan —<br>laakiin iftiinka ugu quruxda badan<br>waa wejigaaga markaad dhoola-caddayso. 👑</p></div>
+</section>
+
+<section class="page">
+<h2>Afar amaan oo kuu qoran 💌</h2>
+<p>Mid mid u taabo si ay u furmaan</p>
+<div class="grid">
+<button class="tile" onclick="this.classList.toggle('open')">👑<small>Boqorad dhab ah ayaad tahay, Hibaaq.</small></button>
+<button class="tile" onclick="this.classList.toggle('open')">🌸<small>Quruxdaadu waa mid deggan oo qof kasta soo jiidata.</small></button>
+<button class="tile" onclick="this.classList.toggle('open')">💙<small>Midabka buluugga ah adiga ayuu kugu qurux badan yahay.</small></button>
+<button class="tile" onclick="this.classList.toggle('open')">😊<small>Dhoola-caddayntaadu waa farxadda maalintayda.</small></button>
+</div>
+</section>
+
+<section class="page">
+<div class="big">💌</div>
+<h2>Warqad kuu socota</h2>
+<div class="card"><p>Hibaaq, mararka qaar ereyadu kuma filna<br>inaan ku sheego intaad ii qiimo badan tahay.<br>Sidaas darteed hadiyaddan ayaan kuu diyaariyay —<br>si aad u ogaato inaad tahay qof gaar ah. ❤️</p></div>
+</section>
+
+<section class="page">
+<h2>Qalbiga taabo ❤️</h2>
+<button id="heartBtn" aria-label="Qalbiga taabo">❤️</button>
+<p id="compliment">Mar kasta oo aad taabato, amaan cusub ayaad helaysaa…</p>
+</section>
+
+<section class="page" id="last">
+<div class="big">👑</div>
+<h2>Yaabkii ugu dambeeyay waa adiga, Hibaaq</h2>
+<p style="margin-bottom:16px">Eeg muuqaalkaaga — qurux, degganaansho iyo dhoola-caddayn aan la ilaawi karin. Adigaa ah hadiyadda ugu quruxda badan. 🌸💙</p>
+<video id="vid" controls playsinline preload="none"></video>
+<p id="loading" style="margin-top:10px">Muuqaalka waa soo dejinayaa…</p>
+<p class="sig">— Abdu ❤️</p>
+</section>
+</main>
+
+<nav>
+<button id="back" onclick="go(-1)">← Dib</button>
+<div class="dots" id="dots"></div>
+<button id="next" onclick="go(1)">Hore →</button>
+</nav>
+
+<script>
+var pages=document.querySelectorAll('.page'),i=0,loaded=false;
+var compliments=[
+"Hibaaq, quruxdaadu waa mid aan ereyo lagu soo koobi karin. 👑",
+"Dhoola-caddayntaadu waa iftiinka maalintayda. 😊",
+"Adigaa ka qurux badan dayaxa iyo xiddigaha. 🌙",
+"Qalbigaaga wanaagsan ayaa kaa dhigay qof gaar ah. ❤️",
+"Hibaaq, waxaad tahay boqorad dhab ah. 🌸",
+"Markaan ku arko, maalintaydu way qurux badnaataa. 💙"],c=0;
+document.getElementById('heartBtn').onclick=function(){
+document.getElementById('compliment').textContent=compliments[c++%compliments.length];};
+function render(){
+pages.forEach(function(p,k){p.classList.toggle('on',k===i)});
+document.getElementById('back').disabled=i===0;
+document.getElementById('next').disabled=i===pages.length-1;
+var d='';for(var k=0;k<pages.length;k++)d+=k===i?'●':'○';
+document.getElementById('dots').textContent=d;
+if(i===pages.length-1&&!loaded){loaded=true;loadVideo();}
+window.scrollTo(0,0);}
+function go(n){i=Math.max(0,Math.min(pages.length-1,i+n));render();}
+function loadVideo(){
+fetch('muuqaal.txt').then(function(r){return r.text()}).then(function(b64){
+var bin=atob(b64.trim()),bytes=new Uint8Array(bin.length);
+for(var k=0;k<bin.length;k++)bytes[k]=bin.charCodeAt(k);
+var v=document.getElementById('vid');
+v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+document.getElementById('loading').textContent='▶️ Taabo muuqaalka si uu u ciyaaro';
+}).catch(function(){document.getElementById('loading').textContent='Muuqaalku wuu soo dejin waayay, internet-kaaga hubi.';});}
+var hearts=document.getElementById('hearts');
+for(var k=0;k<10;k++){var s=document.createElement('span');
+s.textContent=['❤️','🌸','✨'][k%3];s.style.left=(k*10+3)+'%';
+s.style.fontSize=(14+k%3*7)+'px';s.style.animationDelay=(k*0.9)+'s';hearts.appendChild(s);}
+render();
+</script>
+</body>
+</html>

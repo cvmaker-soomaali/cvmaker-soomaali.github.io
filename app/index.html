@@ -21,8 +21,8 @@ html{background:#d9e2ea}
 body.dark{background:#0e141a}
 body{margin:0;font-family:Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.12}
 /* App-like centred phone column on laptop; full width on iPhone */
-.shell{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative}
-@media(min-width:560px){.shell{box-shadow:0 0 44px rgba(10,40,60,.22)}}
+.shell{max-width:none;width:100%;margin:0;min-height:100vh;background:var(--bg);position:relative}
+
 header{position:sticky;top:0;z-index:20;color:#fff;
  background:linear-gradient(135deg,var(--brand-light) 0%,var(--brand) 52%,var(--brand-dark) 100%);
  padding:14px 12px 14px 16px;padding-top:calc(14px + env(safe-area-inset-top))}
@@ -36,7 +36,7 @@ header .sub{font-size:12.5px;color:rgba(255,255,255,.85)}
 .hbtn{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;
  padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;position:relative;overflow:hidden}
 .hbtn.gear{font-size:17px;padding:5px 12px;margin-left:8px}
-main{padding:16px 16px 118px}
+main{padding:10px 10px 118px}
 main.fade{animation:fadein .22s ease-out}
 @keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;margin:0 0 14px;
@@ -130,7 +130,7 @@ body.dark .tpl.on b{color:var(--brand-light)}
 .sw.small{width:46px;height:46px}
 .colourname{font-size:14px;color:var(--muted)}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:20}
-nav .nwrap{max-width:520px;margin:0 auto;display:flex;background:var(--card);
+nav .nwrap{max-width:none;width:100%;margin:0;display:flex;background:var(--card);
  padding:6px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(10,40,60,.14)}
 nav button{flex:1;background:none;border:0;border-radius:16px;padding:8px 4px;font-family:inherit;
  font-size:12.5px;color:var(--muted);cursor:pointer;line-height:1.3;position:relative;overflow:hidden}
@@ -227,7 +227,7 @@ html,body{overflow-x:hidden;max-width:100vw;-webkit-text-size-adjust:100%;text-s
 *{touch-action:manipulation}
 #cropCanvas{touch-action:none}
 body{position:relative}
-.shell{max-width:520px;width:100%;overflow-x:hidden}
+.shell{max-width:none;width:100%;overflow-x:hidden}
 header{position:sticky;top:0}
 nav{position:fixed}
 img,canvas{max-width:100%}

@@ -14,73 +14,162 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e6e7e'/%3E%3Ctext x='50' y='66' font-size='44' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3ECV%3C/text%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--brand:#0e6e7e;--brand2:#1565c0;--bg:#edf1f5;--card:#fff;--field:#f7fafc;--chip:#e8eff4;--ink:#132a38;--muted:#60788a;--border:#dce5ec;--good:#2e7d32;--warn:#b26a00;--bad:#c62828}
-body.dark{--bg:#0e141a;--card:#1a242e;--field:#212d38;--chip:#24333f;--ink:#f2f6f9;--muted:#9db2c2;--border:#2c3d4a}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
-header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:14px 16px calc(12px);padding-top:calc(14px + env(safe-area-inset-top))}
-.hwrap{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.logo{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
-header h1{font-size:19px;margin:0;line-height:1.15}
-header .sub{font-size:12.5px;opacity:.88}
-.hbtns{margin-left:auto;display:flex;gap:8px}
-.hbtn{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;padding:8px 13px;font-size:14px;font-weight:700;cursor:pointer}
-main{max-width:980px;margin:0 auto;padding:16px 14px 110px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;margin:0 0 14px;box-shadow:0 2px 10px rgba(10,40,60,.05)}
-.card h2{margin:0 0 6px;font-size:19px}.card h3{margin:14px 0 8px;font-size:16px}
-.muted{color:var(--muted);font-size:14px;line-height:1.5}
-.hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:0}
-.hero h2{font-size:24px}.hero .muted{color:rgba(255,255,255,.9)}
-.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:14px;padding:13px 20px;font-size:16px;font-weight:700;cursor:pointer;text-align:center}
-.btn:active{opacity:.85}.btn.sec{background:var(--chip);color:var(--ink)}.btn.ghost{background:transparent;color:var(--brand);border:2px solid var(--brand)}
-.btn.small{padding:9px 14px;font-size:14px;border-radius:11px}.btn.danger{background:var(--bad)}
-.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.btnrow .btn{flex:1;min-width:140px}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(min-width:700px){.menu{grid-template-columns:1fr 1fr 1fr}}
-.mitem{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px 14px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
-.mitem .ic{font-size:30px}.mitem b{display:block;margin:8px 0 3px;font-size:16px}.mitem span{font-size:13px;color:var(--muted);line-height:1.4;display:block}
-label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
-input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;padding:13px 14px;border:1.5px solid var(--border);border-radius:13px;background:var(--field);color:var(--ink);font:inherit;font-size:16px}
-textarea{min-height:96px;resize:vertical;line-height:1.5}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--brand);border-color:transparent}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chip{background:var(--chip);border:1.5px solid var(--border);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;font:inherit}
-.chip.on{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700}
-.seg{display:flex;gap:6px;margin:4px 0 14px}.seg i{flex:1;height:7px;border-radius:99px;background:var(--border)}.seg i.on{background:var(--brand)}
-.entry{border:1.5px solid var(--border);border-radius:16px;padding:6px 14px 14px;margin-top:14px;background:var(--field)}
-.entry .eh{display:flex;align-items:center;justify-content:space-between}
-.del{background:none;border:0;color:var(--bad);font-size:20px;cursor:pointer;padding:6px}
-.bar{height:14px;background:var(--chip);border-radius:99px;overflow:hidden;margin:10px 0}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#2e7d32);border-radius:99px;transition:width .4s}
-.scorebig{font-size:44px;font-weight:800;color:var(--brand)}
-.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer}
-.chk:last-child{border-bottom:0}.chk .pts{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
-.tplgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}
-@media(min-width:700px){.tplgrid{grid-template-columns:repeat(4,1fr)}}
-.tpl{border:2.5px solid var(--border);border-radius:16px;padding:10px;cursor:pointer;background:var(--card);position:relative;text-align:left;font:inherit;color:var(--ink)}
-.tpl.on{border-color:var(--brand)}
-.tpl .new{position:absolute;top:8px;right:8px;background:#ef6c00;color:#fff;font-size:10px;font-weight:800;border-radius:99px;padding:3px 8px}
-.tpl b{display:block;font-size:14px;margin-top:8px}.tpl span{font-size:12px;color:var(--muted)}
-.mini{height:86px;border-radius:9px;background:#fff;border:1px solid #e3e9ee;overflow:hidden;position:relative;color:#132a38}
-.swatches{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
-.sw{width:46px;height:46px;border-radius:50%;border:3px solid transparent;cursor:pointer;font-size:18px;color:#fff}
-.sw.on{border-color:var(--ink)}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
-nav .nwrap{max-width:980px;margin:0 auto;display:flex}
-nav button{flex:1;background:none;border:0;padding:9px 2px 8px;font:inherit;font-size:12px;color:var(--muted);cursor:pointer}
-nav button .ic{display:block;font-size:21px}nav button.on{color:var(--brand);font-weight:800}
-.qcard{border:1.5px solid var(--border);border-radius:16px;margin-top:12px;overflow:hidden;background:var(--field)}
-.qcard>button{width:100%;text-align:left;background:none;border:0;padding:16px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;font-size:16px}
-.qbody{padding:0 16px 16px;display:none;line-height:1.55;font-size:15px}
-.qcard.open .qbody{display:block}
-.ex{background:var(--chip);border-radius:12px;padding:12px;margin-top:10px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:60;background:#132a38;color:#fff;padding:13px 20px;border-radius:14px;font-size:15px;max-width:92vw;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+:root{--brand:#0e6e7e;--brand-light:#239baf;--brand-dark:#0a4f5a;--selected:#e2edef;
+--bg:#edf1f5;--card:#ffffff;--field:#f7fafc;--chip:#e8eff4;--ink:#132a38;--muted:#60788a;--border:#dce5ec;--bad:#c62828}
+body.dark{--bg:#0e141a;--card:#1a242e;--field:#212d38;--chip:#24333f;--ink:#f2f6f9;--muted:#9db2c2;--border:#2c3d4a;--selected:#17303a}
+html{background:#d9e2ea}
+body.dark{background:#0e141a}
+body{margin:0;font-family:Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.12}
+/* App-like centred phone column on laptop; full width on iPhone */
+.shell{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative}
+@media(min-width:560px){.shell{box-shadow:0 0 44px rgba(10,40,60,.22)}}
+header{position:sticky;top:0;z-index:20;color:#fff;
+ background:linear-gradient(135deg,var(--brand-light) 0%,var(--brand) 52%,var(--brand-dark) 100%);
+ padding:14px 12px 14px 16px;padding-top:calc(14px + env(safe-area-inset-top))}
+.hwrap{display:flex;align-items:center}
+.logo{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--brand-dark);
+ display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex:none;margin-right:12px}
+header h1{font-size:19px;margin:0;line-height:1.12;letter-spacing:.01em;font-weight:700}
+header .sub{font-size:12.5px;color:rgba(255,255,255,.85)}
+.htitles{flex:1;min-width:0}
+.hbtns{display:flex;align-items:center}
+.hbtn{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;
+ padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;position:relative;overflow:hidden}
+.hbtn.gear{font-size:17px;padding:5px 12px;margin-left:8px}
+main{padding:16px 16px 118px}
+main.fade{animation:fadein .22s ease-out}
+@keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;margin:0 0 14px;
+ box-shadow:0 2px 6px rgba(10,40,60,.10)}
+.sect{display:flex;align-items:center;margin:0 0 8px;font-size:17.5px;font-weight:700;color:var(--ink)}
+.sect:before{content:"";width:4px;height:20px;border-radius:3px;background:var(--brand);margin-right:10px;flex:none}
+.muted{color:var(--muted);font-size:14px;line-height:1.35}
+.tip{color:var(--muted);font-size:13.5px;line-height:1.35;padding:2px 2px 8px;margin:0}
+.hero{border-radius:24px;padding:22px;margin:0 0 16px;color:#fff;border:0;
+ background:linear-gradient(135deg,var(--brand-light) 0%,var(--brand) 52%,var(--brand-dark) 100%);
+ box-shadow:0 4px 12px rgba(10,40,60,.22)}
+.hero h2{font-size:26px;margin:0;line-height:1.16;font-weight:700}
+.hero .sub{font-size:14.5px;color:rgba(255,255,255,.9);line-height:1.35;padding:8px 0 14px;margin:0}
+.pills{display:flex;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.33);color:#fff;border-radius:999px;
+ padding:5px 11px;font-size:12px;font-weight:700;margin-right:7px}
+.btn{display:block;width:100%;background:var(--brand);color:#fff;border:0;border-radius:16px;min-height:54px;
+ padding:14px 18px;font-size:16px;font-weight:700;cursor:pointer;text-align:center;font-family:inherit;
+ margin:0 0 10px;box-shadow:0 3px 7px rgba(10,40,60,.20);position:relative;overflow:hidden;
+ transition:background .12s,transform .06s;line-height:1.25}
+.btn:active{background:var(--brand-dark);transform:scale(.992)}
+.btn.ghost{background:var(--card);color:var(--brand-dark);border:1px solid color-mix(in srgb,var(--brand) 60%,transparent);
+ box-shadow:0 1px 3px rgba(10,40,60,.12)}
+body.dark .btn.ghost{color:var(--brand-light)}
+.btn.ghost:active{background:var(--selected)}
+.btn.white{background:#fff;color:var(--brand-dark);margin:16px 0 0}
+.btn.left{text-align:left}
+.btnrow{display:flex;gap:10px}.btnrow .btn{flex:1;min-width:0}
+.menu-card{display:flex;align-items:center;width:100%;text-align:left;background:var(--card);
+ border:1px solid var(--border);border-radius:20px;padding:14px 16px;margin:0 0 14px;cursor:pointer;
+ font-family:inherit;color:var(--ink);box-shadow:0 2px 6px rgba(10,40,60,.10);position:relative;overflow:hidden}
+.menu-card:active{background:var(--selected)}
+.menu-card .tile{width:50px;height:50px;border-radius:14px;background:var(--selected);color:var(--brand-dark);
+ display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;flex:none;margin-right:14px}
+.menu-card .mt{flex:1;min-width:0}
+.menu-card .mt b{display:block;font-size:16.5px}
+.menu-card .mt span{display:block;font-size:13px;color:var(--muted);line-height:1.3}
+.menu-card .chev{font-size:24px;color:var(--muted)}
+label{display:block;font-size:13.5px;font-weight:700;letter-spacing:.04em;color:var(--brand-dark);margin:4px 0 5px}
+body.dark label{color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;padding:13px 15px;
+ border:1px solid var(--border);border-radius:14px;background:var(--field);color:var(--ink);
+ font-family:inherit;font-size:15.5px;margin:0 0 10px;line-height:1.3}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border:1.6px solid var(--brand)}
+::placeholder{color:var(--muted)}
+.chipgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chip{background:var(--chip);border:1px solid var(--border);color:var(--brand-dark);border-radius:999px;
+ padding:8px 14px;font-size:13.5px;cursor:pointer;font-family:inherit;text-align:center;line-height:1.3;position:relative;overflow:hidden}
+body.dark .chip{color:var(--brand-light)}
+.chip:active{background:var(--selected)}
+.chip.on{background:var(--brand);color:#fff;border-color:transparent;font-weight:700}
+.seg{display:flex;gap:4px;margin:0 2px 16px}
+.seg i{flex:1;height:7px;border-radius:999px;background:var(--border)}
+.seg i.on{background:var(--brand)}
+.steptitle{font-size:16.5px;font-weight:700;padding:0 2px 10px}
+.entryhead{font-size:16px;font-weight:700;color:var(--brand-dark);margin-bottom:4px}
+body.dark .entryhead{color:var(--brand-light)}
+.empty{text-align:center}
+.empty .ic{font-size:34px;padding:8px 0 4px}
+.empty p{color:var(--muted);font-size:14px;line-height:1.4;margin:0;padding-bottom:10px}
+.bar{height:12px;background:var(--chip);border-radius:999px;overflow:hidden;margin:12px 0 10px}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:999px;transition:width .4s}
+.scorehead{display:flex;align-items:center}
+.pct{background:var(--selected);color:var(--brand-dark);font-size:34px;font-weight:700;border-radius:18px;
+ padding:10px 16px;margin-right:14px;flex:none}
+body.dark .pct{color:var(--brand-light)}
+.scoretitle{font-size:16.5px;font-weight:700}
+.scoremsg{font-size:13.5px;color:var(--muted);line-height:1.3}
+.chk{display:flex;align-items:center;gap:10px;padding:5px 4px;cursor:pointer;border-radius:12px}
+.chk:active{background:var(--selected)}
+.chk .tx{flex:1;min-width:0}
+.chk .lb{font-size:14.5px}
+.chk .lb.done{color:var(--muted)}
+.chk .tp{font-size:12.5px;color:var(--muted);line-height:1.3}
+.chk .chev{font-size:22px;color:var(--muted)}
+.alldone{color:#2e7d32;font-size:14.5px;font-weight:700}
+.tplgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 -4px}
+.tpl{border:1px solid var(--border);border-radius:16px;padding:9px;cursor:pointer;background:var(--card);
+ text-align:left;font-family:inherit;color:var(--ink);box-shadow:0 1px 3px rgba(10,40,60,.10);position:relative;overflow:hidden}
+.tpl.on{background:var(--selected);border-color:var(--brand);box-shadow:0 3px 8px rgba(10,40,60,.16)}
+.tpl .new{display:inline-block;background:#ef6c00;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-top:6px}
+.tpl b{display:block;font-size:14.5px;margin-top:7px}
+.tpl.on b{color:var(--brand-dark)}
+body.dark .tpl.on b{color:var(--brand-light)}
+.tpl span.desc{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.mini{aspect-ratio:1/1.22;border-radius:8px;background:#fff;border:1px solid var(--border);overflow:hidden;position:relative;color:#132a38}
+.swatches{display:flex;flex-wrap:wrap;margin:0 -4px}
+.sw{width:48px;height:48px;border-radius:50%;border:0;margin:4px;cursor:pointer;font-size:18px;font-weight:700;color:#fff;font-family:inherit}
+.sw.on{box-shadow:inset 0 0 0 3px var(--ink)}
+.sw.small{width:46px;height:46px}
+.colourname{font-size:14px;color:var(--muted)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20}
+nav .nwrap{max-width:520px;margin:0 auto;display:flex;background:var(--card);
+ padding:6px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(10,40,60,.14)}
+nav button{flex:1;background:none;border:0;border-radius:16px;padding:8px 4px;font-family:inherit;
+ font-size:12.5px;color:var(--muted);cursor:pointer;line-height:1.3;position:relative;overflow:hidden}
+nav button .ic{display:block;font-size:17px}
+nav button.on{background:var(--selected);color:var(--brand-dark);font-weight:700}
+body.dark nav button.on{color:var(--brand-light)}
+.qhead{display:flex;align-items:center;width:100%;background:none;border:0;padding:0;font-family:inherit;
+ text-align:left;cursor:pointer;color:var(--ink)}
+.qnum{width:34px;height:34px;border-radius:999px;background:var(--brand);color:#fff;font-size:15px;font-weight:700;
+ display:flex;align-items:center;justify-content:center;flex:none;margin-right:12px}
+.qtx{flex:1;min-width:0}
+.qtx b{display:block;font-size:15.5px;line-height:1.3}
+.qtx span{display:block;font-size:13px;color:var(--muted);line-height:1.3}
+.qchev{font-size:22px;color:var(--muted)}
+.qexpl{font-size:14px;color:var(--muted);line-height:1.4;padding:10px 0 8px;margin:0}
+.answerbox{background:var(--field);border:1px solid var(--border);border-radius:14px;padding:12px 14px;
+ font-size:14.5px;line-height:1.4;margin:0 0 8px}
+.savedrow{display:flex;align-items:center;background:var(--field);border:1px solid var(--border);
+ border-radius:14px;padding:10px 10px 10px 14px;margin:0 0 8px}
+.savedrow .avatar{width:42px;height:42px;border-radius:12px;background:var(--selected);color:var(--brand-dark);
+ display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex:none;margin-right:12px}
+.savedrow .nm{flex:1;min-width:0;font-size:15px;font-weight:700}
+.smallbtn{background:var(--chip);border:1px solid var(--border);color:var(--brand-dark);border-radius:999px;
+ padding:8px 14px;font-size:13.5px;cursor:pointer;font-family:inherit;margin-left:6px;position:relative;overflow:hidden}
+body.dark .smallbtn{color:var(--brand-light)}
+.smallbtn.red{color:var(--bad)}
+.warncard{background:#fff4e0;border:1px solid #e0b36a;border-radius:20px;padding:18px;margin:0 0 14px;
+ color:#7a5410;font-size:15px;font-weight:700;line-height:1.4}
+body.dark .warncard{background:#3a2e14;border-color:#8a6d2f;color:#ffd98a}
+.previewtitle{font-size:16px;font-weight:700}
+.jobgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 -4px}
+.jobgrid .btn{margin:0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:104px;z-index:60;background:#132a38;color:#fff;
+ padding:13px 20px;border-radius:14px;font-size:15px;max-width:92vw;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3)}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(5,20,30,.72);display:flex;align-items:center;justify-content:center;padding:16px}
-.modal .box{background:var(--card);border-radius:22px;padding:20px;max-width:420px;width:100%;text-align:center}
-#cropCanvas{width:300px;height:300px;max-width:80vw;border-radius:16px;touch-action:none;background:#222;cursor:grab}
+.modal .box{background:var(--card);border-radius:20px;padding:18px;max-width:480px;width:100%}
+#cropCanvas{width:100%;max-width:340px;height:auto;aspect-ratio:1;border-radius:14px;touch-action:none;background:#10181f;cursor:grab;display:block;margin:0 auto 12px}
 input[type=range]{width:100%;accent-color:var(--brand);height:36px}
-.photoprev{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--brand)}
-.saveditem{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
-.saveditem:last-child{border-bottom:0}
+.photoprev{width:110px;height:110px;border-radius:50%;object-fit:cover;display:block;margin:10px auto}
 .hidden{display:none!important}
 /* ===== CV preview (A4-ish) ===== */
 .cvwrap{overflow-x:auto;padding:4px 0}
@@ -123,17 +212,19 @@ input[type=range]{width:100%;accent-color:var(--brand);height:36px}
 .cv.t15 .ent:before{content:"";position:absolute;left:-8px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--acc)}
 .cv.t8 h4{background:var(--acc);color:#fff;display:inline-block;padding:3px 12px;border-radius:99px}
 .cv.t10 h4{border-bottom:2.5px solid var(--acc);padding-bottom:4px}
-@media print{header,nav,.noprint{display:none!important}main{padding:0}.card{border:0;box-shadow:none;padding:0}.cv{box-shadow:none;border:0;max-width:none}}
+@media print{header,nav,.noprint{display:none!important}.shell{box-shadow:none;max-width:none}main{padding:0}.card{border:0;box-shadow:none;padding:0}.cv{box-shadow:none;border:0;max-width:none}}
 </style>
 </head>
 <body>
+<div class="shell">
 <header><div class="hwrap">
 <div class="logo">CV</div>
-<div><h1>CV Maker Soomaali</h1><div class="sub" id="hsub">iPhone · Laptop · Android — bilaash</div></div>
+<div class="htitles"><h1>CV Maker Soomaali</h1><div class="sub" id="hsub">CV-gaaga, si fudud</div></div>
 <div class="hbtns"><button class="hbtn" id="langBtn" onclick="toggleLang()">EN</button>
-<button class="hbtn" onclick="go('settings')" aria-label="Settings">⚙️</button></div>
+<button class="hbtn gear" onclick="go('settings')" aria-label="Settings">⚙</button></div>
 </div></header>
 <main id="app"></main>
+</div>
 <nav><div class="nwrap" id="nav"></div></nav>
 <div id="overlay"></div>
 <script>
@@ -271,9 +362,21 @@ function normalizeCv(o){var d=blankCv();if(!o)return d;
  d.hasPhoto=!!o.hasPhoto;return d;}
 function save(){try{localStorage.setItem(LS.draft,JSON.stringify(data));}catch(e){}}
 function saveSettings(){try{localStorage.setItem(LS.set,JSON.stringify(settings));}catch(e){}applySettings();}
+function shade(hex,f,add){var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+ function c(v){return Math.max(0,Math.min(255,Math.floor(v*f+(add||0))));}
+ return "#"+[c(r),c(g),c(b)].map(function(v){return ("0"+v.toString(16)).slice(-2);}).join("");}
+function blendHex(a,b,t){var A=[1,3,5].map(function(i){return parseInt(a.slice(i,i+2),16);});
+ var B=[1,3,5].map(function(i){return parseInt(b.slice(i,i+2),16);});
+ return "#"+A.map(function(v,i){return ("0"+Math.floor(v*(1-t)+B[i]*t).toString(16)).slice(-2);}).join("");}
 function applySettings(){document.body.classList.toggle("dark",!!settings.dark);
- document.documentElement.style.setProperty("--brand",ACCENTS[settings.accent]||ACCENTS[0]);
- document.getElementById("langBtn").textContent=settings.english?"SO":"EN";}
+ var brand=ACCENTS[settings.accent]||ACCENTS[0],root=document.documentElement.style;
+ root.setProperty("--brand",brand);
+ root.setProperty("--brand-light",shade(brand,1.25,18));
+ root.setProperty("--brand-dark",shade(brand,0.72,0));
+ root.setProperty("--selected",settings.dark?blendHex(brand,"#1a242e",0.72):blendHex(brand,"#ffffff",0.88));
+ document.querySelector('meta[name="theme-color"]').setAttribute("content",shade(brand,0.72,0));
+ document.getElementById("langBtn").textContent=settings.english?"SO":"EN";
+ document.getElementById("hsub").textContent=L("CV-gaaga, si fudud","Your CV, made simple");}
 function L(so,en){return settings.english?en:so;}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function toast(msg){var t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove();},3200);}
@@ -639,76 +742,123 @@ function miniTpl(i){
  if(i===15)return '<div class="mini"><div style="padding:8px">'+bar("65%",acc)+'<div style="border-left:3px solid '+acc+';padding-left:9px;margin-top:5px">'+bar("90%")+bar("70%")+bar("85%")+bar("60%")+"</div></div></div>";
  return '<div class="mini"><div style="padding:9px">'+bar("62%",acc)+bar("45%")+'<div style="height:2.5px;background:'+acc+';margin:6px 0"></div>'+lines+"</div></div>";
 }
-/* ================= NAV / ROUTER ================= */
-function go(s,st){screen=s;if(st)step=st;render();window.scrollTo(0,0);}
-function toggleLang(){settings.english=!settings.english;saveSettings();render();}
+/* ================= NAV / ROUTER (same as APK v1.4) ================= */
+function go(s,st){screen=s;if(st)step=st;render();window.scrollTo(0,0);
+ var m=document.getElementById("app");m.classList.remove("fade");void m.offsetWidth;m.classList.add("fade");}
+function toggleLang(){var y=window.scrollY;settings.english=!settings.english;saveSettings();render(true);window.scrollTo(0,y);}
 function navHtml(){
- var items=[["home","🏠",L("Guriga","Home")],["saved","📁",L("CV-gayga","My CVs")],
+ var items=[["home","⌂",L("Guriga","Home")],["wizard","📄",L("CV-gayga","My CV")],
   ["letter","✉️",L("Warqad","Letter")],["interview","🎤",L("Wareysi","Interview")]];
  document.getElementById("nav").innerHTML=items.map(function(it){
-  return '<button class="'+(screen===it[0]?"on":"")+'" onclick="go(\''+it[0]+'\')"><span class="ic">'+it[1]+"</span>"+it[2]+"</button>";}).join("");
- document.getElementById("hsub").textContent=L("iPhone · Laptop · Android — bilaash","iPhone · Laptop · Android — free");
+  var on=screen===it[0]||(it[0]==="home"&&(screen==="settings"||screen==="job"));
+  return '<button class="'+(on?"on":"")+'" onclick="go(\''+it[0]+'\''+(it[0]==="wizard"?",1":"")+
+   ')"><span class="ic">'+it[1]+"</span>"+it[2]+"</button>";}).join("");
+ document.getElementById("hsub").textContent=L("CV-gaaga, si fudud","Your CV, made simple");
 }
-function render(){
+function render(keepScroll){
+ var y=keepScroll?window.scrollY:0;
  navHtml();
  var el=document.getElementById("app");
  if(screen==="home")el.innerHTML=homeHtml();
  else if(screen==="wizard")el.innerHTML=wizardHtml();
- else if(screen==="saved")el.innerHTML=savedHtml();
  else if(screen==="letter")el.innerHTML=letterHtml();
  else if(screen==="job")el.innerHTML=jobHtml();
  else if(screen==="interview")el.innerHTML=interviewHtml();
  else if(screen==="settings")el.innerHTML=settingsHtml();
- else if(screen==="examples")el.innerHTML=examplesHtml();
+ else el.innerHTML=homeHtml();
+ if(keepScroll)window.scrollTo(0,y);
 }
-/* ================= HOME ================= */
-function scoreCardHtml(compact){
+function sect(t){return '<h2 class="sect">'+t+"</h2>";}
+function tip(t){return '<p class="tip">💡 '+t+"</p>";}
+function menuCard(icon,title,sub,onclick){
+ return '<button class="menu-card" onclick="'+onclick+'"><span class="tile">'+icon+
+  '</span><span class="mt"><b>'+title+"</b><span>"+sub+'</span></span><span class="chev">›</span></button>';
+}
+/* ================= HOME (same order as APK) ================= */
+function scoreCardHtml(full){
  var r=cvScore(data,!!photo);
- var miss=r.missing.slice(0,compact?4:99).map(function(i){
-  return '<div class="chk" onclick="go(\'wizard\','+i.step+')"><span>'+(i.points>0?"🟡":"⬜")+'</span><span><b>'+
-   esc(settings.english?i.en:i.so)+'</b><br><span class="muted">'+esc(settings.english?i.tipEn:i.tipSo)+
-   '</span></span><span class="pts">'+i.points+"/"+i.max+"</span></div>";}).join("");
- return '<div class="card"><h2>📊 CV Score</h2><div style="display:flex;align-items:center;gap:16px">'+
-  '<div class="scorebig">'+r.percent+'%</div><div style="flex:1"><div class="bar"><i style="width:'+r.percent+'%"></i></div>'+
-  '<div class="muted">'+esc(scoreMsg(r.percent))+"</div></div></div>"+
-  (r.missing.length?miss:'<p class="muted">✅ '+L("Wax walba waa buuxaan!","Everything is complete!")+"</p>")+"</div>";
+ var show=full?r.items:r.missing,limit=full?show.length:Math.min(4,show.length);
+ var rows="";
+ if(!show.length)rows='<div class="alldone">'+L("✅ Wax walba waa buuxaan — CV-gaagu waa dhammaystiran yahay!",
+  "✅ Everything is complete — your CV is finished!")+"</div>";
+ for(var k=0;k<limit;k++){var i=show[k];
+  rows+='<div class="chk"'+(i.done?"":' onclick="go(\'wizard\','+i.step+')"')+'"><span>'+
+   (i.done?"✅":(i.points>0?"🟡":"⬜"))+'</span><span class="tx"><span class="lb'+(i.done?" done":"")+'">'+
+   (i.done?"":"<b>")+esc(settings.english?i.en:i.so)+"  ("+i.points+"/"+i.max+")"+(i.done?"":"</b>")+"</span>"+
+   (i.done?"":'<br><span class="tp">'+esc(settings.english?i.tipEn:i.tipSo)+"</span>")+"</span>"+
+   (i.done?"":'<span class="chev">›</span>')+"</div>";}
+ if(!full&&r.missing.length>limit)rows+='<div class="muted" style="font-size:13px">'+
+  L("…iyo "+(r.missing.length-limit)+" qodob oo kale. Mid taabo si aad u buuxiso.",
+    "…and "+(r.missing.length-limit)+" more items. Tap one to fill it in.")+"</div>";
+ return '<div class="card"><div class="scorehead"><div class="pct">'+r.percent+'%</div><div>'+
+  '<div class="scoretitle">'+L("📊 Dhibcaha CV-gaaga (CV Score)","📊 Your CV Score")+"</div>"+
+  '<div class="scoremsg">'+esc(scoreMsg(r.percent))+"</div></div></div>"+
+  '<div class="bar"><i style="width:'+r.percent+'%"></i></div>'+rows+"</div>";
 }
+function isEmptyCv(){return !(data.name||"").trim()&&!(data.title||"").trim()&&!data.experience.length&&
+ !data.education.length&&!data.skills.length;}
 function homeHtml(){
- var hasDraft=(data.name||"").trim()||data.experience.length;
- return '<div class="card hero"><h2>'+L("CV xirfad leh, Af-Soomaali","A professional CV, guided in Somali")+"</h2>"+
- '<p class="muted">'+L("Tallaabo tallaabo Af-Soomaali ah. 16 template, warqad codsi, PDF nadiif ah oo aan watermark lahayn — iPhone, laptop iyo Android.",
- "Step by step in Somali. 16 templates, cover letter, clean PDF with no watermark — iPhone, laptop and Android.")+"</p>"+
- '<div class="btnrow"><button class="btn" style="background:#fff;color:var(--brand)" onclick="go(\'wizard\',1)">'+
- (hasDraft?L("▶ CV-gaaga sii wad","▶ Continue your CV"):L("✏️ CV cusub bilow","✏️ Start a new CV"))+"</button></div></div>"+
- scoreCardHtml(true)+
- '<div class="menu">'+
- '<button class="mitem" onclick="go(\'wizard\',1)"><span class="ic">✏️</span><b>'+L("CV samee","Make a CV")+"</b><span>"+L("7 tallaabo oo fudud","7 easy steps")+"</span></button>"+
- '<button class="mitem" onclick="go(\'job\')"><span class="ic">🎯</span><b>'+L("Shaqo raadinta","Job matching")+"</b><span>"+L("Template & xirfado ku habboon","Matching template & skills")+"</span></button>"+
- '<button class="mitem" onclick="go(\'letter\')"><span class="ic">✉️</span><b>'+L("Warqad codsi","Cover letter")+"</b><span>"+L("SO / EN, 3 nooc","SO / EN, 3 types")+"</span></button>"+
- '<button class="mitem" onclick="go(\'interview\')"><span class="ic">🎤</span><b>'+L("Interview diyaarinta","Interview prep")+"</b><span>"+L("14 su'aalood + jawaabo","14 questions + answers")+"</span></button>"+
- '<button class="mitem" onclick="go(\'examples\')"><span class="ic">📋</span><b>'+L("Tusaalooyin diyaar ah","Ready examples")+"</b><span>"+L("Macallin, NGO, Nurse, Xisaabiye","Teacher, NGO, Nurse, Accountant")+"</span></button>"+
- '<button class="mitem" onclick="go(\'saved\')"><span class="ic">📁</span><b>'+L("CV-gayga","My CVs")+"</b><span>"+L("Kuwa aad kaydisay","Your saved CVs")+"</span></button>"+
- "</div>"+
- '<div class="card" style="margin-top:14px"><h2>📱 '+L("Telefoonkaaga ku dar (Add to Home Screen)","Add to your phone (Add to Home Screen)")+"</h2>"+
- '<p class="muted"><b>iPhone (Safari):</b> '+L("badhan-ka wadaagista (Share ⬆️) taabo → \"Add to Home Screen\" → Add. App ahaan ayuu u soo baxayaa.",
- "tap the Share button (⬆️) → \"Add to Home Screen\" → Add. It will appear like an app.")+"</p>"+
- '<p class="muted"><b>Android (Chrome):</b> '+L("⋮ menu → \"Add to Home screen\".","⋮ menu → \"Add to Home screen\".")+
- " &nbsp;<b>Laptop:</b> "+L("link-gan bookmark-garee.","bookmark this link.")+"</p>"+
- '<p class="muted">💾 '+L("Xogtaadu waxay ku kaydsan tahay qalabkan oo keliya (browser-ka). Backup file ayaad Settings ka soo dejisan kartaa si aad qalab kale ugu wareejiso.",
- "Your data is saved only on this device (browser). Download a backup file in Settings to move it to another device.")+"</p></div>";
-}
-function examplesHtml(){
  var labels=settings.english?EXAMPLE_LABELS_EN:EXAMPLE_LABELS_SO;
- return '<div class="card"><h2>📋 '+L("Tusaalooyin diyaar ah","Ready examples")+"</h2>"+
- '<p class="muted">'+L("Mid dooro, kadibna xogtaada ku beddel. CV-gaaga hadda jira waa la beddelayaa.",
- "Pick one, then replace it with your own details. Your current CV will be replaced.")+"</p>"+
- labels.map(function(lb,i){return '<div class="saveditem"><span style="font-size:26px">'+["🍎","🤝","🏥","🧮"][i]+
-  '</span><b style="flex:1">'+esc(lb)+'</b><button class="btn small" onclick="loadExample('+i+')">'+L("Fur","Open")+"</button></div>";}).join("")+"</div>";
+ var saved=savedList();
+ var savedRows="";
+ if(!saved.length)savedRows='<div class="empty"><div class="ic">🗂️</div><p>'+
+  L("Weli CV ma aadan kaydin.<br>CV samee, kadib tallaabada ugu dambeysa ka kaydi.",
+    "No saved CVs yet.<br>Make a CV, then save it from the last step.")+"</p></div>";
+ else savedRows=saved.map(function(o,i){var d=normalizeCv(o);
+  return '<div class="savedrow"><span class="avatar">📄</span><span class="nm">'+
+   esc(d.name||L("Magac la'aan","No name"))+'</span>'+
+   '<button class="smallbtn" onclick="openSaved('+i+')">'+L("Fur","Open")+"</button>"+
+   '<button class="smallbtn red" onclick="delSaved('+i+')">'+L("Tirtir","Delete")+"</button></div>";}).join("");
+ return '<div class="hero"><h2>'+L("CV-gaaga ku samee<br>telefoonkaaga","Make your CV<br>on your phone")+"</h2>"+
+  '<p class="sub">'+L("Tallaabo tallaabo Af-Soomaali ah. PDF nadiif ah, watermark la'aan, internet la'aan.",
+   "Step by step in Somali. Clean PDF, no watermark, works offline.")+"</p>"+
+  '<div class="pills"><span class="pill">'+L("16 template","16 templates")+'</span><span class="pill">PDF</span>'+
+  '<span class="pill">'+L("Internet la'aan","Offline")+"</span></div>"+
+  (!isEmptyCv()?'<button class="btn white" onclick="go(\'wizard\',1)">'+
+   L("▶  Sii wad CV-gaaga","▶  Continue your CV")+
+   ((data.name||"").trim()?" — "+esc(data.name.trim()):"")+"</button>":"")+"</div>"+
+  '<button class="btn" onclick="newCv()">'+L("✚  CV cusub bilow","✚  Start a new CV")+"</button>"+
+  scoreCardHtml(false)+
+  menuCard("🎯",L("Shaqo raadinta","Job matching"),
+   L("Shaqada aad rabto dooro — template &amp; xirfado ku habboon","Pick your target job — matching template &amp; skills"),
+   "go('job')")+
+  menuCard("🎤",L("Interview diyaarinta","Interview preparation"),
+   L("Su'aalaha wareysiga + jawaabo diyaar ah Af-Soomaali","Interview questions + ready answers in Somali"),
+   "go('interview')")+
+  '<div class="card">'+sect(L("Tusaalooyin diyaar ah","Ready-made examples"))+
+  tip(L("Mid dooro, magaca iyo faahfaahinta beddel — CV-gaagu waa diyaar.",
+        "Pick one, change the name and details — your CV is ready."))+
+  labels.map(function(lb,i){return '<button class="btn ghost left" onclick="loadExample('+i+')">📋  '+
+   esc(lb)+"</button>";}).join("")+"</div>"+
+  menuCard("✉️",L("Warqad codsi shaqo","Cover letter"),
+   L("Warqad xirfad leh, Soomaali ama Ingiriisi","A professional letter, Somali or English"),"go('letter')")+
+  menuCard("⚙️","Settings",L("Midabka app-ka, dark/light, backup","App colour, dark/light, backup"),
+   "go('settings')")+
+  '<div class="card">'+sect(L("CV-yada kaydsan","Saved CVs"))+savedRows+"</div>"+
+  tip(L("Shaqadaadu si toos ah ayay u kaydsantaa telefoonka. CV-gaaga PDF ahaan u dir WhatsApp ama email.",
+        "Your work is saved automatically on the phone. Send your CV as a PDF via WhatsApp or email."))+
+  '<div class="card">'+sect("📱 "+L("Telefoonkaaga ku dar","Add to your phone"))+
+  '<p class="muted"><b>iPhone (Safari):</b> '+L("badhan-ka wadaagista (Share ⬆️) taabo → \"Add to Home Screen\" → Add. App ahaan ayuu u soo baxayaa.",
+   "tap the Share button (⬆️) → \"Add to Home Screen\" → Add. It will appear like an app.")+"</p>"+
+  '<p class="muted"><b>Android (Chrome):</b> '+L("⋮ menu → \"Add to Home screen\".","⋮ menu → \"Add to Home screen\".")+
+  " &nbsp;<b>Laptop:</b> "+L("link-gan bookmark-garee.","bookmark this link.")+"</p>"+
+  '<p class="muted">💾 '+L("Xogtaadu waxay ku kaydsan tahay qalabkan oo keliya (browser-ka). Backup file ayaad Settings ka soo dejisan kartaa si aad qalab kale ugu wareejiso.",
+   "Your data is saved only on this device (browser). Download a backup file in Settings to move it to another device.")+"</p></div>";
 }
 function loadExample(i){
- if(!confirm(L("Tusaalahan ma furtaa? CV-gaaga hadda jira waa la beddelayaa.","Open this example? Your current CV will be replaced.")))return;
- data=exampleCv(i);save();go("wizard",7);
- toast(L("Tusaalaha waa furmay — xogtaada ku beddel","Example loaded — replace with your details"));
+ if(!isEmptyCv()&&!confirm(L("Tusaalaha fur?\nTusaaluhu wuxuu beddelayaa CV-ga hadda jira.",
+   "Open example?\nThe example will replace your current CV.")))return;
+ data=exampleCv(i);data.cvLang=0;data.fitMode=0;data.targetPages=0;
+ photo="";data.hasPhoto=false;localStorage.removeItem(LS.photo);save();go("wizard",1);
+ toast(L("Tusaalaha waa furmay — magacaaga ku beddel.","Example loaded — replace it with your own details."));
+}
+function openSaved(i){var arr=savedList();if(arr[i]){data=normalizeCv(arr[i]);save();go("wizard",1);}}
+function delSaved(i){var arr=savedList();arr.splice(i,1);
+ localStorage.setItem(LS.saved,JSON.stringify(arr));render(true);}
+function newCv(){
+ if(!isEmptyCv()&&!confirm(L("CV cusub?\nCV-ga hadda jira waa la tirtirayaa. Ma hubtaa?",
+   "New CV?\nYour current CV will be cleared. Are you sure?")))return;
+ data=blankCv();photo="";localStorage.removeItem(LS.photo);save();go("wizard",1);
 }
 /* ================= WIZARD ================= */
 function stepTitles(){return settings.english
@@ -728,109 +878,175 @@ function wizardHtml(){
  else if(step===5)body=stepList("languages");
  else if(step===6)body=stepTemplate();
  else body=stepPreview();
- return '<div class="card"><div class="muted" style="font-weight:700">'+L("Tallaabada ","Step ")+step+" / 7 — "+
-  stepTitles()[step-1]+'</div><div class="seg">'+seg+"</div>"+body+
-  '<div class="btnrow noprint">'+
-  (step>1?'<button class="btn sec" onclick="go(\'wizard\','+(step-1)+')">⬅ '+L("Dib u noqo","Back")+"</button>":"")+
-  (step<7?'<button class="btn" onclick="go(\'wizard\','+(step+1)+')">'+L("Sii wad","Continue")+" ➜</button>":"")+
-  "</div></div>";
+ return '<div class="steptitle">'+L("Tallaabada ","Step ")+step+" / 7 — "+stepTitles()[step-1]+"</div>"+
+  '<div class="seg">'+seg+"</div>"+body+
+  '<div class="btnrow noprint"><button class="btn ghost" onclick="'+
+  (step===1?"go('home')":"go('wizard',"+(step-1)+")")+'">'+
+  (step===1?L("⌂ Guriga","⌂ Home"):L("← Dib u noqo","← Back"))+"</button>"+
+  (step<7?'<button class="btn" onclick="go(\'wizard\','+(step+1)+')">'+L("Xiga →","Next →")+"</button>":"")+
+  "</div>";
 }
 function stepPersonal(){
- return (photo?'<div style="text-align:center"><img class="photoprev" src="'+photo+'"><div class="btnrow" style="justify-content:center">'+
-   '<button class="btn sec small" onclick="pickPhoto()">✂️ '+L("Sawir beddel / gooy","Change / crop photo")+"</button>"+
-   '<button class="btn sec small" onclick="removePhoto()">🗑 '+L("Sawirka tirtir","Remove photo")+"</button></div></div>"
-  :'<div style="text-align:center"><button class="btn ghost" onclick="pickPhoto()">📷 '+L("Sawir ku dar","Add photo")+"</button></div>")+
- field(L("Magaca oo buuxa *","Full name *"),"name","text","Faadumo Cali Warsame")+
- field(L("Shaqada aad raadinayso","Job you are looking for"),"title","text","Primary School Teacher")+
- field(L("Telefoon (WhatsApp) *","Phone (WhatsApp) *"),"phone","tel","+252 61 555 0123")+
+ return '<div class="card">'+
+ field(L("Magaca oo buuxa *","Full name *"),"name","text",
+   L("Tusaale: Faadumo Cali Warsame","e.g. Faadumo Cali Warsame"))+
+ field(L("Shaqada aad raadinayso","Job title you are applying for"),"title","text",
+   L("Tusaale: Macallin / Teacher","e.g. Teacher"))+
+ field(L("Telefoon (WhatsApp)","Phone (WhatsApp)"),"phone","tel","+252 61 ...")+
  field("Email","email","email","magacaaga@example.com")+
- field(L("Magaalada","City"),"city","text","Mogadishu, Somalia")+
- "<label>"+L("Soo koobid (2-3 jumlad adiga kugu saabsan)","Summary (2-3 sentences about you)")+"</label>"+
- '<textarea oninput="data.summary=this.value;save()" placeholder="'+
- esc(L("Tusaale: Macallin 4 sano khibrad leh...","Example: Teacher with 4 years of experience..."))+'">'+esc(data.summary)+"</textarea>"+
- '<p class="muted">💡 '+L("Shaqo doorashada (🎯) waxaad ka heli kartaa jumlad soo koobid oo diyaar ah.",
- "In Job matching (🎯) you can get a ready-made summary sentence.")+"</p>";
+ field(L("Magaalada","City"),"city","text",L("Tusaale: Muqdisho, Soomaaliya","e.g. Mogadishu, Somalia"))+
+ "<label>"+L("Soo koobid (profile)","Profile summary")+"</label>"+
+ '<textarea rows="4" oninput="data.summary=this.value;save()" placeholder="'+
+ esc(L("2-3 jumlad oo ku saabsan khibraddaada...","2-3 sentences about your experience..."))+'">'+
+ esc(data.summary)+"</textarea>"+
+ tip(L("Tallaabada 6aad waxaad ka dooran kartaa luqadda CV-ga: Af-Soomaali ama Ingiriisi.",
+       "In Step 6 you can choose the CV language: Somali or English."))+"</div>"+
+ '<div class="card">'+sect(L("Sawirkaaga (ikhtiyaari)","Your photo (optional)"))+
+ (photo?'<img class="photoprev" src="'+photo+'">':"")+
+ '<button class="btn ghost" onclick="pickPhoto()">'+
+ (photo?L("🖼  Sawirka beddel","🖼  Change photo"):L("🖼  Sawir dooro","🖼  Choose photo"))+"</button>"+
+ (photo?'<button class="btn ghost" onclick="recropPhoto()">'+
+   L("✂️  Sawirka gooy / hagaaji","✂️  Crop / adjust photo")+"</button>"+
+  '<button class="btn ghost" onclick="removePhoto()">'+L("Sawirka ka saar","Remove photo")+"</button>":"")+
+ "</div>";
 }
 function stepEntries(kind){
  var exp=kind==="experience";
  var labels=exp
-  ?[L("Shaqada (job title)","Job title"),L("Shirkadda / hay'adda","Company / organisation"),L("Taariikhda","Dates"),L("Faahfaahin: maxaad qaban jirtay?","Description: what did you do?")]
-  :[L("Shahaadada","Qualification"),L("Jaamacadda / dugsiga","University / school"),L("Taariikhda","Dates"),L("Faahfaahin (ikhtiyaari)","Description (optional)")];
- var ph=exp?["Field Officer","NGO-ga, Garowe","2021 - Present",L("Dadka diiwaan gelin jiray...","Registered beneficiaries...")]
-           :["Bachelor of Accounting","Mogadishu University","2016 - 2020",""];
+  ?[L("Magaca shaqada","Job title"),L("Shirkadda / Hay'adda","Company / Organisation"),
+    L("Taariikhda","Dates"),L("Faahfaahin (ikhtiyaari)","Description (optional)")]
+  :[L("Shahaadada","Qualification"),L("Jaamacadda / Dugsiga","University / School"),
+    L("Taariikhda","Dates"),L("Faahfaahin (ikhtiyaari)","Description (optional)")];
+ var ph=exp?["e.g. Primary School Teacher","e.g. Al-Nuur Primary School","e.g. 2022 - Present",
+             L("Maxaad qaban jirtay? Ingiriisi ku qor...","What did you do? Write in English...")]
+           :["e.g. Bachelor of Accounting","e.g. Mogadishu University","e.g. 2022 - Present",
+             L("Faahfaahin dheeraad ah...","Any extra detail...")];
  var list=data[kind];
- var html=list.map(function(e,idx){
-  return '<div class="entry"><div class="eh"><b>'+(exp?"💼":"🎓")+" "+(idx+1)+
-   '</b><button class="del" onclick="delEntry(\''+kind+"',"+idx+')">🗑</button></div>'+
+ var html=tip(exp?L("Shaqo kasta si gooni ah u buuxi. Shaqada ugu dambeysay marka hore dhig.",
+                    "Add each job separately, most recent first.")
+                 :L("Shahaadada ugu sarreysa marka hore dhig.","Put your highest qualification first."));
+ if(!list.length)html+='<div class="card empty"><div class="ic">'+(exp?"💼":"🎓")+"</div><p>"+
+  L("Weli wax ma aadan darin.<br>Hoos ka ku dar mid cusub.","Nothing added yet.<br>Add one with the button below.")+
+  "</p></div>";
+ html+=list.map(function(e,idx){
+  return '<div class="card"><div class="entryhead">'+
+   (exp?L("Shaqo ","Job "):L("Waxbarasho ","Education "))+(idx+1)+"</div>"+
    labels.map(function(lb,j){
-    if(j===3)return "<label>"+lb+'</label><textarea oninput="setEntry(\''+kind+"',"+idx+",3,this.value)\" placeholder=\""+esc(ph[j])+'">'+esc(e[3])+"</textarea>";
+    if(j===3)return "<label>"+lb+'</label><textarea rows="3" oninput="setEntry(\''+kind+"',"+idx+
+     ',3,this.value)" placeholder="'+esc(ph[j])+'">'+esc(e[3])+"</textarea>";
     return "<label>"+lb+'</label><input type="text" value="'+esc(e[j])+'" placeholder="'+esc(ph[j])+
      '" oninput="setEntry(\''+kind+"',"+idx+","+j+',this.value)">';
-   }).join("")+"</div>";
+   }).join("")+
+   '<button class="btn ghost" onclick="delEntry(\''+kind+"',"+idx+')">'+
+   L("🗑  Kan tirtir","🗑  Delete this")+"</button></div>";
  }).join("");
- if(!list.length)html='<p class="muted">'+(exp
-   ?L("Weli khibrad ma aadan gelin. Shaqadii ugu dambeysay ka bilow.","No experience added yet. Start with your most recent job.")
-   :L("Weli waxbarasho ma aadan gelin. Shahaadadaada ugu sarreysa geli.","No education added yet. Add your highest qualification."))+"</p>";
- html+='<div class="btnrow"><button class="btn ghost" onclick="addEntry(\''+kind+'\')">➕ '+
-  (exp?L("Shaqo ku dar","Add a job"):L("Waxbarasho ku dar","Add education"))+"</button></div>";
+ html+='<button class="btn" onclick="addEntry(\''+kind+'\')">'+
+  (exp?L("✚  Shaqo kale ku dar","✚  Add another job"):L("✚  Waxbarasho kale ku dar","✚  Add another education"))+
+  "</button>";
  return html;
 }
 function setEntry(kind,idx,j,v){data[kind][idx][j]=v;save();}
-function addEntry(kind){data[kind].push(["","","",""]);save();render();}
-function delEntry(kind,idx){data[kind].splice(idx,1);save();render();}
+function addEntry(kind){data[kind].push(["","","",""]);save();render(true);}
+function delEntry(kind,idx){data[kind].splice(idx,1);save();render(true);}
 function stepList(kind){
  var skills=kind==="skills";
- var val=data[kind].join(", ");
- var sugg=skills&&data.targetJob>=0?JOB_SKILLS[data.targetJob]:[];
- return "<label>"+(skills?L("Xirfadahaaga (kala saar , )","Your skills (separate with , )")
-   :L("Luqadaha aad taqaan (kala saar , )","Languages you speak (separate with , )"))+"</label>"+
- '<textarea oninput="setList(\''+kind+'\',this.value)" placeholder="'+
- (skills?"Microsoft Excel, Report writing, Teamwork":"Somali (Native), English (Fluent)")+'">'+esc(val)+"</textarea>"+
- (skills?'<p class="muted">💡 '+L("Ugu yaraan 6 xirfadood ku dar si score-ku u kordho.","Add at least 6 skills to raise your score.")+"</p>"+
-  (sugg.length?'<h3>'+L("Xirfado shaqadaada ku habboon — taabo si aad u darto","Skills for your target job — tap to add")+'</h3><div class="chips">'+
-   sugg.map(function(s){var on=data.skills.indexOf(s)>=0;
-    return '<button class="chip'+(on?" on":"")+'" onclick="toggleSkill(\''+s.replace(/'/g,"\\'")+'\')">'+(on?"✓ ":"➕ ")+esc(s)+"</button>";}).join("")+"</div>"
-   :'<div class="btnrow"><button class="btn sec" onclick="go(\'job\')">🎯 '+L("Shaqo dooro, xirfado diyaar ah hel","Choose a job, get ready skills")+"</button></div>")
-  :'<div class="chips">'+["Somali (Native)","English (Fluent)","English (Good)","Arabic (Good)","Arabic (Basic)"].map(function(s){
-    var on=data.languages.indexOf(s)>=0;
-    return '<button class="chip'+(on?" on":"")+'" onclick="toggleLangItem(\''+s+'\')">'+(on?"✓ ":"➕ ")+esc(s)+"</button>";}).join("")+"</div>");
+ var sugg=skills?["Microsoft Word","Microsoft Excel","Report writing","Data collection (Kobo/ODK)",
+   "Community mobilisation","Customer service","Cash handling","Driving licence","Teamwork",
+   "Communication","Time management","Social media"]
+  :["Somali (Native)","English (Fluent)","English (Good)","Arabic (Good)","Arabic (Basic)","Swahili (Basic)"];
+ return '<div class="card"><label>'+
+  (skills?L("Xirfadahaaga (koma u kala saar)","Your skills (separate with commas)")
+         :L("Luqadaha aad taqaan (koma u kala saar)","Languages you speak (separate with commas)"))+"</label>"+
+  '<textarea rows="3" oninput="setList(\''+kind+'\',this.value)" placeholder="'+
+  (skills?"e.g. Microsoft Excel, Report writing, Driving":"e.g. Somali (Native), English (Fluent)")+'">'+
+  esc(data[kind].join(", "))+"</textarea>"+
+  tip(L("Hoos ka dooro kuwo diyaar ah, ama adigu qor.","Tap ready-made ones below, or type your own."))+
+  '<div class="chipgrid">'+sugg.map(function(s){
+   var on=data[kind].indexOf(s)>=0;
+   return '<button class="chip'+(on?" on":"")+'" onclick="'+(skills?"toggleSkill":"toggleLangItem")+
+    "('"+s.replace(/'/g,"\\'")+"')\">"+(on?"✓ ":"")+esc(s)+"</button>";}).join("")+"</div></div>";
 }
-function setList(kind,v){data[kind]=v.split(/[,\n;]/).map(function(x){return x.trim();}).filter(Boolean);save();}
-function toggleSkill(s){var i=data.skills.indexOf(s);if(i>=0)data.skills.splice(i,1);else data.skills.push(s);save();render();}
-function toggleLangItem(s){var i=data.languages.indexOf(s);if(i>=0)data.languages.splice(i,1);else data.languages.push(s);save();render();}
+function setList(kind,v){data[kind]=v.split(/[,;\n]/).map(function(x){return x.trim();}).filter(Boolean);save();}
+function toggleSkill(s){var i=data.skills.indexOf(s);
+ if(i>=0)data.skills.splice(i,1);else data.skills.push(s);save();render(true);}
+function toggleLangItem(s){var i=data.languages.indexOf(s);
+ if(i>=0)data.languages.splice(i,1);else data.languages.push(s);save();render(true);}
+function suggestedPages(){
+ var chars=(data.summary||"").length+data.experience.length*260+data.education.length*120+
+  data.skills.join("").length+data.languages.join("").length;
+ return chars>2400?3:chars>1100?2:1;
+}
 function stepTemplate(){
  var names=settings.english?TPL_EN:TPL_SO,descs=settings.english?TPL_DESC_EN:TPL_DESC_SO;
  var cnames=settings.english?COLOR_EN:COLOR_SO;
- return "<h3>"+L("Qaabka (template) dooro","Choose a template")+'</h3><div class="tplgrid">'+
- names.map(function(n,i){
-  return '<button class="tpl'+(data.template===i?" on":"")+'" onclick="data.template='+i+';save();render()">'+
-   (i>=12?'<span class="new">NEW</span>':"")+miniTpl(i)+"<b>"+esc(n)+"</b><span>"+esc(descs[i])+"</span></button>";
- }).join("")+"</div>"+
- "<h3>"+L("Midabka","Colour")+": "+esc(cnames[data.color])+'</h3><div class="swatches">'+
- COLORS.map(function(c,i){return '<button class="sw'+(data.color===i?" on":"")+'" style="background:'+c+
-  '" onclick="data.color='+i+';save();render()">'+(data.color===i?"✓":"")+"</button>";}).join("")+"</div>"+
- "<h3>"+L("Luqadda CV-ga","CV language")+'</h3><div class="chips">'+
- '<button class="chip'+(data.cvLang===0?" on":"")+'" onclick="data.cvLang=0;save();render()">English</button>'+
- '<button class="chip'+(data.cvLang===1?" on":"")+'" onclick="data.cvLang=1;save();render()">Af-Soomaali</button></div>'+
- "<h3>"+L("Bogagga","Pages")+"</h3>"+
- '<p class="muted">'+L("Hadda: ","Now: ")+Math.round((data.layoutScale||1)*100)+"% — "+
- L("Ku soo koob haddii CV-gu dheer yahay, Buuxi haddii uu gaaban yahay.","Compress if the CV is long, Fill if it is short.")+"</p>"+
- '<div class="btnrow"><button class="btn sec" onclick="fitScale(0.88)">🗜 '+L("Ku soo koob","Compress")+"</button>"+
- '<button class="btn sec" onclick="fitScale(1.14)">📄 '+L("Buuxi bogagga","Fill pages")+"</button>"+
- '<button class="btn sec" onclick="data.layoutScale=1;save();render()">↺ 100%</button></div>'+
- '<input type="range" min="72" max="145" value="'+Math.round((data.layoutScale||1)*100)+
- '" oninput="data.layoutScale=this.value/100;save()" onchange="render()">'+
- '<h3>'+L("Hore u eeg","Preview")+'</h3><div class="cvwrap">'+cvPreviewHtml(data)+"</div>";
+ var suggested=suggestedPages(),target=data.targetPages>=1?data.targetPages:suggested;
+ return '<div class="card">'+sect(L("Qaabka CV-ga dooro (16 template)","Choose a template (16 templates)"))+
+  tip(L("Sawirka yar taabo si aad u doorato. Midka calaamadda ✓ leh ayaa hadda la doortay.",
+        "Tap a mini-preview to choose. The one with ✓ is selected."))+
+  '<div class="tplgrid">'+names.map(function(n,i){
+   return '<button class="tpl'+(data.template===i?" on":"")+
+    '" onclick="data.template='+i+';save();render(true)">'+miniTpl(i)+
+    (i>=12?'<span class="new">NEW</span>':"")+"<b>"+(data.template===i?"✓ ":"")+esc(n)+
+    '</b><span class="desc">'+esc(descs[i])+"</span></button>";}).join("")+"</div>"+
+  "<label>"+L("Midabka","Colour")+'</label><div class="swatches">'+
+  COLORS.map(function(c,i){return '<button class="sw'+(data.color===i?" on":"")+'" style="background:'+c+
+   '" onclick="data.color='+i+';save();render(true)">'+(data.color===i?"✓":"")+"</button>";}).join("")+
+  '</div><div class="colourname">'+esc(cnames[data.color])+"</div></div>"+
+  '<div class="card">'+sect(L("Luqadda CV-ga & bogagga","CV language & pages"))+
+  "<label>"+L("Luqadda CV-ga","CV language")+'</label><div class="btnrow">'+
+  '<button class="btn'+(data.cvLang===1?"":" ghost")+'" onclick="data.cvLang=1;save();render(true)">'+
+  (data.cvLang===1?"✓ ":"")+"Af-Soomaali</button>"+
+  '<button class="btn'+(data.cvLang===0?"":" ghost")+'" onclick="data.cvLang=0;save();render(true)">'+
+  (data.cvLang===0?"✓ ":"")+"English</button></div>"+
+  tip(L("Cinwaannada CV-ga oo dhan luqadda aad doorato ayay noqonayaan. Qoraalka aad qortay sidii aad u qortay ayuu ahaanayaa.",
+        "All CV headings will be in the language you choose. Your own typed text stays as you wrote it."))+
+  "<label>"+L("Inta bog ee aad rabto (taladu waa "+suggested+" bog)",
+              "How many pages do you want? (suggested: "+suggested+")")+'</label><div class="btnrow">'+
+  [1,2,3].map(function(i){var on=target===i&&data.targetPages>=1;
+   return '<button class="btn'+(on?"":" ghost")+'" onclick="data.targetPages='+i+';save();render(true)">'+
+   (on?"✓ ":"")+i+L(" bog",i===1?" page":" pages")+"</button>";}).join("")+"</div>"+
+  '<div class="btnrow"><button class="btn'+(data.fitMode===1?"":" ghost")+'" onclick="fitModeSet(1)">'+
+  (data.fitMode===1?"✓ ":"")+L("Ku soo koob","Compress (Ku soo koob)")+"</button>"+
+  '<button class="btn'+(data.fitMode===2?"":" ghost")+'" onclick="fitModeSet(2)">'+
+  (data.fitMode===2?"✓ ":"")+L("Buuxi bogagga","Fill pages (Buuxi bogagga)")+"</button></div>"+
+  (data.fitMode!==0?'<button class="btn ghost" onclick="fitModeSet(0)">'+
+   L("Caadi ka dhig (bogagga ha iskood u go'aan)","Back to normal (pages decide themselves)")+"</button>":"")+
+  tip(L("Ku soo koob: xogta bogag yar ayuu ku soo koobayaa. Buuxi bogagga: xogta inta bog ee aad dooratay ayuu ku fidinayaa.",
+        "Compress fits your content into fewer pages. Fill spreads it over the pages you chose."))+
+  '<div style="font-size:15px;font-weight:700">'+
+  L("PDF-gu wuxuu noqon doonaa "+target+" bog.","The PDF will be "+target+(target===1?" page.":" pages."))+
+  "</div></div>"+
+  '<div class="card"><div class="previewtitle">'+
+  L("Sida uu u ekaan doono — Bogga 1 / 1","Preview — Page 1 of 1")+
+  '</div><div class="cvwrap" style="margin-top:10px">'+cvPreviewHtml(data)+"</div></div>";
 }
-function fitScale(f){data.layoutScale=Math.max(0.72,Math.min(1.45,(data.layoutScale||1)*f));save();render();}
+function fitModeSet(m){data.fitMode=m;
+ if(m===1){if(data.targetPages<1)data.targetPages=suggestedPages();
+  data.layoutScale=Math.max(0.72,Math.min(1.45,(data.layoutScale||1)*0.88));}
+ else if(m===2){if(data.targetPages<1)data.targetPages=suggestedPages();
+  data.layoutScale=Math.max(0.72,Math.min(1.45,(data.layoutScale||1)*1.14));}
+ else data.layoutScale=1;
+ save();render(true);}
 function stepPreview(){
- return '<div class="cvwrap">'+cvPreviewHtml(data)+"</div>"+
- '<div class="btnrow noprint"><button class="btn" onclick="downloadCvPdf()">⬇️ PDF '+L("soo dejiso","download")+"</button>"+
- '<button class="btn sec" onclick="shareCv()">📤 '+L("Wadaag","Share")+"</button></div>"+
- '<div class="btnrow noprint"><button class="btn sec" onclick="saveCvToList()">💾 '+L("CV-gayga ku kaydi","Save to My CVs")+"</button>"+
- '<button class="btn sec" onclick="window.print()">🖨 '+L("Daabac","Print")+"</button></div>"+
- '<p class="muted noprint">📱 '+L("iPhone: PDF-ku wuxuu furmayaa Safari — badhan-ka wadaagista (Share) ka dooro \"Save to Files\" ama WhatsApp u dir.",
- "iPhone: the PDF opens in Safari — use Share to \"Save to Files\" or send via WhatsApp.")+"</p>";
+ return (!(data.name||"").trim()?'<div class="warncard">'+
+   L("⚠️ Magacaaga weli ma aadan gelin (Tallaabada 1).","⚠️ You have not entered your name yet (Step 1).")+
+   "</div>":"")+
+  '<div class="card"><div class="previewtitle">'+
+  L("Sida uu u ekaan doono — Bogga 1 / 1","Preview — Page 1 of 1")+
+  '</div><div class="cvwrap" style="margin-top:10px">'+cvPreviewHtml(data)+"</div></div>"+
+  scoreCardHtml(true)+
+  '<button class="btn noprint" onclick="downloadCvPdf()">'+
+  L("⬇  PDF ku kaydi Downloads","⬇  Save PDF to Downloads")+"</button>"+
+  '<button class="btn noprint" onclick="shareCv()">'+
+  L("📤  PDF wadaag (WhatsApp / Email)","📤  Share PDF (WhatsApp / Email)")+"</button>"+
+  '<button class="btn ghost noprint" onclick="shareCv()">'+
+  L("💬  Qoraal ahaan u wadaag","💬  Share as text")+"</button>"+
+  '<button class="btn ghost noprint" onclick="go(\'letter\')">'+
+  L("✉️  Warqad codsi shaqo samee","✉️  Make a cover letter")+"</button>"+
+  '<button class="btn ghost noprint" onclick="saveCvToList()">'+
+  L("💾  CV-gan kaydi","💾  Save this CV")+"</button>"+
+  '<p class="tip noprint">📱 '+L("iPhone: PDF-ku wuxuu furmayaa Safari — badhan-ka wadaagista (Share) ka dooro \"Save to Files\" ama WhatsApp u dir.",
+   "iPhone: the PDF opens in Safari — use Share to \"Save to Files\" or send via WhatsApp.")+"</p>";
 }
 function downloadCvPdf(){
  try{downloadBlob(makeCvPdf(data,photo||null),cvFileName(data.name,"CV"));}
@@ -844,142 +1060,193 @@ function shareCv(){shareText(cvAsText(data),"CV — "+(data.name||""));}
 function savedList(){try{return JSON.parse(localStorage.getItem(LS.saved))||[];}catch(e){return[];}}
 function saveCvToList(){
  var arr=savedList();arr.unshift(JSON.parse(JSON.stringify(data)));
+ if(arr.length>20)arr=arr.slice(0,20);
  try{localStorage.setItem(LS.saved,JSON.stringify(arr));}catch(e){}
- toast("✅ "+L("CV-ga waa la kaydiyay","CV saved"));
+ toast(L("CV-ga waa kaydsamay ✓","CV saved ✓"));
 }
-function savedHtml(){
- var arr=savedList();
- var list=arr.length?arr.map(function(o,i){
-  var d=normalizeCv(o);
-  return '<div class="saveditem"><span style="font-size:26px">📄</span><span style="flex:1"><b>'+
-   esc(d.name||L("Magac la'aan","No name"))+"</b><br><span class=\"muted\">"+esc(d.title||"")+" · "+
-   esc((settings.english?TPL_EN:TPL_SO)[d.template])+'</span></span>'+
-   '<button class="btn small" onclick="openSaved('+i+')">'+L("Fur","Open")+"</button>"+
-   '<button class="del" onclick="delSaved('+i+')">🗑</button></div>';
- }).join(""):'<p class="muted">'+L("Weli CV ma aadan kaydin. CV samee, kadibna tallaabada ugu dambeysa ka kaydi.",
-   "No saved CVs yet. Make a CV, then save it from the last step.")+"</p>";
- return '<div class="card"><h2>📁 '+L("CV-gayga","My CVs")+"</h2>"+list+
- '<div class="btnrow"><button class="btn" onclick="newCv()">➕ '+L("CV cusub","New CV")+"</button></div></div>"+scoreCardHtml(true);
-}
-function openSaved(i){var arr=savedList();if(arr[i]){data=normalizeCv(arr[i]);save();go("wizard",7);}}
-function delSaved(i){if(!confirm(L("CV-gan ma tirtirtaa?","Delete this CV?")))return;
- var arr=savedList();arr.splice(i,1);localStorage.setItem(LS.saved,JSON.stringify(arr));render();}
-function newCv(){if(!confirm(L("CV cusub ma bilowdaa? Kan hadda jira waa la beddelayaa (kaydsan haddii aad kaydisay).",
- "Start a new CV? The current one will be replaced (saved copies stay).")))return;
- data=blankCv();save();go("wizard",1);}
-/* ================= COVER LETTER SCREEN ================= */
+/* ================= COVER LETTER (same as APK) ================= */
 function letterHtml(){
+ if(!(data.clText||"").trim()){data.clText=genLetter(data);data.clGenerated=data.clText;save();}
  var starters=data.clLang===1?STARTERS_SO:STARTERS_EN;
- var styles=settings.english?["General job","NGO / Government formal","Entry-level"]
-   :["Shaqo guud","NGO / Dowladda rasmi","Bilow shaqo"];
- var availChips=[["immediately",L("Isla markiiba","Immediately")],["in one week",L("Toddobaad gudahood","In one week")],
-  ["in two weeks",L("Laba toddobaad gudahood","In two weeks")]];
- return '<div class="card"><h2>✉️ '+L("Warqad codsi","Cover letter")+"</h2>"+
- '<div class="chips"><button class="chip'+(data.clLang===0?" on":"")+'" onclick="data.clLang=0;save();render()">English</button>'+
- '<button class="chip'+(data.clLang===1?" on":"")+'" onclick="data.clLang=1;save();render()">Af-Soomaali</button></div>'+
- "<label>"+L("Nooca warqadda","Letter type")+'</label><div class="chips">'+
- styles.map(function(s,i){return '<button class="chip'+(data.clStyle===i?" on":"")+'" onclick="data.clStyle='+i+';save();render()">'+esc(s)+"</button>";}).join("")+"</div>"+
- field(L("Shirkadda / hay'adda","Company / organisation"),"clCompany","text","")+
- field(L("Shaqada aad codsanayso","Position you apply for"),"clPosition","text","")+
- field(L("Magaca maamulaha (ikhtiyaari)","Hiring manager name (optional)"),"clManager","text","")+
- field(L("Sannadaha khibradda","Years of experience"),"clYears","text","3")+
- "<label>"+L("Goorma ayaad bilaabi kartaa?","When can you start?")+'</label><div class="chips">'+
- availChips.map(function(a){return '<button class="chip'+(data.clAvailability===a[0]?" on":"")+
-  '" onclick="data.clAvailability=\''+a[0]+'\';save();render()">'+esc(a[1])+"</button>";}).join("")+"</div>"+
- "<label>"+L("Maxaad ku habboon tahay? (jumladaha hoose taabo si aad u darto)","Why do you fit? (tap sentences below to add)")+"</label>"+
- '<textarea oninput="data.clHighlights=this.value;save()">'+esc(data.clHighlights)+"</textarea>"+
- '<div class="chips">'+starters.map(function(s,i){
-   return '<button class="chip" onclick="addStarter('+i+')">➕ '+esc(s[0])+"</button>";}).join("")+"</div>"+
- '<div class="btnrow"><button class="btn" onclick="generateLetter()">✨ '+L("Warqadda samee","Generate letter")+"</button></div>"+
- (data.clText?"<label>"+L("Warqaddaada (waad beddeli kartaa)","Your letter (you can edit it)")+"</label>"+
-  '<textarea style="min-height:340px" oninput="data.clText=this.value;save()">'+esc(data.clText)+"</textarea>"+
-  '<div class="btnrow"><button class="btn" onclick="downloadLetterPdf()">⬇️ PDF</button>'+
-  '<button class="btn sec" onclick="shareText(data.clText,\'Cover letter\')">📤 '+L("Wadaag qoraal","Share text")+"</button></div>":"")+
- "</div>";
+ var styles=settings.english?["General job","NGO / Government (formal)","Entry-level (first job)"]
+   :["Shaqo guud","NGO / Dowladda (rasmi)","Bilow shaqo (khibrad la'aan)"];
+ var styleDesc=settings.english?["For companies and most jobs","Formal tone for organisations",
+   "No experience yet — motivation first"]
+   :["Shirkadaha iyo shaqooyinka badankood","Cod rasmi ah oo hay'adaha ku habboon",
+     "Khibrad weli ma lihid — dadaalkaaga muuji"];
+ var soLetter=data.clLang===1;
+ var avail=soLetter?[["Isla markiiba","isla markiiba"],["Toddobaad gudahood","toddobaad gudahood"],
+   ["Laba toddobaad","laba toddobaad gudahood"],["Waa la wada hadli karaa","waqti la wada hadli karo"]]
+  :[["Immediately","immediately"],["In one week","in one week"],["In two weeks","in two weeks"],
+    ["Negotiable","at your convenience"]];
+ return '<div class="card">'+sect(L("Warqad codsi shaqo","Cover letter"))+
+  tip(L("Su'aalaha hoose ka jawaab, warqad xirfad leh ayaa si toos ah kuu samaysmaysa luqadda aad doorato. Magacaaga iyo xogta CV-gaaga waa la isticmaalayaa.",
+        "Answer below and a professional letter is written for you in the language you choose. Your name and CV details are used automatically."))+
+  "<label>"+L("Luqadda warqadda","Letter language")+'</label><div class="btnrow">'+
+  '<button class="btn'+(data.clLang===1?"":" ghost")+'" onclick="setCoverLang(1)">'+
+  (data.clLang===1?"✓ ":"")+"Af-Soomaali</button>"+
+  '<button class="btn'+(data.clLang===0?"":" ghost")+'" onclick="setCoverLang(0)">'+
+  (data.clLang===0?"✓ ":"")+"English</button></div>"+
+  "<label>"+L("1. Nooca warqadda","1. Letter type")+"</label>"+
+  styles.map(function(s,i){return '<button class="btn left'+(data.clStyle===i?"":" ghost")+
+   '" onclick="data.clStyle='+i+';save();render(true)">'+(data.clStyle===i?"✓  ":"")+
+   esc(s)+"<br>"+esc(styleDesc[i])+"</button>";}).join("")+
+  field(L("2. Shirkadda / Hay'adda aad codsanayso","2. Company / Organisation"),"clCompany","text",
+    L("Tusaale: Save the Children","e.g. Save the Children"))+
+  field(L("3. Shaqada aad codsanayso","3. Position you are applying for"),"clPosition","text",
+    L("Tusaale: Field Officer","e.g. Field Officer"))+
+  field(L("4. Magaca qofka shaqaalaysiinaya (ikhtiyaari)","4. Hiring manager's name (optional)"),
+    "clManager","text",L("Tusaale: Mr Ahmed — haddii aadan aqoon, madhan dhaaf","e.g. Mr Ahmed — leave empty if unknown"))+
+  field(L("5. Immisa sano khibrad ah ayaad leedahay?","5. How many years of experience do you have?"),
+    "clYears","text",L("Tusaale: 5  (bilow shaqo haddii aad tahay, madhan dhaaf)","e.g. 5  (leave empty for entry-level)"))+
+  field(L("6. Goormaad shaqada bilaabi kartaa?","6. When can you start?"),"clAvailability","text",
+    soLetter?"Tusaale: isla markiiba":"e.g. immediately")+
+  '<div class="chipgrid">'+avail.map(function(a){
+   return '<button class="chip'+(data.clAvailability===a[1]?" on":"")+
+    '" onclick="data.clAvailability=\''+a[1]+'\';save();render(true)">'+esc(a[0])+"</button>";}).join("")+"</div>"+
+  "<label style=\"margin-top:14px\">"+L("7. Maxaad shaqadan ugu habboon tahay?","7. Why are you right for this job?")+"</label>"+
+  tip(L("Hoos ka dooro jumlado diyaar ah oo luqadda warqadda ku qoran — sanduuqa ayay ku darasmayaan. Adiguna waad ku dari kartaa.",
+        "Tap ready-made sentences below in the letter language — they are added to the box. You can also type your own."))+
+  '<textarea rows="4" oninput="data.clHighlights=this.value;save()" placeholder="'+
+  esc(L("Jumlado halkan ku darasmaya...","Sentences appear here..."))+'">'+esc(data.clHighlights)+"</textarea>"+
+  '<div class="chipgrid">'+starters.map(function(s,i){
+   return '<button class="chip" onclick="addStarter('+i+')">+ '+esc(s[0])+"</button>";}).join("")+"</div>"+
+  '<button class="btn" style="margin-top:14px" onclick="generateLetter()">'+
+  L("✉️  Warqadda samee / cusboonaysii","✉️  Generate / update letter")+"</button></div>"+
+  '<div class="card">'+sect(data.clLang===1
+    ?L("Warqaddaada (Af-Soomaali) — waad beddeli kartaa","Your letter (Somali) — tap to edit")
+    :L("Warqaddaada (Ingiriisi) — waad beddeli kartaa","Your letter (English) — tap to edit"))+
+  tip(L("Qoraalka taabo si aad wax uga beddesho ka hor intaadan dirin.",
+        "Tap the text to change anything before sending."))+
+  '<textarea style="min-height:340px;font-size:14.5px" oninput="data.clText=this.value;save()">'+
+  esc(data.clText)+"</textarea></div>"+
+  '<button class="btn" onclick="downloadLetterPdf()">'+
+  L("📤  Warqadda PDF ahaan u wadaag","📤  Share letter as PDF")+"</button>"+
+  '<button class="btn ghost" onclick="downloadLetterPdf()">'+
+  L("⬇  Warqadda PDF ku kaydi Downloads","⬇  Save letter PDF to Downloads")+"</button>"+
+  '<button class="btn ghost" onclick="shareText(data.clText,\'Cover letter\')">'+
+  L("💬  Qoraal ahaan u wadaag","💬  Share as text")+"</button>"+
+  '<button class="btn ghost" onclick="go(\'home\')">'+L("← Dib u noqo","← Back")+"</button>";
+}
+function setCoverLang(lang){
+ if(data.clLang===lang){render(true);return;}
+ var edited=(data.clText||"").trim()&&data.clText!==data.clGenerated;
+ data.clLang=lang;
+ if(!edited){data.clText=genLetter(data);data.clGenerated=data.clText;}
+ save();render(true);
+ if(edited)toast(L("Luqaddu waa beddeshay. Warqadda dib u samee si luqadda cusub u soo baxdo.",
+  "Language changed. Regenerate the letter to use the new language."));
 }
 function addStarter(i){
  var s=(data.clLang===1?STARTERS_SO:STARTERS_EN)[i][1];
+ if(data.clHighlights.indexOf(s)>=0)return;
  data.clHighlights=(data.clHighlights.trim()?data.clHighlights.trim()+" ":"")+s;
- save();render();
+ save();render(true);
 }
 function generateLetter(){
  if(data.clText&&data.clText!==data.clGenerated&&
     !confirm(L("Warqadda aad beddeshay waa la beddelayaa. Ma sii wadaa?","Your edited letter will be replaced. Continue?")))return;
- data.clText=genLetter(data);data.clGenerated=data.clText;save();render();
- toast("✅ "+L("Warqaddu waa diyaar","Letter ready"));
+ data.clText=genLetter(data);data.clGenerated=data.clText;save();render(true);
+ toast(L("Warqaddu waa diyaar ✓","Letter ready ✓"));
 }
 function downloadLetterPdf(){
  try{downloadBlob(makeLetterPdf(data.clText,COLORS[data.color]),cvFileName(data.name,"Cover-Letter"));}
  catch(e){toast(L("PDF-ku wuu fashilmay","PDF failed"));}
 }
-/* ================= JOB MATCHING ================= */
+/* ================= JOB MATCHING (same as APK) ================= */
 function jobHtml(){
  var names=settings.english?JOB_EN:JOB_SO;
- var html='<div class="card"><h2>🎯 '+L("Shaqo raadinta","Job matching")+"</h2>"+
- '<p class="muted">'+L("Shaqada aad rabto dooro — template ku habboon, xirfado iyo jumlad soo koobid ayaan kuu soo jeedinaynaa.",
- "Choose the job you want — we suggest a matching template, skills and a summary sentence.")+'</p><div class="menu">'+
- names.map(function(n,i){
-  return '<button class="mitem" style="'+(data.targetJob===i?"border-color:var(--brand);border-width:2.5px":"")+
-   '" onclick="data.targetJob='+i+';save();render()"><span class="ic">'+JOB_ICONS[i]+"</span><b>"+esc(n)+"</b>"+
-   (data.targetJob===i?'<span style="color:var(--brand);font-weight:800">✓ '+L("La doortay","Selected")+"</span>":"")+"</button>";
- }).join("")+"</div></div>";
- if(data.targetJob>=0){
-  var j=data.targetJob,tnames=settings.english?TPL_EN:TPL_SO;
-  html+='<div class="card"><h2>'+JOB_ICONS[j]+" "+esc(names[j])+"</h2>"+
-  "<h3>"+L("Template-yada ku habboon — taabo si aad u doorato","Recommended templates — tap to apply")+'</h3><div class="tplgrid">'+
-  JOB_TPL[j].map(function(t){
-   return '<button class="tpl'+(data.template===t?" on":"")+'" onclick="data.template='+t+';save();render()">'+
-    miniTpl(t)+"<b>"+esc(tnames[t])+"</b></button>";}).join("")+"</div>"+
-  "<h3>"+L("Xirfado la soo jeediyay — taabo si aad CV-gaaga ugu darto","Suggested skills — tap to add to your CV")+'</h3><div class="chips">'+
-  JOB_SKILLS[j].map(function(s){var on=data.skills.indexOf(s)>=0;
-   return '<button class="chip'+(on?" on":"")+'" onclick="toggleSkill(\''+s.replace(/'/g,"\\'")+'\')">'+(on?"✓ ":"➕ ")+esc(s)+"</button>";}).join("")+"</div>"+
-  "<h3>"+L("Jumlad soo koobid oo diyaar ah","Ready summary sentence")+"</h3>"+
-  '<div class="ex">'+esc(data.cvLang===1?JOB_SUM_SO[j]:JOB_SUM_EN[j])+"</div>"+
-  '<div class="btnrow"><button class="btn sec" onclick="useJobSummary()">➕ '+L("Soo koobiddayda ku dar","Add to my summary")+"</button>"+
-  '<button class="btn" onclick="go(\'wizard\',7)">'+L("CV-ga eeg","See my CV")+" ➜</button></div></div>";
- }
+ var html='<div class="card">'+sect(L("🎯 Shaqo raadinta","🎯 Job matching"))+
+  tip(L("Shaqada aad raadinayso dooro — template-ka ku habboon, xirfadaha muhiimka ah iyo jumlad soo koobid ah ayaan kuu soo jeedinaynaa.",
+        "Choose the job you want — we suggest the best template, key skills and a summary sentence."))+
+  '<div class="jobgrid">'+names.map(function(n,i){
+   var on=data.targetJob===i;
+   return '<button class="btn'+(on?"":" ghost")+'" onclick="data.targetJob='+i+';save();render(true)">'+
+    (on?"✓ ":"")+JOB_ICONS[i]+" "+esc(n)+"</button>";}).join("")+"</div></div>";
+ if(data.targetJob<0)return html+tip(L("Kor ka dooro nooca shaqada aad rabto.","Choose your job type above."));
+ var j=data.targetJob,tnames=settings.english?TPL_EN:TPL_SO,tdescs=settings.english?TPL_DESC_EN:TPL_DESC_SO;
+ var starter=data.cvLang===1?JOB_SUM_SO[j]:JOB_SUM_EN[j];
+ html+='<div class="card">'+sect(L("Template-ka ku habboon","Recommended templates"))+
+  tip(L("Mid taabo si CV-gaagu u isticmaalo.","Tap one to use it for your CV."))+
+  JOB_TPL[j].map(function(t){var cur=data.template===t;
+   return '<button class="btn left'+(cur?"":" ghost")+'" onclick="useJobTemplate('+t+')">'+
+    (cur?"✓ ":"")+esc(tnames[t])+" — "+esc(tdescs[t])+"</button>";}).join("")+"</div>"+
+  '<div class="card">'+sect(L("Xirfadaha muhiimka ah","Key skills for this job"))+
+  tip(L("Kuwa aad taqaan taabo — xirfadahaaga ayay ku darasmayaan.",
+        "Tap the ones you have — they are added to your skills."))+
+  '<div class="chipgrid">'+JOB_SKILLS[j].map(function(s){
+   var have=data.skills.some(function(x){return x.toLowerCase()===s.toLowerCase();});
+   return '<button class="chip'+(have?" on":"")+'" onclick="addJobSkill(\''+s.replace(/'/g,"\\'")+'\')">'+
+    (have?"✓ ":"")+esc(s)+"</button>";}).join("")+"</div></div>"+
+  '<div class="card">'+sect(L("Jumlad soo koobid ah","Summary starter"))+
+  '<div class="answerbox">“'+esc(starter)+'”</div>'+
+  '<button class="btn" onclick="useJobSummary()">'+L("✚  Soo koobiddayda ku dar","✚  Add to my summary")+"</button>"+
+  '<button class="btn ghost" onclick="go(\'wizard\',6)">'+L("📄  CV-gayga fur","📄  Open my CV")+"</button></div>";
  return html;
 }
+function useJobTemplate(t){data.template=t;save();
+ toast(L("Template-ka waa la doortay ✓ Tallaabada 6aad ka eeg.","Template chosen ✓ See it in Step 6."));
+ render(true);}
+function addJobSkill(s){
+ if(data.skills.some(function(x){return x.toLowerCase()===s.toLowerCase();}))return;
+ data.skills.push(s);save();toast(L("Xirfadda waa lagu daray ✓","Skill added ✓"));render(true);}
 function useJobSummary(){
  var s=data.cvLang===1?JOB_SUM_SO[data.targetJob]:JOB_SUM_EN[data.targetJob];
- data.summary=data.summary.trim()?data.summary.trim()+" "+s:s;
- save();toast("✅ "+L("Soo koobidda waa lagu daray","Added to your summary"));
+ if(data.summary.indexOf(s)>=0){toast(L("Hore ayay ugu jirtaa soo koobiddaada.","It is already in your summary."));return;}
+ data.summary=data.summary.trim()?data.summary.trim()+" "+s:s;save();
+ toast(L("Soo koobidda waa lagu daray ✓ Tallaabada 1aad ka beddeli kartaa.",
+         "Added to your summary ✓ Edit it in Step 1."));
 }
-/* ================= INTERVIEW ================= */
+/* ================= INTERVIEW (same as APK) ================= */
+var openQs={};
 function interviewHtml(){
- return '<div class="card"><h2>🎤 '+L("Interview diyaarinta","Interview preparation")+"</h2>"+
- '<p class="muted">'+L("Su'aalaha ugu badan, sharraxaad Af-Soomaali ah iyo jawaab tusaale ah oo English ah. Su'aal taabo si aad u furto.",
- "The most common questions, with Somali explanation and an example answer in English. Tap a question to open it.")+"</p>"+
- INTERVIEW.map(function(q,i){
-  return '<div class="qcard'+(openQ===i?" open":"")+'"><button onclick="openQ=openQ==='+i+"?-1:"+i+';render()">'+
-   (i+1)+". "+esc(q[0])+'<br><span class="muted" style="font-weight:400">'+esc(q[1])+"</span></button>"+
-   '<div class="qbody"><p>💡 '+esc(q[2])+'</p><div class="ex"><b>'+L("Jawaab tusaale (English):","Example answer (English):")+"</b><br>"+
-   esc(q[3])+'</div><p class="muted"><b>'+L("Macnaha:","Meaning:")+"</b> "+esc(q[4])+"</p></div></div>";
- }).join("")+"</div>";
+ return '<div class="card">'+sect(L("🎤 Interview diyaarinta","🎤 Interview preparation"))+
+  '<p class="muted" style="font-size:14.5px">'+
+  L("Su'aalaha wareysiga ugu badan, sharraxaad Af-Soomaali ah, iyo jawaab tusaale ah oo Ingiriisi ah. Su'aal taabo si jawaabtu u soo baxdo. Jawaabaha cod dheer ku tababarso ka hor wareysiga.",
+    "The most common interview questions, explained in Somali, with example answers in English. Tap a question to see the answer. Practise out loud before your interview.")+
+  "</p></div>"+
+  INTERVIEW.map(function(q,i){
+   var open=!!openQs[i];
+   return '<div class="card"><button class="qhead" onclick="openQs['+i+']=!openQs['+i+'];render(true)">'+
+    '<span class="qnum">'+(i+1)+'</span><span class="qtx"><b>'+esc(q[0])+"</b><span>"+esc(q[1])+
+    '</span></span><span class="qchev">'+(open?"▾":"›")+"</span></button>"+
+    (open?'<p class="qexpl">💡 '+esc(q[2])+"</p>"+
+     "<label>"+L("Jawaab tusaale ah (Ingiriisi):","Example answer (English):")+"</label>"+
+     '<div class="answerbox">“'+esc(q[3])+'”</div>'+
+     "<label>"+L("Macnaheeda Af-Soomaali:","What it means in Somali:")+"</label>"+
+     '<p class="muted" style="font-size:14px;margin:0">'+esc(q[4])+"</p>":"")+"</div>";
+  }).join("")+
+  tip(L("Talo: wareysiga ka hor CV-gaaga mar kale eeg, oo su'aalaha kor ku qoran cod dheer ku tababarso. Guul baan kuu rajaynaynaa! 🍀",
+        "Tip: read your CV again before the interview and practise these questions out loud. Good luck! 🍀"));
 }
-/* ================= SETTINGS + BACKUP ================= */
+/* ================= SETTINGS + BACKUP (same order as APK) ================= */
 function settingsHtml(){
  var anames=settings.english?ACCENT_EN:ACCENT_SO;
- return '<div class="card"><h2>⚙️ '+L("Settings","Settings")+"</h2>"+
- "<label>"+L("Luqadda app-ka","App language")+'</label><div class="chips">'+
- '<button class="chip'+(!settings.english?" on":"")+'" onclick="settings.english=false;saveSettings();render()">Af-Soomaali</button>'+
- '<button class="chip'+(settings.english?" on":"")+'" onclick="settings.english=true;saveSettings();render()">English</button></div>'+
- "<label>"+L("Muuqaalka","Appearance")+'</label><div class="chips">'+
- '<button class="chip'+(!settings.dark?" on":"")+'" onclick="settings.dark=false;saveSettings();render()">☀️ '+L("Iftiin","Light")+"</button>"+
- '<button class="chip'+(settings.dark?" on":"")+'" onclick="settings.dark=true;saveSettings();render()">🌙 '+L("Madow","Dark")+"</button></div>"+
- "<label>"+L("Midabka app-ka","App colour")+": "+esc(anames[settings.accent])+'</label><div class="swatches">'+
- ACCENTS.map(function(c,i){return '<button class="sw'+(settings.accent===i?" on":"")+'" style="background:'+c+
-  '" onclick="settings.accent='+i+';saveSettings();render()">'+(settings.accent===i?"✓":"")+"</button>";}).join("")+"</div></div>"+
- '<div class="card"><h2>💾 '+L("Backup — xogtaada kaydi / soo celi","Backup — save / restore your data")+"</h2>"+
- '<p class="muted">'+L("Backup file-ka waa isla qaabka app-ka Android — telefoon kale ama computer ayaad ku wareejin kartaa. Soo celintu waxay beddelaysaa xogta hadda jirta.",
- "The backup file uses the same format as the Android app — move it to another phone or computer. Restoring replaces current data.")+"</p>"+
- '<div class="btnrow"><button class="btn" onclick="exportBackup()">⬇️ '+L("Backup soo dejiso","Download backup")+"</button>"+
- '<button class="btn sec" onclick="document.getElementById(\'bkFile\').click()">⬆️ '+L("Backup soo celi","Restore backup")+"</button></div>"+
- '<input type="file" id="bkFile" accept=".json,application/json" class="hidden" onchange="importBackup(this)"></div>'+
- '<div class="card"><h2>📱 '+L("App-ka Android","Android app")+"</h2>"+
- '<p class="muted">'+L("Telefoon Android ah haddii aad haysato, app-ka rasmiga ah waa bilaash:","If you have an Android phone, the official app is free:")+
- ' <a href="https://cvmaker-soomaali.github.io/" target="_blank" rel="noopener">cvmaker-soomaali.github.io</a></p>'+
- '<p class="muted">CV Maker Soomaali — web version v1.4 · '+L("Bilaash, xogtaadu qalabkaaga ayay ku jirtaa.","Free, your data stays on your device.")+"</p></div>";
+ return '<div class="card">'+sect("⚙️ Settings")+
+  "<label>"+L("Midabka app-ka","App colour")+'</label><div class="swatches">'+
+  ACCENTS.map(function(c,i){return '<button class="sw small'+(settings.accent===i?" on":"")+
+   '" style="background:'+c+'" onclick="settings.accent='+i+';saveSettings();render(true)">'+
+   (settings.accent===i?"✓":"")+"</button>";}).join("")+"</div>"+
+  '<div class="colourname">'+esc(anames[settings.accent])+"</div>"+
+  "<label style=\"margin-top:14px\">"+L("Muuqaalka (theme)","Appearance (theme)")+'</label><div class="btnrow">'+
+  '<button class="btn'+(!settings.dark?"":" ghost")+'" onclick="settings.dark=false;saveSettings();render(true)">'+
+  "☀️  "+L("Iftiin (Light)","Light")+"</button>"+
+  '<button class="btn'+(settings.dark?"":" ghost")+'" onclick="settings.dark=true;saveSettings();render(true)">'+
+  "🌙  "+L("Madow (Dark)","Dark")+"</button></div>"+
+  "<label>"+L("Luqadda app-ka","App language")+'</label><div class="btnrow">'+
+  '<button class="btn'+(!settings.english?"":" ghost")+'" onclick="settings.english=false;saveSettings();render(true)">Af-Soomaali</button>'+
+  '<button class="btn'+(settings.english?"":" ghost")+'" onclick="settings.english=true;saveSettings();render(true)">English</button>'+
+  "</div></div>"+
+  '<div class="card">'+sect(L("💾 Backup (kaydinta xogtaada)","💾 Backup (save your data)"))+
+  tip(L("CV-yadaada oo dhan hal file ayaad u kaydsan kartaa, tusaale ahaan Google Drive-kaaga. Telefoon cusub markaad hesho, file-kaas ayaad ku soo celin kartaa. Internet iyo account midna looma baahna.",
+        "Save all your CVs into one file, for example in your Google Drive. On a new phone you can restore from that file. No internet or account needed."))+
+  '<button class="btn" onclick="exportBackup()">'+L("⬇  Backup file samee (export)","⬇  Create backup file")+"</button>"+
+  '<button class="btn ghost" onclick="document.getElementById(\'bkFile\').click()">'+
+  L("⬆  Backup soo celi (import)","⬆  Restore from backup")+"</button>"+
+  '<input type="file" id="bkFile" accept=".json,application/json" class="hidden" onchange="importBackup(this)"></div>'+
+  tip(L("CV Maker Soomaali v1.4 — internet la'aan ayuu shaqeeyaa, ogolaansho (permissions) midna ma codsado.",
+        "CV Maker Soomaali v1.4 — works offline, asks for no permissions."))+
+  '<button class="btn ghost" onclick="go(\'home\')">'+L("← Dib u noqo","← Back")+"</button>";
 }
 function exportBackup(){
  var photoB64=photo?(photo.split(",")[1]||""):"";
@@ -1016,15 +1283,24 @@ function pickPhoto(){
   img.src=url;};
  inp.click();
 }
-function removePhoto(){photo="";data.hasPhoto=false;localStorage.removeItem(LS.photo);save();render();}
+function removePhoto(){photo="";data.hasPhoto=false;localStorage.removeItem(LS.photo);save();render(true);}
+function recropPhoto(){
+ if(!photo)return;var img=new Image();
+ img.onload=function(){cropImg=img;cropScale=Math.max(300/img.width,300/img.height);
+  cropX=(300-img.width*cropScale)/2;cropY=(300-img.height*cropScale)/2;showCrop();};
+ img.src=photo;
+}
 function showCrop(){
  document.getElementById("overlay").innerHTML=
- '<div class="modal"><div class="box"><h2 style="margin-top:0">✂️ '+L("Sawirka gooy","Crop photo")+"</h2>"+
- '<p class="muted">'+L("Sawirka jiid si aad u dhaqaajiso, zoom-kana isticmaal.","Drag the photo to move it, use zoom to fit.")+"</p>"+
+ '<div class="modal"><div class="box"><h2 class="sect">'+L("✂️ Sawirka gooy","✂️ Crop your photo")+"</h2>"+
+ '<p class="tip">💡 '+L("Sawirka faraha ku dhaqaaji si wejigaagu dhexda u galo. Laba farood ku weynee/yaree, ama badhamada isticmaal.",
+  "Drag the photo so your face is in the middle. Pinch with two fingers to zoom, or use the buttons.")+"</p>"+
  '<canvas id="cropCanvas" width="300" height="300"></canvas>'+
- '<input type="range" id="cropZoom" min="100" max="350" value="100" oninput="cropZoom(this.value)">'+
- '<div class="btnrow"><button class="btn sec" onclick="closeCrop()">'+L("Jooji","Cancel")+"</button>"+
- '<button class="btn" onclick="saveCrop()">💾 '+L("Kaydi sawirka","Save photo")+"</button></div></div></div>";
+ '<div class="btnrow"><button class="btn ghost" onclick="cropZoomBy(0.85)">'+L("➖ Yaree","➖ Zoom out")+"</button>"+
+ '<button class="btn ghost" onclick="cropZoomBy(1.18)">'+L("➕ Weynee","➕ Zoom in")+"</button></div>"+
+ '<button class="btn" onclick="saveCrop()">'+L("✓  Sawirka kaydi","✓  Save photo")+"</button>"+
+ '<button class="btn ghost" onclick="closeCrop()">'+L("Jooji (sawirkii hore ha ahaado)","Cancel (keep previous photo)")+
+ "</button></div></div>";
  var cv=document.getElementById("cropCanvas");
  function pos(e){var r=cv.getBoundingClientRect();
   var t=e.touches?e.touches[0]:e;
@@ -1034,6 +1310,13 @@ function showCrop(){
   cropX+=p.x-dragging.x;cropY+=p.y-dragging.y;dragging=p;drawCrop();});
  cv.addEventListener("pointerup",function(){dragging=null;});
  drawCrop();
+}
+function cropZoomBy(f){
+ var base=Math.max(300/cropImg.width,300/cropImg.height);
+ var zoom=Math.max(1,Math.min(3.5,(cropScale/base)*f));
+ var ns=base*zoom;
+ cropX=150-(150-cropX)*ns/cropScale;cropY=150-(150-cropY)*ns/cropScale;
+ cropScale=ns;drawCrop();
 }
 function cropZoom(v){
  var base=Math.max(300/cropImg.width,300/cropImg.height);
@@ -1058,8 +1341,8 @@ function saveCrop(){
  ctx.drawImage(cropImg,cropX*2,cropY*2,cropImg.width*cropScale*2,cropImg.height*cropScale*2);
  photo=out.toDataURL("image/jpeg",0.85);
  try{localStorage.setItem(LS.photo,photo);}catch(e){toast(L("Sawirku wuu weyn yahay — mid kale isku day","Photo too large — try another"));}
- data.hasPhoto=true;save();closeCrop();render();
- toast("✅ "+L("Sawirku waa kaydsan yahay","Photo saved"));
+ data.hasPhoto=true;save();closeCrop();render(true);
+ toast(L("Sawirka waa kaydsamay ✓","Photo saved ✓"));
 }
 function closeCrop(){document.getElementById("overlay").innerHTML="";cropImg=null;}
 /* ================= INIT ================= */

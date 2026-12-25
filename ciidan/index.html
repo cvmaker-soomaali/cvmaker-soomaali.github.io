@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>CIIDANKA — Galitaan Sir Ah</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#1a1f14;color:#e8e6d5;min-height:100vh}
+.camo{background:
+ radial-gradient(ellipse 180px 90px at 15% 20%,#3d4a26 60%,transparent 61%),
+ radial-gradient(ellipse 220px 110px at 80% 12%,#2c3619 60%,transparent 61%),
+ radial-gradient(ellipse 160px 100px at 65% 45%,#4a5527 60%,transparent 61%),
+ radial-gradient(ellipse 200px 90px at 25% 70%,#232b15 60%,transparent 61%),
+ radial-gradient(ellipse 150px 80px at 88% 82%,#3d4a26 60%,transparent 61%),
+ radial-gradient(ellipse 130px 70px at 45% 92%,#556233 60%,transparent 61%),
+ #2e3a1e}
+/* ---- fingerprint screen ---- */
+#scan{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.badge{font-size:52px;margin-bottom:6px}
+h1{font-size:30px;letter-spacing:4px;color:#d8e0b8;text-shadow:0 2px 8px #000}
+.sub{letter-spacing:3px;font-size:12px;color:#a9b784;margin:6px 0 4px;text-transform:uppercase}
+.warn{margin:14px 0 26px;padding:8px 16px;border:1px solid #8a9455;border-radius:6px;background:rgba(0,0,0,.35);font-size:13px;color:#cfd8a8}
+#fp{width:150px;height:150px;border-radius:50%;border:3px solid #9aa860;background:radial-gradient(circle at 50% 40%,#46552a,#242e16 75%);display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;position:relative;box-shadow:0 0 0 6px rgba(154,168,96,.15),0 10px 30px rgba(0,0,0,.6)}
+#fp svg{width:92px;height:92px;stroke:#cfe08a;fill:none;stroke-width:2.4;stroke-linecap:round}
+#fp.scanning svg{stroke:#ffe98a}
+#ring{position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(#ffe98a calc(var(--p,0)*1%),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}
+#status{margin-top:22px;font-size:16px;color:#e8e6d5;min-height:24px}
+#pct{font-size:13px;color:#a9b784;margin-top:4px;min-height:18px;letter-spacing:2px}
+/* ---- chat screen ---- */
+#chat{display:none;min-height:100vh;flex-direction:column;background:#0b141a}
+#chead{background:#1f2c34;padding:10px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+#chead .ava{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#556233,#2c3619);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+#chead .t{font-weight:700;font-size:16px;color:#e9edef}
+#chead .s{font-size:12px;color:#8696a0}
+#msgs{flex:1;padding:14px 10px 30px;background:
+ radial-gradient(ellipse 160px 80px at 20% 15%,rgba(61,74,38,.25) 60%,transparent 61%),
+ radial-gradient(ellipse 200px 100px at 85% 40%,rgba(44,54,25,.25) 60%,transparent 61%),
+ radial-gradient(ellipse 150px 90px at 40% 75%,rgba(74,85,39,.2) 60%,transparent 61%),#0b141a}
+.day{text-align:center;margin:6px auto 14px;background:#182229;color:#8696a0;font-size:12px;padding:5px 12px;border-radius:8px;width:max-content}
+.msg{background:#1f2c34;border-radius:10px;border-top-left-radius:2px;padding:7px 10px 6px;margin:0 0 8px;max-width:86%;box-shadow:0 1px 1px rgba(0,0,0,.4)}
+.msg .name{font-size:13px;font-weight:700;color:#c9a44c;letter-spacing:1px}
+.msg .txt{font-size:15px;color:#e9edef;margin-top:2px}
+.msg .time{font-size:11px;color:#8696a0;text-align:right;margin-top:3px}
+.voice{background:#144d37;border-top-left-radius:10px;max-width:92%}
+.voice .name{color:#ffe98a}
+.vrow{display:flex;align-items:center;gap:10px;margin-top:6px}
+#play{width:48px;height:48px;border-radius:50%;border:none;background:#00a884;color:#fff;font-size:20px;cursor:pointer;flex:none}
+.bars{display:flex;align-items:center;gap:2px;flex:1;height:34px}
+.bars i{flex:1;background:#8696a0;border-radius:2px;min-width:2px}
+.bars i.on{background:#53bdeb}
+.vmeta{display:flex;justify-content:space-between;font-size:11px;color:#aebac1;margin-top:4px}
+.likes{margin-top:8px;font-size:14px;color:#e9edef}
+.likes b{color:#ff5c7a}
+</style>
+</head>
+<body>
+
+<div id="scan" class="camo">
+  <div class="badge">🎖️</div>
+  <h1>CIIDANKA</h1>
+  <div class="sub">Galitaan Sir Ah · Restricted Access</div>
+  <div class="warn">⚠️ Aaggan waa mid ciidan oo sir ah. Aqoonsi la'aan lama geli karo.</div>
+  <div id="fp"><div id="ring"></div>
+    <svg viewBox="0 0 100 100">
+      <path d="M50 12a26 26 0 0 1 26 26c0 14-2 24-5 34"/>
+      <path d="M50 22a16 16 0 0 1 16 16c0 16-3 30-8 42"/>
+      <path d="M50 32a6 6 0 0 1 6 6c0 18-4 34-10 48"/>
+      <path d="M24 38a26 26 0 0 1 10-20"/>
+      <path d="M34 40c0 16-2 30-6 42"/>
+      <path d="M44 40c0 20-4 36-9 48"/>
+    </svg>
+  </div>
+  <div id="status">Fartaada saar meesha si laguu aqoonsado</div>
+  <div id="pct"></div>
+</div>
+
+<div id="chat">
+  <div id="chead">
+    <div class="ava">🎖️</div>
+    <div>
+      <div class="t">CIIDANKA — Guutada 0001</div>
+      <div class="s">2,100 xubnood · 2,100 online</div>
+    </div>
+  </div>
+  <div id="msgs">
+    <div class="day">MAANTA</div>
+    <div class="msg voice">
+      <div class="name">🎖️ HOGAAMIYE</div>
+      <div class="vrow">
+        <button id="play">▶</button>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div class="vmeta"><span id="dur">4:43</span><span id="vtime">--:--</span></div>
+      <div class="likes"><b>❤️</b> 2,100 qof ayaa like saaray</div>
+    </div>
+    <div id="rest"></div>
+  </div>
+</div>
+
+<audio id="audio" preload="none"></audio>
+
+<script>
+var fp=document.getElementById('fp'),ring=document.getElementById('ring'),
+status=document.getElementById('status'),pct=document.getElementById('pct');
+var p=0,timer=null,done=false;
+function tick(){
+  p+=Math.random()*3.2+1.6;
+  if(p>=100){p=100;clearInterval(timer);enter();}
+  ring.style.setProperty('--p',p);
+  pct.textContent='BAARITAAN: '+Math.floor(p)+'%';
+  status.textContent=p<35?'Farta waa la baarayaa…':p<70?'Aqoonsiga waa la hubinayaa…':'Waa laguu oggolaaday ✓';
+}
+function start(e){e.preventDefault();if(done||timer)return;fp.classList.add('scanning');timer=setInterval(tick,90);}
+function stop(){if(done)return;clearInterval(timer);timer=null;fp.classList.remove('scanning');
+  if(p<100){p=0;ring.style.setProperty('--p',0);pct.textContent='';status.textContent='Fartaada saar meesha si laguu aqoonsado';}}
+fp.addEventListener('pointerdown',start);
+fp.addEventListener('pointerup',stop);
+fp.addEventListener('pointerleave',stop);
+fp.addEventListener('contextmenu',function(e){e.preventDefault();});
+
+function enter(){
+  done=true;
+  status.textContent='✅ Aqoonsi waa la xaqiijiyay. Ku soo dhawoow, Askari!';
+  setTimeout(function(){
+    document.getElementById('scan').style.display='none';
+    var c=document.getElementById('chat');c.style.display='flex';
+    buildChats();loadVoice();
+    window.scrollTo(0,0);
+  },900);
+}
+
+/* voice */
+var bars=document.getElementById('bars'),barEls=[];
+for(var i=0;i<36;i++){var b=document.createElement('i');
+  b.style.height=(8+Math.abs(Math.sin(i*1.7))*24)+'px';bars.appendChild(b);barEls.push(b);}
+var audio=document.getElementById('audio'),play=document.getElementById('play'),
+dur=document.getElementById('dur'),voiceReady=false;
+function loadVoice(){
+  fetch('cod.txt').then(function(r){return r.text();}).then(function(b64){
+    var bin=atob(b64.trim()),bytes=new Uint8Array(bin.length);
+    for(var k=0;k<bin.length;k++)bytes[k]=bin.charCodeAt(k);
+    audio.src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+    voiceReady=true;
+  }).catch(function(){dur.textContent='codku wuu soo dejin waayay';});
+}
+function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+play.onclick=function(){
+  if(!voiceReady){dur.textContent='sug…';return;}
+  if(audio.paused){audio.play();play.textContent='⏸';}
+  else{audio.pause();play.textContent='▶';}
+};
+audio.ontimeupdate=function(){
+  if(!audio.duration)return;
+  dur.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);
+  var n=Math.floor(audio.currentTime/audio.duration*barEls.length);
+  barEls.forEach(function(b,i){b.classList.toggle('on',i<n);});
+};
+audio.onended=function(){play.textContent='▶';};
+
+/* chats */
+function buildChats(){
+  var now=new Date();
+  document.getElementById('vtime').textContent=
+    ('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);
+  var texts=['Alx, wuu nool yahay! 🙏','Amarkaada ayaa jira, Hogaamiye! 🎖️',
+    'Alx wuu nool yahay, Hogaamiye! ❤️','Amarkaada ayaa jira, Hogaamiye! 🫡',
+    'Alxamdulillaah, wuu nool yahay! 🙏','Amarkaada ayaa jira, Hogaamiye! 💪'];
+  var used={},html='';
+  for(var i=0;i<220;i++){
+    var num;
+    do{num=1+Math.floor(Math.random()*2100);}while(used[num]);
+    used[num]=1;
+    var name=('0000'+num).slice(-4);
+    var t=new Date(now.getTime()+(i+1)*47000);
+    var time=('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2);
+    html+='<div class="msg"><div class="name">'+name+'</div>'+
+      '<div class="txt">'+texts[i%texts.length]+'</div>'+
+      '<div class="time">'+time+'</div></div>';
+  }
+  document.getElementById('rest').innerHTML=html;
+}
+</script>
+</body>
+</html>

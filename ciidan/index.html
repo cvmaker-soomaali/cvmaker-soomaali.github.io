@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>CIIDANKA — Galitaan Sir Ah</title>
+<title>Saldhiga Ugu Weyn ee SYL — Season 2</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#1a1f14;color:#e8e6d5;min-height:100vh}
@@ -18,7 +18,7 @@ body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background
 /* ---- fingerprint screen ---- */
 #scan{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
 .badge{font-size:52px;margin-bottom:6px}
-h1{font-size:30px;letter-spacing:4px;color:#d8e0b8;text-shadow:0 2px 8px #000}
+h1{font-size:30px;letter-spacing:4px;color:#d8e0b8;text-shadow:0 2px 8px #000;border-top:2px solid #c9a44c;border-bottom:2px solid #c9a44c;padding:8px 18px}
 .sub{letter-spacing:3px;font-size:12px;color:#a9b784;margin:6px 0 4px;text-transform:uppercase}
 .warn{margin:14px 0 26px;padding:8px 16px;border:1px solid #8a9455;border-radius:6px;background:rgba(0,0,0,.35);font-size:13px;color:#cfd8a8}
 #fp{width:150px;height:150px;border-radius:50%;border:3px solid #9aa860;background:radial-gradient(circle at 50% 40%,#46552a,#242e16 75%);display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;position:relative;box-shadow:0 0 0 6px rgba(154,168,96,.15),0 10px 30px rgba(0,0,0,.6)}
@@ -29,7 +29,7 @@ h1{font-size:30px;letter-spacing:4px;color:#d8e0b8;text-shadow:0 2px 8px #000}
 #pct{font-size:13px;color:#a9b784;margin-top:4px;min-height:18px;letter-spacing:2px}
 /* ---- chat screen ---- */
 #chat{display:none;min-height:100vh;flex-direction:column;background:#0b141a}
-#chead{background:#1f2c34;padding:10px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+#chead{background:linear-gradient(180deg,#2c3619,#1f2c34);border-bottom:3px solid #c9a44c;padding:10px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 #chead .ava{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#556233,#2c3619);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
 #chead .t{font-weight:700;font-size:16px;color:#e9edef}
 #chead .s{font-size:12px;color:#8696a0}
@@ -42,7 +42,7 @@ h1{font-size:30px;letter-spacing:4px;color:#d8e0b8;text-shadow:0 2px 8px #000}
 .msg .name{font-size:13px;font-weight:700;color:#c9a44c;letter-spacing:1px}
 .msg .txt{font-size:15px;color:#e9edef;margin-top:2px}
 .msg .time{font-size:11px;color:#8696a0;text-align:right;margin-top:3px}
-.voice{background:#144d37;border-top-left-radius:10px;max-width:92%}
+.voice{background:#005c4b;border-top-left-radius:10px;border-top-right-radius:2px;max-width:92%;margin-left:auto}
 .voice .name{color:#ffe98a}
 .vrow{display:flex;align-items:center;gap:10px;margin-top:6px}
 #play{width:48px;height:48px;border-radius:50%;border:none;background:#00a884;color:#fff;font-size:20px;cursor:pointer;flex:none}
@@ -57,9 +57,9 @@ h1{font-size:30px;letter-spacing:4px;color:#d8e0b8;text-shadow:0 2px 8px #000}
 <body>
 
 <div id="scan" class="camo">
-  <div class="badge">🎖️</div>
+  <div class="badge">⭐🎖️⭐</div>
   <h1>CIIDANKA</h1>
-  <div class="sub">Galitaan Sir Ah · Restricted Access</div>
+  <div class="sub">Saldhiga Ugu Weyn ee SYL · Season 2</div>
   <div class="warn">⚠️ Aaggan waa mid ciidan oo sir ah. Aqoonsi la'aan lama geli karo.</div>
   <div id="fp"><div id="ring"></div>
     <svg viewBox="0 0 100 100">
@@ -79,20 +79,20 @@ h1{font-size:30px;letter-spacing:4px;color:#d8e0b8;text-shadow:0 2px 8px #000}
   <div id="chead">
     <div class="ava">🎖️</div>
     <div>
-      <div class="t">CIIDANKA — Guutada 0001</div>
+      <div class="t">🎖️ Saldhiga Ugu Weyn ee SYL — Season 2</div>
       <div class="s">2,100 xubnood · 2,100 online</div>
     </div>
   </div>
   <div id="msgs">
     <div class="day">MAANTA</div>
     <div class="msg voice">
-      <div class="name">🎖️ HOGAAMIYE</div>
+      <div class="name">🎖️ HOGAAMIYE · Adiga</div>
       <div class="vrow">
         <button id="play">▶</button>
         <div class="bars" id="bars"></div>
       </div>
       <div class="vmeta"><span id="dur">4:43</span><span id="vtime">--:--</span></div>
-      <div class="likes"><b>❤️</b> 2,100 qof ayaa like saaray</div>
+      <div class="likes"><b>❤️</b> 2100+ like</div>
     </div>
     <div id="rest"></div>
   </div>

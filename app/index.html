@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>CV Maker Soomaali — iPhone &amp; Telefoon</title>
-<meta name="description" content="CV xirfad leh samee Af-Soomaali: 16 template, warqad codsi, CV Score, interview diyaarinta. iPhone iyo Android. Bilaash.">
+<meta name="description" content="CV xirfad leh samee Af-Soomaali: 16 template, warqad codsi, CV Score, interview diyaarinta, Design Studio (Naqshadee sida Canva). iPhone iyo Android. Bilaash.">
 <meta name="theme-color" content="#0e6e7e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -236,6 +236,59 @@ input[type=text],input[type=email],input[type=tel],textarea,select{font-size:16p
  background:var(--card);border:1px solid var(--border);color:var(--brand-dark);
  font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 2px 6px rgba(10,40,60,.10)}
 body.dark .crosslink{color:var(--brand-light)}
+
+/* ===== Design Studio (Naqshadee, v2.0) ===== */
+.ds-tplgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ds-tpl{border:1px solid var(--border);border-radius:16px;padding:10px;cursor:pointer;background:var(--card);
+ text-align:left;font-family:inherit;color:var(--ink);box-shadow:0 1px 3px rgba(10,40,60,.10)}
+.ds-tpl:active{background:var(--selected)}
+.ds-tpl .prev{height:110px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+ font-size:44px;margin-bottom:8px;overflow:hidden}
+.ds-tpl b{display:block;font-size:14.5px}
+.ds-tpl span{font-size:12px;color:var(--muted)}
+.ds-stage{margin:0 0 12px}
+.ds-canvaswrap{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:10px;
+ box-shadow:0 2px 6px rgba(10,40,60,.10)}
+#dsCanvas{width:100%;height:auto;display:block;border-radius:12px;touch-action:none;cursor:grab;
+ background:#fff;box-shadow:0 4px 18px rgba(10,40,60,.18)}
+#dsCanvas:active{cursor:grabbing}
+.ds-topbar{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.ds-topbar .ttl{flex:1;min-width:0;font-weight:700;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.ds-tools .smallbtn{margin:0;padding:9px 12px}
+.ds-tools .smallbtn.on{background:var(--brand);color:#fff;border-color:transparent;font-weight:700}
+.ds-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ds-tabs::-webkit-scrollbar{display:none}
+.ds-tab{flex:none;background:var(--chip);border:1px solid var(--border);color:var(--brand-dark);
+ border-radius:999px;padding:10px 15px;font-size:14px;cursor:pointer;font-family:inherit}
+body.dark .ds-tab{color:var(--brand-light)}
+.ds-tab.on{background:var(--brand);color:#fff;border-color:transparent;font-weight:700}
+.ds-panel{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;
+ box-shadow:0 2px 6px rgba(10,40,60,.10)}
+.ds-panel h3{margin:2px 0 10px;font-size:15.5px}
+.ds-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ds-grid.icons{grid-template-columns:repeat(8,1fr)}
+.ds-cell{background:var(--field);border:1px solid var(--border);border-radius:14px;padding:10px 4px;
+ cursor:pointer;font-family:inherit;color:var(--ink);font-size:13px;text-align:center;line-height:1.25}
+.ds-cell .g{display:block;font-size:24px;margin-bottom:3px}
+.ds-cell:active{background:var(--selected)}
+.ds-swatches{display:flex;flex-wrap:wrap;gap:8px}
+.ds-sw{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);cursor:pointer;
+ font-size:16px;font-weight:700;color:#fff;font-family:inherit;padding:0}
+.ds-sw.on{box-shadow:inset 0 0 0 3px var(--ink)}
+.ds-grad{width:64px;height:46px;border-radius:12px;border:1px solid var(--border);cursor:pointer;
+ color:#fff;font-weight:700;font-family:inherit}
+.ds-layer{display:flex;align-items:center;gap:8px;background:var(--field);border:1px solid var(--border);
+ border-radius:14px;padding:10px 12px;margin:0 0 8px;cursor:pointer}
+.ds-layer.on{border-color:var(--brand);background:var(--selected)}
+.ds-layer .nm{flex:1;min-width:0;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-layer .smallbtn{margin:0;padding:6px 10px}
+.ds-rgb{display:flex;align-items:center;gap:10px;margin:6px 0}
+.ds-rgb b{width:18px}
+.ds-rgb input[type=range]{flex:1}
+.ds-custom{display:flex;align-items:center;gap:12px;margin:12px 0 4px}
+.ds-custom input[type=color]{width:64px;height:48px;border:1px solid var(--border);border-radius:12px;
+ background:var(--field);padding:4px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -771,7 +824,8 @@ function go(s,st){screen=s;if(st)step=st;render();window.scrollTo(0,0);
 function toggleLang(){var y=window.scrollY;settings.english=!settings.english;saveSettings();render(true);window.scrollTo(0,y);}
 function navHtml(){
  var items=[["home","⌂",L("Guriga","Home")],["wizard","📄",L("CV-gayga","My CV")],
-  ["letter","✉️",L("Warqad","Letter")],["interview","🎤",L("Wareysi","Interview")]];
+  ["letter","✉️",L("Warqad","Letter")],["interview","🎤",L("Wareysi","Interview")],
+  ["design","🎨",L("Naqshadee","Design")]];
  document.getElementById("nav").innerHTML=items.map(function(it){
   var on=screen===it[0]||(it[0]==="home"&&(screen==="settings"||screen==="job"));
   return '<button class="'+(on?"on":"")+'" onclick="go(\''+it[0]+'\''+(it[0]==="wizard"?",1":"")+
@@ -788,7 +842,9 @@ function render(keepScroll){
  else if(screen==="job")el.innerHTML=jobHtml();
  else if(screen==="interview")el.innerHTML=interviewHtml();
  else if(screen==="settings")el.innerHTML=settingsHtml();
+ else if(screen==="design")el.innerHTML=designHtml();
  else el.innerHTML=homeHtml();
+ if(screen==="design")dsInitCanvas();
  if(keepScroll)window.scrollTo(0,y);
 }
 function sect(t){return '<h2 class="sect">'+t+"</h2>";}
@@ -848,6 +904,9 @@ function homeHtml(){
   menuCard("🎤",L("Interview diyaarinta","Interview preparation"),
    L("Su'aalaha wareysiga + jawaabo diyaar ah Af-Soomaali","Interview questions + ready answers in Somali"),
    "go('interview')")+
+  menuCard("🎨",L("Naqshadee (Design Studio)","Design Studio"),
+   L("Sida Canva: poster, status, shahaado — elements, qoraal, sawirro, export PNG/JPG/PDF","Like Canva: posters, status, certificates — elements, text, photos, export PNG/JPG/PDF"),
+   "go('design')")+
   '<div class="card examples-card">'+sect(L("Tusaalooyin diyaar ah","Ready-made examples"))+
   tip(L("Mid dooro, magaca iyo faahfaahinta beddel — CV-gaagu waa diyaar.",
         "Pick one, change the name and details — your CV is ready."))+
@@ -1397,6 +1456,674 @@ function saveCrop(){
  toast(L("Sawirka waa kaydsamay ✓","Photo saved ✓"));
 }
 function closeCrop(){document.getElementById("overlay").innerHTML="";cropImg=null;}
+/* ================= DESIGN STUDIO / NAQSHADEE (v2.0, sida Canva) =================
+   Model mirrors Android Design.java: element types 0 text, 1 shape, 2 icon,
+   3 image; shapes 0 rect,1 circle,2 line,3 triangle,4 star,5 heart,6 arrow,
+   7 badge; list order = layers (0 back, last front). Colours are hex strings
+   (8-digit #rrggbbaa allowed for translucent template shapes). */
+var DS_SIZES=[[1080,1080],[1080,1920],[1240,1754],[1920,1080]];
+var DS_SIZE_SO=["Labajibbaar 1080×1080","Story 1080×1920","A4 Poster","Banner 1920×1080"];
+var DS_SIZE_EN=["Square 1080×1080","Story 1080×1920","A4 Poster","Banner 1920×1080"];
+var DS_PALETTE=["#000000","#ffffff","#132a38","#60788a","#0e6e7e","#1565c0","#2e7d32","#ad1457",
+ "#ef6c00","#6a1b9a","#c62828","#ffc107","#ffe082","#00acc1","#8bc34a","#ff7043","#f48fb1",
+ "#5d4037","#fff8e1","#e8eff4","#1b1b1b","#004d40","#311b92","#880e4f"];
+var DS_GRADS=[["#0e6e7e","#1565c0"],["#ad1457","#6a1b9a"],["#ef6c00","#ffc107"],["#1b1b1b","#3e2723"],
+ ["#2e7d32","#8bc34a"],["#ffffff","#e8eff4"],["#311b92","#00acc1"],["#880e4f","#ff7043"]];
+var DS_ICONS=["⭐","❤️","🔥","🎉","🎂","🎈","🏆","📣","📢","🛍️","🏪","🍽️","☕","🚗","🏠","📱",
+ "💼","🎓","⚽","🎵","🌙","☀️","🌴","🐪","✈️","💡","✅","👍","🙏","📍","📞","✉️"];
+var DS_SHAPE_GLYPHS=["⬛","⚫","➖","🔺","⭐","❤️","➡️","🏷️"];
+var DS_SHAPE_SO=["Laba-jibbaar","Wareeg","Xariiq","Saddex-xagal","Xiddig","Qalbi","Fallaa","Calaamad"];
+var DS_SHAPE_EN=["Rectangle","Circle","Line","Triangle","Star","Heart","Arrow","Badge"];
+var DS_FONT_SO=["Caadi ah","Serif (rasmi)","Mono","Sans dhumuc","Gacan-qoraal","Fudud"];
+var DS_FONT_EN=["Default","Serif (formal)","Mono","Sans bold","Handwriting","Light"];
+var DS_FONT_CSS=["Roboto,-apple-system,'Segoe UI',Arial,sans-serif","Georgia,'Times New Roman',serif",
+ "'Courier New',monospace","Roboto,Arial,sans-serif","'Segoe Script','Brush Script MT',cursive",
+ "'Helvetica Neue',Roboto,Arial,sans-serif"];
+var DS_TPL_SO=["Poster Ganacsi","Status / Story","CV Cover","Shahaado","Menu Maqaayad","Ogeysiis","Dhalasho / Xaflad","Qiimo-dhimis"];
+var DS_TPL_EN=["Business Poster","Status / Story","CV Cover","Certificate","Restaurant Menu","Announcement","Birthday / Party","Sale / Discount"];
+var DS_TPL_ICON=["🏪","📣","👤","🏆","🍽️","📢","🎂","🛍️"];
+var DS_LS={draft:"cvmWebDesignDraft",saved:"cvmWebDesigns"};
+var dsDoc=null,dsSel=-1,dsTab=0,dsSize=0,dsSavedIdx=-1,dsInEditor=false,dsUndo=[];
+var dsImgCache={};
+function dsEl(type,shape,text,x,y,w,h,color,bold,font){
+ return{type:type,shape:shape||0,text:text||"",x:x,y:y,w:w,h:h,rotation:0,
+  color:color||"#132a38",font:font||0,bold:!!bold,align:1};}
+function dsText(t,x,y,w,h,color,bold,font){return dsEl(0,0,t,x,y,w,h,color,bold,font);}
+function dsShape(kind,x,y,w,h,color){return dsEl(1,kind,"",x,y,w,h,color);}
+function dsIcon(g,x,y,size){return dsEl(2,0,g,x,y,size,size,"#132a38");}
+function dsDocNew(name,w,h,bg,bg2,grad,els){
+ return{name:name,width:w,height:h,bgColor:bg||"#ffffff",bgColor2:bg2||"#e8eff4",
+  bgGradient:!!grad,elements:els||[]};}
+function dsTemplate(idx){
+ var d,e,i,items;
+ if(idx===1){d=dsDocNew("Status",1080,1920,"#0e6e7e","#0a4f5a",true,[
+  dsShape(1,740,120,420,420,"#ffffff33"),dsIcon("📣",440,300,200),
+  dsText("OGEYSIIS",90,620,900,150,"#ffffff",true,3),
+  dsText("Qoraalkaaga halkan ku qor",90,800,900,110,"#e8eff4",false,0),
+  dsShape(2,390,980,300,10,"#ffc107"),
+  dsText("📲 252 68 000 0000",90,1560,900,100,"#ffffff",true,0)]);return d;}
+ if(idx===2){return dsDocNew("CV Cover",1240,1754,"#ffffff","#e8eff4",false,[
+  dsShape(0,0,0,1240,520,"#0e6e7e"),dsShape(1,470,560,300,300,"#e8eff4"),
+  dsIcon("👤",545,635,150),dsText("Magacaaga",120,940,1000,130,"#132a38",true,1),
+  dsText("Shaqada aad rabto",120,1090,1000,90,"#0e6e7e",false,0),
+  dsShape(2,470,1230,300,8,"#0e6e7e"),
+  dsText("📞 252 68 000 0000   ✉️ email@example.com",120,1320,1000,70,"#60788a",false,0),
+  dsText("Muqdisho, Soomaaliya",120,1420,1000,70,"#60788a",false,0)]);}
+ if(idx===3){return dsDocNew("Shahaado",1240,1754,"#fff8e1","#e8eff4",false,[
+  dsShape(0,60,60,1120,1634,"#fff8e1"),dsIcon("🏆",520,220,200),
+  dsText("SHAHAADO",120,500,1000,150,"#8d6e00",true,1),
+  dsText("Waxaa la guddoonsiiyay",120,690,1000,80,"#60788a",false,4),
+  dsText("Magaca Qofka",120,820,1000,130,"#132a38",true,4),
+  dsShape(2,320,1000,600,6,"#ffc107"),
+  dsText("Guusha uu gaaray awgeed",120,1070,1000,80,"#60788a",false,0),
+  dsText("Taariikh: ____ / ____ / ______",120,1420,1000,70,"#132a38",false,0)]);}
+ if(idx===4){d=dsDocNew("Menu",1080,1920,"#1b1b1b","#3e2723",true,[
+  dsIcon("🍽️",460,140,160),dsText("MENU",90,340,900,150,"#ffc107",true,1),
+  dsShape(2,390,530,300,8,"#ffc107")]);
+  items=["Bariis Isku-dhexkaris .... $5","Baasto .................. $4","Hilib Ari ............... $8",
+   "Digaag .................. $6","Shaah ................... $1","Casiir .................. $2"];
+  for(i=0;i<items.length;i++){e=dsText(items[i],140,650+i*150,800,90,"#ffffff",false,0);e.align=0;d.elements.push(e);}
+  d.elements.push(dsText("📲 Dalbo: 252 68 000 0000",90,1680,900,90,"#ffc107",true,0));return d;}
+ if(idx===5){return dsDocNew("Ogeysiis",1080,1080,"#ffffff","#fff3e0",true,[
+  dsShape(0,0,0,1080,210,"#ef6c00"),
+  dsText("OGEYSIIS MUHIIM AH",60,55,960,110,"#ffffff",true,3),dsIcon("📢",460,280,160),
+  dsText("Cinwaanka halkan ku qor",90,500,900,110,"#132a38",true,0),
+  dsText("Faahfaahinta ogeysiiska halkan ku qor.\nTaariikhda iyo meesha ku dar.",90,650,900,160,"#60788a",false,0),
+  dsText("📲 252 68 000 0000",90,910,900,80,"#ef6c00",true,0)]);}
+ if(idx===6){return dsDocNew("Dhalasho",1080,1080,"#ad1457","#6a1b9a",true,[
+  dsIcon("🎉",120,100,150),dsIcon("🎈",810,100,150),dsIcon("🎂",430,230,220),
+  dsText("Dhalasho Wacan!",60,540,960,140,"#ffffff",true,4),
+  dsText("Magaca",90,720,900,110,"#ffe082",true,0),
+  dsIcon("⭐",200,890,90),dsIcon("⭐",790,890,90)]);}
+ if(idx===7){d=dsDocNew("Qiimo-dhimis",1080,1080,"#ffc107","#e8eff4",false,[
+  dsShape(7,640,60,380,380,"#c62828")]);
+  e=dsText("-50%",660,200,340,130,"#ffffff",true,3);e.rotation=-12;d.elements.push(e);
+  d.elements.push(dsText("QIIMO-DHIMIS",60,180,700,150,"#132a38",true,3));
+  d.elements.push(dsText("WEYN!",60,340,700,150,"#c62828",true,3));
+  d.elements.push(dsIcon("🛍️",120,560,200));
+  d.elements.push(dsText("Maanta oo keliya! Ha seegin",60,820,960,100,"#132a38",true,0));
+  d.elements.push(dsText("📲 252 68 000 0000",60,940,960,80,"#132a38",false,0));return d;}
+ return dsDocNew("Poster Ganacsi",1080,1080,"#0e6e7e","#1565c0",true,[
+  dsShape(1,-160,760,480,480,"#ffffff26"),dsShape(1,800,-140,420,420,"#ffffff26"),
+  dsIcon("🏪",440,110,200),
+  dsText("Magaca Ganacsigaaga",60,370,960,140,"#ffffff",true,3),
+  dsText("Adeegga aad bixiso halkan ku qor",90,540,900,100,"#e8eff4",false,0),
+  dsShape(2,390,700,300,10,"#ffc107"),
+  dsText("📲 252 68 000 0000",90,800,900,100,"#ffffff",true,0),
+  dsText("📍 Muqdisho",90,920,900,80,"#e8eff4",false,0)]);
+}
+function dsBlank(sizeIdx){
+ var i=Math.max(0,Math.min(DS_SIZES.length-1,sizeIdx|0));
+ var d=dsDocNew(L("Naqshad cusub","New design"),DS_SIZES[i][0],DS_SIZES[i][1],"#ffffff");
+ d.elements.push(dsText(L("Qoraal ku dar","Add text"),d.width/2-300,d.height/2-60,600,120,"#132a38",true,0));
+ return d;
+}
+function dsNormalize(o){
+ if(!o||typeof o!=="object")return null;
+ var d=dsDocNew(typeof o.name==="string"?o.name:"Naqshad",
+  Math.max(200,Math.min(4000,+o.width||1080)),Math.max(200,Math.min(4000,+o.height||1080)),
+  typeof o.bgColor==="string"?o.bgColor:"#ffffff",
+  typeof o.bgColor2==="string"?o.bgColor2:"#e8eff4",!!o.bgGradient,[]);
+ if(Array.isArray(o.elements))o.elements.forEach(function(e){
+  if(!e||typeof e!=="object")return;
+  var n=dsEl(Math.max(0,Math.min(3,e.type|0)),Math.max(0,Math.min(7,e.shape|0)),
+   typeof e.text==="string"?e.text:"",+e.x||0,+e.y||0,
+   Math.max(20,+e.w||400),Math.max(14,+e.h||120),
+   typeof e.color==="string"?e.color:"#132a38",!!e.bold,
+   Math.max(0,Math.min(5,e.font|0)));
+  n.rotation=+e.rotation||0;n.align=Math.max(0,Math.min(2,e.align==null?1:e.align|0));
+  d.elements.push(n);});
+ return d;
+}
+function dsSelEl(){return(dsDoc&&dsSel>=0&&dsSel<dsDoc.elements.length)?dsDoc.elements[dsSel]:null;}
+function dsSnapshot(){if(!dsDoc)return;dsUndo.push(JSON.stringify(dsDoc));
+ if(dsUndo.length>30)dsUndo.shift();}
+function dsAutosave(){try{localStorage.setItem(DS_LS.draft,JSON.stringify(dsDoc));}catch(e){}}
+function dsChanged(){dsAutosave();dsDraw();}
+function dsRender(){
+ var tabs=document.querySelector(".ds-tabs"),sx=tabs?tabs.scrollLeft:0;
+ render(true);
+ var t2=document.querySelector(".ds-tabs");if(t2)t2.scrollLeft=sx;
+}
+function dsSavedList(){try{var a=JSON.parse(localStorage.getItem(DS_LS.saved));
+ return Array.isArray(a)?a:[];}catch(e){return[];}}
+function dsOpenDoc(doc,savedIdx){
+ dsDoc=dsNormalize(JSON.parse(JSON.stringify(doc)));dsSel=-1;dsTab=0;
+ dsSavedIdx=(savedIdx==null?-1:savedIdx);dsUndo=[];dsInEditor=true;
+ dsAutosave();dsRender();window.scrollTo(0,0);
+}
+function dsHitTest(px,py){
+ if(!dsDoc)return -1;
+ for(var i=dsDoc.elements.length-1;i>=0;i--){var e=dsDoc.elements[i];
+  var cx=e.x+e.w/2,cy=e.y+e.h/2,rad=-e.rotation*Math.PI/180;
+  var dx=px-cx,dy=py-cy;
+  var rx=dx*Math.cos(rad)-dy*Math.sin(rad)+cx,ry=dx*Math.sin(rad)+dy*Math.cos(rad)+cy;
+  var pad=24;
+  if(rx>=e.x-pad&&rx<=e.x+e.w+pad&&ry>=e.y-pad&&ry<=e.y+e.h+pad)return i;}
+ return -1;
+}
+function dsBringForward(idx){if(!dsDoc||idx<0||idx>=dsDoc.elements.length-1)return -1;
+ var e=dsDoc.elements.splice(idx,1)[0];dsDoc.elements.splice(idx+1,0,e);return idx+1;}
+function dsSendBackward(idx){if(!dsDoc||idx<=0||idx>=dsDoc.elements.length)return -1;
+ var e=dsDoc.elements.splice(idx,1)[0];dsDoc.elements.splice(idx-1,0,e);return idx-1;}
+function dsDuplicate(idx){if(!dsDoc||idx<0||idx>=dsDoc.elements.length)return -1;
+ var c=JSON.parse(JSON.stringify(dsDoc.elements[idx]));c.x+=40;c.y+=40;
+ dsDoc.elements.splice(idx+1,0,c);return idx+1;}
+/* ---------- drawing (mirrors Android drawDoc/drawElement) ---------- */
+function dsFontSize(e){if(e.type===2)return Math.min(e.w,e.h)*0.85;
+ return Math.max(14,e.h*0.62);}
+function dsRoundRect(ctx,x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();
+ ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+ ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function dsShapePath(ctx,e){
+ var x=e.x,y=e.y,w=e.w,h=e.h,cx=x+w/2,cy=y+h/2,i,ang,r;
+ ctx.beginPath();
+ if(e.shape===1){ctx.ellipse(cx,cy,w/2,h/2,0,0,Math.PI*2);}
+ else if(e.shape===2){var hh=Math.max(6,h);dsRoundRect(ctx,x,cy-hh/2,w,hh,hh/2);return;}
+ else if(e.shape===3){ctx.moveTo(cx,y);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.closePath();}
+ else if(e.shape===4){var outer=Math.min(w,h)/2,inner=outer*0.45;
+  for(i=0;i<10;i++){ang=Math.PI/2+i*Math.PI/5;r=(i%2===0)?outer:inner;
+   var px=cx+r*Math.cos(ang),py=cy-r*Math.sin(ang);
+   if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}ctx.closePath();}
+ else if(e.shape===5){ctx.moveTo(x+w/2,y+h*0.32);
+  ctx.bezierCurveTo(x+w*0.1,y-h*0.05,x-w*0.05,y+h*0.45,x+w/2,y+h);
+  ctx.bezierCurveTo(x+w*1.05,y+h*0.45,x+w*0.9,y-h*0.05,x+w/2,y+h*0.32);ctx.closePath();}
+ else if(e.shape===6){var midY=cy;
+  ctx.moveTo(x,midY-h*0.18);ctx.lineTo(x+w*0.62,midY-h*0.18);ctx.lineTo(x+w*0.62,y);
+  ctx.lineTo(x+w,midY);ctx.lineTo(x+w*0.62,y+h);ctx.lineTo(x+w*0.62,midY+h*0.18);
+  ctx.lineTo(x,midY+h*0.18);ctx.closePath();}
+ else if(e.shape===7){var o2=Math.min(w,h)/2,i2=o2*0.82;
+  for(i=0;i<32;i++){ang=i*Math.PI/16;r=(i%2===0)?o2:i2;
+   var qx=cx+r*Math.cos(ang),qy=cy-r*Math.sin(ang);
+   if(i===0)ctx.moveTo(qx,qy);else ctx.lineTo(qx,qy);}ctx.closePath();}
+ else{dsRoundRect(ctx,x,y,w,h,Math.min(w,h)*0.08);return;}
+}
+function dsWrap(ctx,text,maxW){
+ var out=[];
+ String(text==null?"":text).split("\n").forEach(function(para){
+  var line="";
+  para.split(/\s+/).forEach(function(word){
+   if(!word)return;
+   var trial=line?line+" "+word:word;
+   if(ctx.measureText(trial).width<=maxW||!line)line=trial;
+   else{out.push(line);line=word;}});
+  out.push(line);});
+ return out.length?out:[""];
+}
+function dsImgFor(src){
+ if(!src)return null;
+ if(dsImgCache[src])return dsImgCache[src].complete?dsImgCache[src]:null;
+ var img=new Image();img.onload=function(){dsDraw();};img.src=src;
+ dsImgCache[src]=img;return null;
+}
+function dsDrawElement(ctx,e){
+ ctx.save();
+ ctx.translate(e.x+e.w/2,e.y+e.h/2);ctx.rotate(e.rotation*Math.PI/180);
+ ctx.translate(-(e.x+e.w/2),-(e.y+e.h/2));
+ if(e.type===1){ctx.fillStyle=e.color;dsShapePath(ctx,e);ctx.fill();}
+ else if(e.type===3){
+  var img=dsImgFor(e.text);
+  if(img&&img.width){ctx.save();dsRoundRect(ctx,e.x,e.y,e.w,e.h,Math.min(e.w,e.h)*0.05);ctx.clip();
+   var sc=Math.max(e.w/img.width,e.h/img.height),dw=img.width*sc,dh=img.height*sc;
+   ctx.drawImage(img,e.x+(e.w-dw)/2,e.y+(e.h-dh)/2,dw,dh);ctx.restore();}
+  else{ctx.fillStyle="#e8eff4";ctx.fillRect(e.x,e.y,e.w,e.h);}}
+ else if(e.type===2){
+  ctx.fillStyle=e.color;ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.font=dsFontSize(e)+"px "+DS_FONT_CSS[0];
+  ctx.fillText(e.text,e.x+e.w/2,e.y+e.h/2);}
+ else{
+  var fs=dsFontSize(e);
+  ctx.fillStyle=e.color;ctx.textBaseline="alphabetic";
+  ctx.font=((e.bold||e.font===3)?"700 ":"400 ")+fs+"px "+DS_FONT_CSS[e.font];
+  var lines=dsWrap(ctx,e.text,e.w),lineH=fs*1.18,blockH=lineH*lines.length;
+  var baseline=e.y+(e.h-blockH)/2+fs*0.82;
+  lines.forEach(function(line){
+   var tw=ctx.measureText(line).width;
+   var tx=e.align===0?e.x:(e.align===2?e.x+e.w-tw:e.x+(e.w-tw)/2);
+   ctx.textAlign="left";ctx.fillText(line,tx,baseline);baseline+=lineH;});}
+ ctx.restore();
+}
+function dsDrawDoc(ctx,doc,showSelection){
+ if(doc.bgGradient){var g=ctx.createLinearGradient(0,0,doc.width,doc.height);
+  g.addColorStop(0,doc.bgColor);g.addColorStop(1,doc.bgColor2);ctx.fillStyle=g;}
+ else ctx.fillStyle=doc.bgColor;
+ ctx.fillRect(0,0,doc.width,doc.height);
+ ctx.save();ctx.beginPath();ctx.rect(0,0,doc.width,doc.height);ctx.clip();
+ doc.elements.forEach(function(e){dsDrawElement(ctx,e);});
+ ctx.restore();
+ if(showSelection){var e=dsSelEl();if(e){
+  var cv=document.getElementById("dsCanvas");
+  var s=cv&&cv.getBoundingClientRect().width?cv.getBoundingClientRect().width/doc.width:0.35;
+  ctx.save();
+  ctx.translate(e.x+e.w/2,e.y+e.h/2);ctx.rotate(e.rotation*Math.PI/180);
+  ctx.translate(-(e.x+e.w/2),-(e.y+e.h/2));
+  ctx.strokeStyle="#0e6e7e";ctx.lineWidth=3/s;ctx.setLineDash([14/s,10/s]);
+  ctx.strokeRect(e.x-8,e.y-8,e.w+16,e.h+16);
+  ctx.setLineDash([]);
+  [[e.x-8,e.y-8],[e.x+e.w+8,e.y-8],[e.x-8,e.y+e.h+8],[e.x+e.w+8,e.y+e.h+8]].forEach(function(c){
+   ctx.beginPath();ctx.arc(c[0],c[1],13/s,0,Math.PI*2);
+   ctx.fillStyle="#ffffff";ctx.fill();ctx.stroke();});
+  ctx.restore();}}
+}
+function dsDraw(){
+ var cv=document.getElementById("dsCanvas");
+ if(!cv||!dsDoc)return;
+ var ctx=cv.getContext("2d");
+ ctx.clearRect(0,0,cv.width,cv.height);
+ dsDrawDoc(ctx,dsDoc,true);
+}
+/* ---------- export ---------- */
+function dsSafeName(){var n=(dsDoc?dsDoc.name:"").trim().replace(/[^A-Za-z0-9 _-]/g,"")
+ .trim().replace(/\s+/g,"-");return n||"Naqshad";}
+function dsRenderCanvas(){
+ var cv=document.createElement("canvas");
+ cv.width=dsDoc.width;cv.height=dsDoc.height;
+ dsDrawDoc(cv.getContext("2d"),dsDoc,false);
+ return cv;
+}
+function dsDownloadBlob(blob,filename){
+ var url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(url);},4000);
+}
+function dsExportImage(kind){
+ var cv=dsRenderCanvas(),mime=kind==="jpg"?"image/jpeg":"image/png";
+ var done=function(blob){
+  if(!blob){toast("⚠️ "+L("Lama dhoofin karin","Could not export"));return;}
+  dsDownloadBlob(blob,dsSafeName()+"."+kind);
+  toast("✅ "+L("Waa soo degay: ","Downloaded: ")+dsSafeName()+"."+kind);};
+ if(cv.toBlob)cv.toBlob(done,mime,0.92);
+ else{var url=cv.toDataURL(mime,0.92),a=document.createElement("a");
+  a.href=url;a.download=dsSafeName()+"."+kind;a.click();}
+}
+function dsPdfBytes(jpeg,w,h,pageW,pageH){
+ /* Minimal 1-page PDF with a DCTDecode (JPEG) image XObject, 150dpi page
+    size like Android: points = px * 72 / 150. */
+ var enc=function(s){var a=[];for(var i=0;i<s.length;i++)a.push(s.charCodeAt(i)&255);return a;};
+ var content="q "+pageW+" 0 0 "+pageH+" 0 0 cm /Im0 Do Q\n";
+ var objs=[
+  "<< /Type /Catalog /Pages 2 0 R >>",
+  "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+  "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+pageW+" "+pageH+
+   "] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>",
+  null,
+  "<< /Length "+content.length+" >>\nstream\n"+content+"endstream"];
+ var out=enc("%PDF-1.4\n"),offsets=[0];
+ objs.forEach(function(body,i){
+  offsets.push(out.length);
+  out=out.concat(enc((i+1)+" 0 obj\n"));
+  if(i===3){
+   out=out.concat(enc("<< /Type /XObject /Subtype /Image /Width "+w+" /Height "+h+
+    " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+
+    jpeg.length+" >>\nstream\n"));
+   for(var j=0;j<jpeg.length;j++)out.push(jpeg[j]);
+   out=out.concat(enc("\nendstream"));
+  }else out=out.concat(enc(body));
+  out=out.concat(enc("\nendobj\n"));});
+ var xref=out.length;
+ out=out.concat(enc("xref\n0 6\n0000000000 65535 f \n"));
+ for(var k=1;k<=5;k++){
+  var s=String(offsets[k]);while(s.length<10)s="0"+s;
+  out=out.concat(enc(s+" 00000 n \n"));}
+ out=out.concat(enc("trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n"));
+ return new Uint8Array(out);
+}
+function dsExportPdf(){
+ var cv=dsRenderCanvas();
+ var dataUrl=cv.toDataURL("image/jpeg",0.92);
+ var b64=dataUrl.split(",")[1]||"",bin=atob(b64),jpeg=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++)jpeg[i]=bin.charCodeAt(i);
+ var pageW=Math.round(dsDoc.width*72/150),pageH=Math.round(dsDoc.height*72/150);
+ var bytes=dsPdfBytes(jpeg,dsDoc.width,dsDoc.height,pageW,pageH);
+ dsDownloadBlob(new Blob([bytes],{type:"application/pdf"}),dsSafeName()+".pdf");
+ toast("✅ PDF: "+dsSafeName()+".pdf");
+}
+function dsShare(){
+ var cv=dsRenderCanvas();
+ var done=function(blob){
+  if(!blob)return;
+  var file=null;
+  try{file=new File([blob],dsSafeName()+".png",{type:"image/png"});}catch(e){}
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+   navigator.share({files:[file],title:dsDoc.name}).catch(function(){});}
+  else dsDownloadBlob(blob,dsSafeName()+".png");};
+ if(cv.toBlob)cv.toBlob(done,"image/png");else dsExportImage("png");
+}
+/* ---------- actions ---------- */
+function dsAddElement(e){dsSnapshot();dsDoc.elements.push(e);
+ dsSel=dsDoc.elements.length-1;dsAutosave();dsRender();}
+function dsAddShape(kind){
+ var w=dsDoc.width,h=dsDoc.height;
+ var ew=kind===2?Math.min(420,w*0.5):Math.min(320,w*0.38);
+ var eh=kind===2?26:Math.min(320,h*0.3);
+ dsAddElement(dsShape(kind,(w-ew)/2,(h-eh)/2,ew,eh,"#0e6e7e"));}
+function dsAddIcon(g){var s=Math.min(220,dsDoc.width*0.26);
+ dsAddElement(dsIcon(g,(dsDoc.width-s)/2,(dsDoc.height-s)/2,s));}
+function dsAddText(kind){
+ dsTab=1;
+ var w=dsDoc.width,h=dsDoc.height;
+ if(kind===0)dsAddElement(dsText(L("Cinwaan weyn","Big heading"),w*0.1,h*0.4,w*0.8,140,"#132a38",true,3));
+ else if(kind===1)dsAddElement(dsText(L("Cinwaan yar","Subheading"),w*0.15,h*0.48,w*0.7,90,"#0e6e7e",true,0));
+ else dsAddElement(dsText(L("Qoraalkaaga halkan ku qor","Write your text here"),w*0.15,h*0.52,w*0.7,110,"#132a38",false,0));}
+function dsPickImage(){
+ var inp=document.createElement("input");inp.type="file";inp.accept="image/*";
+ inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;
+  var url=URL.createObjectURL(f),img=new Image();
+  img.onload=function(){
+   var sc=Math.min(1,900/Math.max(img.width,img.height));
+   var cv=document.createElement("canvas");
+   cv.width=Math.max(1,Math.round(img.width*sc));
+   cv.height=Math.max(1,Math.round(img.height*sc));
+   cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+   var dataUrl=cv.toDataURL("image/jpeg",0.85);
+   var ew=Math.min(dsDoc.width*0.7,640),eh=ew*cv.height/cv.width;
+   if(eh>dsDoc.height*0.7){eh=dsDoc.height*0.7;ew=eh*cv.width/cv.height;}
+   dsAddElement(dsEl(3,0,dataUrl,(dsDoc.width-ew)/2,(dsDoc.height-eh)/2,ew,eh,"#132a38"));
+   URL.revokeObjectURL(url);};
+  img.src=url;};
+ inp.click();
+}
+function dsApplyColour(c){
+ var e=dsSelEl();
+ if(e)e.color=c;else{dsDoc.bgColor=c;dsDoc.bgGradient=false;}
+ dsChanged();
+}
+function dsColourPick(c){dsSnapshot();dsApplyColour(c);dsRender();}
+function dsBgPick(c){dsSnapshot();dsDoc.bgColor=c;dsDoc.bgGradient=false;dsAutosave();dsRender();}
+function dsGradPick(i){dsSnapshot();dsDoc.bgColor=DS_GRADS[i][0];
+ dsDoc.bgColor2=DS_GRADS[i][1];dsDoc.bgGradient=true;dsAutosave();dsRender();}
+function dsFontPick(i){var e=dsSelEl();
+ if(!e||e.type!==0){toast(L("Marka hore qoraal taabo","Tap a text first"));return;}
+ dsSnapshot();e.font=i;dsAutosave();dsRender();}
+function dsSelAction(act){
+ var e=dsSelEl();if(!e)return;
+ if(act==="del"){dsSnapshot();dsDoc.elements.splice(dsSel,1);dsSel=-1;}
+ else if(act==="dup"){dsSnapshot();dsSel=dsDuplicate(dsSel);}
+ else if(act==="rot"){dsSnapshot();e.rotation=(e.rotation+15)%360;}
+ else if(act==="fwd"){dsSnapshot();var n=dsBringForward(dsSel);if(n>=0)dsSel=n;}
+ else if(act==="back"){dsSnapshot();var m=dsSendBackward(dsSel);if(m>=0)dsSel=m;}
+ else if(act==="big"||act==="small"){
+  dsSnapshot();var f=act==="big"?1.15:0.87;
+  var cx=e.x+e.w/2,cy=e.y+e.h/2;
+  e.w=Math.max(24,e.w*f);e.h=Math.max(16,e.h*f);e.x=cx-e.w/2;e.y=cy-e.h/2;}
+ dsAutosave();dsRender();
+}
+function dsUndoAction(){
+ if(!dsUndo.length){toast(L("Wax la soo celiyo ma jiro","Nothing to undo"));return;}
+ dsDoc=dsNormalize(JSON.parse(dsUndo.pop()));dsSel=-1;dsAutosave();dsRender();
+}
+function dsEditText(){
+ var e=dsSelEl();if(!e||e.type!==0)return;
+ document.getElementById("overlay").innerHTML=
+ '<div class="modal"><div class="box"><h2 class="sect">'+L("✏️ Qoraalka beddel","✏️ Edit text")+"</h2>"+
+ '<textarea id="dsTextEdit" rows="4">'+esc(e.text)+"</textarea>"+
+ '<button class="btn" onclick="dsSaveText()">'+L("✓ Kaydi","✓ Save")+"</button>"+
+ '<button class="btn ghost" onclick="dsCloseModal()">'+L("Jooji","Cancel")+"</button></div></div>";
+ var t=document.getElementById("dsTextEdit");if(t)t.focus();
+}
+function dsSaveText(){var e=dsSelEl(),t=document.getElementById("dsTextEdit");
+ if(e&&t){dsSnapshot();e.text=t.value;}
+ dsCloseModal();dsAutosave();dsRender();}
+function dsCloseModal(){document.getElementById("overlay").innerHTML="";}
+function dsTextStyle(act){
+ var e=dsSelEl();if(!e||e.type!==0)return;
+ dsSnapshot();
+ if(act==="bold")e.bold=!e.bold;
+ else if(act==="left")e.align=0;
+ else if(act==="centre")e.align=1;
+ else if(act==="right")e.align=2;
+ else if(act==="bigger"||act==="smaller"){
+  var f=act==="bigger"?1.18:0.85,cy=e.y+e.h/2;
+  e.h=Math.max(24,e.h*f);e.y=cy-e.h/2;}
+ dsAutosave();dsRender();
+}
+function dsSaveDesign(){
+ var inp=document.getElementById("dsName");
+ if(inp&&inp.value.trim())dsDoc.name=inp.value.trim();
+ var arr=dsSavedList();
+ if(dsSavedIdx>=0&&dsSavedIdx<arr.length)arr[dsSavedIdx]=dsDoc;
+ else{arr.push(dsDoc);dsSavedIdx=arr.length-1;}
+ try{localStorage.setItem(DS_LS.saved,JSON.stringify(arr));}
+ catch(err){toast("⚠️ "+L("Kaydintu way buuxday — sawirro yaree","Storage full — use smaller images"));return;}
+ dsAutosave();dsRender();
+ toast("✅ "+L("Naqshadda waa kaydsantay","Design saved"));
+}
+function dsDeleteSaved(i){
+ if(!confirm(L("Naqshaddan tirtir?","Delete this design?")))return;
+ var arr=dsSavedList();arr.splice(i,1);
+ try{localStorage.setItem(DS_LS.saved,JSON.stringify(arr));}catch(e){}
+ dsRender();
+}
+function dsLayerName(e){
+ if(e.type===0)return "✏️ "+(e.text||"").split("\n")[0].slice(0,28);
+ if(e.type===1)return DS_SHAPE_GLYPHS[e.shape]+" "+
+  (settings.english?DS_SHAPE_EN[e.shape]:DS_SHAPE_SO[e.shape]);
+ if(e.type===2)return e.text+" "+L("Icon","Icon");
+ return "🖼️ "+L("Sawir","Photo");
+}
+/* ---------- screens ---------- */
+function dsGalleryHtml(){
+ var sizes=DS_SIZES.map(function(s,i){
+  return '<button class="chip'+(dsSize===i?" on":"")+'" onclick="dsSize='+i+';dsRender()">'+
+   esc(settings.english?DS_SIZE_EN[i]:DS_SIZE_SO[i])+"</button>";}).join("");
+ var names=settings.english?DS_TPL_EN:DS_TPL_SO;
+ var tpls=names.map(function(n,i){
+  var t=dsTemplate(i);
+  var bg=t.bgGradient?"linear-gradient(135deg,"+t.bgColor+","+t.bgColor2+")":t.bgColor;
+  return '<button class="ds-tpl" onclick="dsOpenDoc(dsTemplate('+i+'))">'+
+   '<span class="prev" style="background:'+bg+'">'+DS_TPL_ICON[i]+"</span><b>"+esc(n)+"</b>"+
+   "<span>"+t.width+"×"+t.height+"</span></button>";}).join("");
+ var saved=dsSavedList(),rows="";
+ if(!saved.length)rows='<div class="empty"><div class="ic">🎨</div><p>'+
+  L("Weli naqshad ma aadan kaydin.<br>Template dooro ama bog madhan bilow.",
+    "No saved designs yet.<br>Pick a template or start blank.")+"</p></div>";
+ else rows=saved.map(function(o,i){var d=dsNormalize(o);if(!d)return "";
+  return '<div class="savedrow"><span class="avatar">🎨</span><span class="nm">'+
+   esc(d.name)+' <span class="muted" style="font-weight:400">'+d.width+"×"+d.height+"</span></span>"+
+   '<button class="smallbtn" onclick="dsOpenDoc(dsSavedList()['+i+"],"+i+')">'+L("Fur","Open")+"</button>"+
+   '<button class="smallbtn red" onclick="dsDeleteSaved('+i+')">'+L("Tirtir","Delete")+"</button></div>";}).join("");
+ var draft=null;
+ try{draft=dsNormalize(JSON.parse(localStorage.getItem(DS_LS.draft)));}catch(e){}
+ return sect(L("🎨 Naqshadee (Design Studio)","🎨 Design Studio"))+
+  tip(L("Sida Canva: cabbir dooro, template ama bog madhan, elements iyo qoraal ku dar, midab iyo font beddel, kadib PNG/JPG/PDF dhoofi.",
+       "Like Canva: pick a size, template or blank, add elements and text, change colours and fonts, then export PNG/JPG/PDF."))+
+  '<div class="card">'+sect(L("Cabbirka naqshadda","Design size"))+
+  '<div class="chipgrid">'+sizes+"</div>"+
+  '<button class="btn" style="margin-top:12px" onclick="dsOpenDoc(dsBlank(dsSize))">'+
+  L("✚ Bog madhan bilow","✚ Start blank page")+"</button>"+
+  (draft?'<button class="btn ghost" onclick="dsOpenDoc(JSON.parse(localStorage.getItem(DS_LS.draft)))">'+
+   L("▶ Sii wad naqshaddaadii","▶ Continue your design")+" — "+esc(draft.name)+"</button>":"")+"</div>"+
+  '<div class="card">'+sect(L("Template-yo diyaar ah","Ready templates"))+
+  '<div class="ds-tplgrid">'+tpls+"</div></div>"+
+  '<div class="card">'+sect(L("Naqshadaadka kaydsan","Your saved designs"))+rows+"</div>";
+}
+function dsPanelHtml(){
+ var e=dsSelEl(),h="";
+ if(dsTab===0){
+  h="<h3>"+L("🧩 Elements — shapes","🧩 Elements — shapes")+'</h3><div class="ds-grid">'+
+   DS_SHAPE_GLYPHS.map(function(g,i){
+    return '<button class="ds-cell" onclick="dsAddShape('+i+')"><span class="g">'+g+"</span>"+
+     esc(settings.english?DS_SHAPE_EN[i]:DS_SHAPE_SO[i])+"</button>";}).join("")+"</div>"+
+   "<h3 style=\"margin-top:16px\">"+L("Icons & graphics","Icons & graphics")+'</h3><div class="ds-grid icons">'+
+   DS_ICONS.map(function(g){
+    return '<button class="ds-cell" onclick="dsAddIcon(\''+g+'\')"><span class="g">'+g+"</span></button>";}).join("")+"</div>";
+ }else if(dsTab===1){
+  h="<h3>"+L("✏️ Qoraal ku dar","✏️ Add text")+"</h3>"+
+   '<button class="btn" onclick="dsAddText(0)">'+L("Cinwaan weyn ku dar","Add big heading")+"</button>"+
+   '<button class="btn ghost" onclick="dsAddText(1)">'+L("Cinwaan yar ku dar","Add subheading")+"</button>"+
+   '<button class="btn ghost" onclick="dsAddText(2)">'+L("Qoraal ku dar","Add body text")+"</button>";
+  if(e&&e.type===0){
+   h+="<h3 style=\"margin-top:14px\">"+L("Qoraalka la doortay","Selected text")+"</h3>"+
+    '<button class="btn ghost" onclick="dsEditText()">'+L("✏️ Qoraalka beddel","✏️ Edit text")+"</button>"+
+    '<div class="ds-tools">'+
+    '<button class="smallbtn'+(e.bold?" on":"")+'" onclick="dsTextStyle(\'bold\')"><b>B</b> Bold</button>'+
+    '<button class="smallbtn'+(e.align===0?" on":"")+'" onclick="dsTextStyle(\'left\')">⬅</button>'+
+    '<button class="smallbtn'+(e.align===1?" on":"")+'" onclick="dsTextStyle(\'centre\')">↔</button>'+
+    '<button class="smallbtn'+(e.align===2?" on":"")+'" onclick="dsTextStyle(\'right\')">➡</button>'+
+    '<button class="smallbtn" onclick="dsTextStyle(\'smaller\')">A−</button>'+
+    '<button class="smallbtn" onclick="dsTextStyle(\'bigger\')">A+</button></div>';
+  }else h+=tip(L("Qoraal taabo si aad u beddesho, ama laba jeer taabo (double-tap).",
+                 "Tap a text to edit it, or double-tap it."));
+ }else if(dsTab===2){
+  h="<h3>"+L("🖼️ Sawirro (Uploads)","🖼️ Uploads")+"</h3>"+
+   '<button class="btn" onclick="dsPickImage()">'+L("📷 Sawir soo geli","📷 Upload a photo")+"</button>"+
+   tip(L("Sawirkaagu qalabkan ayuu ku kaydsan yahay oo keliya. Jiid si aad u dhaqaajiso, pinch ama ➖/➕ si aad u weyneyso/yareyso.",
+         "Your photo stays on this device only. Drag to move, pinch or ➖/➕ to resize."));
+ }else if(dsTab===3){
+  h="<h3>"+L("🌈 Asalka naqshadda (Background)","🌈 Background")+'</h3><div class="ds-swatches">'+
+   DS_PALETTE.map(function(c){
+    return '<button class="ds-sw'+(!dsDoc.bgGradient&&dsDoc.bgColor===c?" on":"")+
+     '" style="background:'+c+'" onclick="dsBgPick(\''+c+'\')">'+
+     (!dsDoc.bgGradient&&dsDoc.bgColor===c?"✓":"")+"</button>";}).join("")+"</div>"+
+   "<h3 style=\"margin-top:16px\">"+L("Gradient (laba midab)","Gradient (two colours)")+
+   '</h3><div class="ds-swatches">'+
+   DS_GRADS.map(function(p,i){
+    return '<button class="ds-grad" style="background:linear-gradient(135deg,'+p[0]+","+p[1]+
+     ')" onclick="dsGradPick('+i+')">'+
+     (dsDoc.bgGradient&&dsDoc.bgColor===p[0]?"✓":"")+"</button>";}).join("")+"</div>";
+ }else if(dsTab===4){
+  var cur=e?e.color:dsDoc.bgColor;
+  var rgb=[1,3,5].map(function(i){return parseInt(cur.slice(i,i+2),16)||0;});
+  h="<h3>"+(e?L("🎨 Midabka shayga la doortay","🎨 Colour of selected element")
+    :L("🎨 Midab dooro — marka hore shay taabo, ama asalka ayaa isbeddelaya",
+       "🎨 Pick a colour — tap an element first, or the background changes"))+
+   '</h3><div class="ds-swatches">'+
+   DS_PALETTE.map(function(c){
+    return '<button class="ds-sw'+(e&&e.color===c?" on":"")+'" style="background:'+c+
+     '" onclick="dsColourPick(\''+c+'\')">'+(e&&e.color===c?"✓":"")+"</button>";}).join("")+"</div>"+
+   '<div class="ds-custom"><input type="color" id="dsCustomColour" value="'+
+   (cur.length===7?cur:"#132a38")+'" onfocus="dsSnapshot()" oninput="dsApplyColour(this.value)" onchange="dsRender()">'+
+   "<span>"+L("Midabkaaga samee (custom)","Custom colour")+"</span></div>"+
+   ["R","G","B"].map(function(lb,i){
+    return '<div class="ds-rgb"><b>'+lb+'</b><input type="range" min="0" max="255" value="'+rgb[i]+
+     '" onpointerdown="dsSnapshot()" oninput="dsRgb(this,'+i+')" onchange="dsRender()"></div>';}).join("");
+ }else if(dsTab===5){
+  var names=settings.english?DS_FONT_EN:DS_FONT_SO;
+  h="<h3>"+L("🔤 Font-ka qoraalka la doortay","🔤 Font of selected text")+"</h3>"+
+   names.map(function(n,i){
+    return '<button class="btn ghost left" style="font-family:'+DS_FONT_CSS[i]+
+     '" onclick="dsFontPick('+i+')">'+(e&&e.type===0&&e.font===i?"✓ ":"")+esc(n)+
+     " — Aa Bb Cc</button>";}).join("");
+ }else if(dsTab===6){
+  h="<h3>"+L("📚 Layers — kan ugu horreeya waa kan ugu sarreeya",
+             "📚 Layers — first is on top")+"</h3>";
+  if(!dsDoc.elements.length)h+=tip(L("Waxba ma jiraan weli.","Nothing here yet."));
+  for(var i=dsDoc.elements.length-1;i>=0;i--)(function(idx){
+   var el=dsDoc.elements[idx];
+   h+='<div class="ds-layer'+(idx===dsSel?" on":"")+'" onclick="dsSel='+idx+';dsRender()">'+
+    '<span class="nm">'+esc(dsLayerName(el))+"</span>"+
+    '<button class="smallbtn" onclick="event.stopPropagation();dsSel='+idx+
+    ';dsSelAction(\'fwd\')" title="Bring forward">⬆</button>'+
+    '<button class="smallbtn" onclick="event.stopPropagation();dsSel='+idx+
+    ';dsSelAction(\'back\')" title="Send backward">⬇</button></div>';
+  })(i);
+ }else{
+  h="<h3>"+L("⬇️ Dhoofin (Export)","⬇️ Export")+"</h3>"+
+   '<label>'+L("Magaca naqshadda","Design name")+'</label>'+
+   '<input type="text" id="dsName" value="'+esc(dsDoc.name)+'">'+
+   '<button class="btn" onclick="dsSaveDesign()">'+L("💾 Naqshadda kaydi","💾 Save design")+"</button>"+
+   '<div class="btnrow"><button class="btn ghost" onclick="dsExportImage(\'png\')">PNG</button>'+
+   '<button class="btn ghost" onclick="dsExportImage(\'jpg\')">JPG</button></div>'+
+   '<button class="btn ghost" onclick="dsExportPdf()">PDF</button>'+
+   '<button class="btn ghost" onclick="dsShare()">'+L("📤 Wadaag (WhatsApp)","📤 Share (WhatsApp)")+"</button>"+
+   tip(L("Cabbirka dhoofinta: ","Export size: ")+dsDoc.width+"×"+dsDoc.height+"px. "+
+    L("iPhone: sawirku wuu furmayaa — Share → Save Image.",
+      "iPhone: the image opens — Share → Save Image."));
+ }
+ return h;
+}
+function dsRgb(input,ch){
+ var e=dsSelEl(),cur=e?e.color:dsDoc.bgColor;
+ var rgb=[1,3,5].map(function(i){return parseInt(cur.slice(i,i+2),16)||0;});
+ rgb[ch]=+input.value;
+ var hex="#"+rgb.map(function(v){return("0"+v.toString(16)).slice(-2);}).join("");
+ dsApplyColour(hex);
+}
+function dsEditorHtml(){
+ var tabs=[["🧩","Elements","Elements"],["✏️","Qoraal","Text"],["🖼️","Sawirro","Uploads"],
+  ["🌈","Asal","Background"],["🎨","Midab","Colour"],["🔤","Font","Font"],
+  ["📚","Layers","Layers"],["⬇️","Dhoofin","Export"]];
+ var e=dsSelEl();
+ var tools="";
+ if(e){
+  tools='<div class="ds-tools">'+
+   (e.type===0?'<button class="smallbtn" onclick="dsEditText()">✏️ '+L("Beddel","Edit")+"</button>":"")+
+   '<button class="smallbtn" onclick="dsSelAction(\'small\')">➖</button>'+
+   '<button class="smallbtn" onclick="dsSelAction(\'big\')">➕</button>'+
+   '<button class="smallbtn" onclick="dsSelAction(\'rot\')">🔄 '+L("Wareeji","Rotate")+"</button>"+
+   '<button class="smallbtn" onclick="dsSelAction(\'dup\')">⧉ '+L("Koobbi","Duplicate")+"</button>"+
+   '<button class="smallbtn" onclick="dsSelAction(\'fwd\')">⬆ '+L("Horay","Forward")+"</button>"+
+   '<button class="smallbtn" onclick="dsSelAction(\'back\')">⬇ '+L("Dib","Backward")+"</button>"+
+   '<button class="smallbtn red" onclick="dsSelAction(\'del\')">🗑 '+L("Tirtir","Delete")+"</button></div>";
+ }
+ return '<div class="ds-topbar"><button class="smallbtn" style="margin:0" onclick="dsInEditor=false;dsRender()">← '+
+  L("Dib","Back")+'</button><span class="ttl">🎨 '+esc(dsDoc.name)+"</span>"+
+  '<button class="smallbtn" style="margin:0" onclick="dsUndoAction()">↩ '+L("Soo celi","Undo")+"</button>"+
+  '<button class="smallbtn" style="margin:0" onclick="dsTab=7;dsRender()">💾 '+L("Kaydi","Save")+"</button></div>"+
+  '<div class="ds-editor"><div class="ds-stage"><div class="ds-canvaswrap">'+
+  '<canvas id="dsCanvas" width="'+dsDoc.width+'" height="'+dsDoc.height+'"></canvas></div>'+
+  tools+
+  tip(L("Shay taabo si aad u doorato, jiid si aad u dhaqaajiso. Pinch ama ➖/➕ waa weyney/yarey. Qoraal laba jeer taabo si aad u beddesho.",
+        "Tap an element to select it, drag to move. Pinch or ➖/➕ resizes. Double-tap text to edit."))+
+  '</div><div class="ds-side"><div class="ds-tabs">'+
+  tabs.map(function(t,i){
+   return '<button class="ds-tab'+(dsTab===i?" on":"")+'" onclick="dsTab='+i+';dsRender()">'+
+    t[0]+" "+esc(settings.english?t[2]:t[1])+"</button>";}).join("")+"</div>"+
+  '<div class="ds-panel">'+dsPanelHtml()+"</div></div></div>";
+}
+function designHtml(){return dsInEditor&&dsDoc?dsEditorHtml():dsGalleryHtml();}
+/* ---------- canvas pointer handling (drag + pinch, page zoom stays locked) ---------- */
+function dsInitCanvas(){
+ var cv=document.getElementById("dsCanvas");
+ if(!cv||!dsDoc)return;
+ dsDraw();
+ var pointers={},drag=null,pinch=null,lastTap=0,lastTapIdx=-1;
+ function pos(ev){var r=cv.getBoundingClientRect();
+  return{x:(ev.clientX-r.left)*dsDoc.width/r.width,
+         y:(ev.clientY-r.top)*dsDoc.height/r.height};}
+ cv.addEventListener("pointerdown",function(ev){
+  ev.preventDefault();
+  try{cv.setPointerCapture(ev.pointerId);}catch(e){}
+  pointers[ev.pointerId]=pos(ev);
+  var ids=Object.keys(pointers);
+  if(ids.length===2&&dsSelEl()&&drag){
+   var a=pointers[ids[0]],b=pointers[ids[1]];
+   pinch={d:Math.hypot(a.x-b.x,a.y-b.y),w:dsSelEl().w,h:dsSelEl().h,
+          cx:dsSelEl().x+dsSelEl().w/2,cy:dsSelEl().y+dsSelEl().h/2};
+   drag=null;return;}
+  var p=pos(ev),idx=dsHitTest(p.x,p.y);
+  var now=Date.now();
+  if(idx>=0&&idx===lastTapIdx&&now-lastTap<350&&dsDoc.elements[idx].type===0){
+   dsSel=idx;lastTap=0;dsEditText();return;}
+  lastTap=now;lastTapIdx=idx;
+  if(idx>=0){dsSel=idx;dsSnapshot();
+   drag={dx:p.x-dsDoc.elements[idx].x,dy:p.y-dsDoc.elements[idx].y,moved:false};
+   dsDraw();}
+  else if(dsSel!==-1){dsSel=-1;dsRender();}
+ });
+ cv.addEventListener("pointermove",function(ev){
+  if(!pointers[ev.pointerId])return;
+  pointers[ev.pointerId]=pos(ev);
+  var ids=Object.keys(pointers);
+  if(pinch&&ids.length>=2&&dsSelEl()){
+   var a=pointers[ids[0]],b=pointers[ids[1]];
+   var d=Math.hypot(a.x-b.x,a.y-b.y);
+   if(pinch.d>0){var f=Math.max(0.1,Math.min(6,d/pinch.d)),e=dsSelEl();
+    e.w=Math.max(24,pinch.w*f);e.h=Math.max(16,pinch.h*f);
+    e.x=pinch.cx-e.w/2;e.y=pinch.cy-e.h/2;dsDraw();}
+   return;}
+  if(drag&&dsSelEl()){var p=pos(ev),e2=dsSelEl();
+   e2.x=p.x-drag.dx;e2.y=p.y-drag.dy;drag.moved=true;dsDraw();}
+ });
+ function up(ev){
+  delete pointers[ev.pointerId];
+  if(pinch&&Object.keys(pointers).length<2){pinch=null;dsAutosave();}
+  if(drag){if(!drag.moved&&dsUndo.length)dsUndo.pop();drag=null;dsAutosave();dsRender();}
+ }
+ cv.addEventListener("pointerup",up);
+ cv.addEventListener("pointercancel",up);
+}
+
 /* ================= INIT ================= */
 applySettings();render();
 

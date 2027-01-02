@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>CV Maker Soomaali — iPhone &amp; Telefoon</title>
-<meta name="description" content="CV xirfad leh samee Af-Soomaali: 16 template, warqad codsi, CV Score, interview diyaarinta, Design Studio (Naqshadee sida Canva). iPhone iyo Android. Bilaash.">
+<meta name="description" content="CV xirfad leh samee Af-Soomaali: 16 template, warqad codsi, CV Score, interview diyaarinta, Design Studio PRO (Naqshadee sida Photoshop/Photopea). iPhone iyo Android. Bilaash.">
 <meta name="theme-color" content="#0e6e7e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -237,7 +237,8 @@ input[type=text],input[type=email],input[type=tel],textarea,select{font-size:16p
  font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 2px 6px rgba(10,40,60,.10)}
 body.dark .crosslink{color:var(--brand-light)}
 
-/* ===== Design Studio (Naqshadee, v2.0) ===== */
+/* ===== Design Studio PRO (Naqshadee v2.1, sida Photoshop/Photopea) ===== */
+/* Gallery (light, like the rest of the app) */
 .ds-tplgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ds-tpl{border:1px solid var(--border);border-radius:16px;padding:10px;cursor:pointer;background:var(--card);
  text-align:left;font-family:inherit;color:var(--ink);box-shadow:0 1px 3px rgba(10,40,60,.10)}
@@ -246,49 +247,145 @@ body.dark .crosslink{color:var(--brand-light)}
  font-size:44px;margin-bottom:8px;overflow:hidden}
 .ds-tpl b{display:block;font-size:14.5px}
 .ds-tpl span{font-size:12px;color:var(--muted)}
-.ds-stage{margin:0 0 12px}
-.ds-canvaswrap{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:10px;
- box-shadow:0 2px 6px rgba(10,40,60,.10)}
-#dsCanvas{width:100%;height:auto;display:block;border-radius:12px;touch-action:none;cursor:grab;
- background:#fff;box-shadow:0 4px 18px rgba(10,40,60,.18)}
+/* PRO editor: full-screen dark workspace, panels #2a2a2a, canvas on dark grey */
+.ds-pro{position:fixed;inset:0;z-index:40;background:#1e1e1e;color:#e8e8e8;
+ display:flex;flex-direction:column;font-size:14px;
+ padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.ds-menubar{flex:none;display:flex;align-items:center;gap:2px;background:#2a2a2a;
+ border-bottom:1px solid #111;padding:4px 6px;overflow-x:auto;scrollbar-width:none;
+ -webkit-overflow-scrolling:touch}
+.ds-menubar::-webkit-scrollbar{display:none}
+.ds-docname{font-weight:700;font-size:13.5px;white-space:nowrap;max-width:180px;
+ overflow:hidden;text-overflow:ellipsis;margin:0 6px 0 2px}
+.ds-menuwrap{position:relative;flex:none}
+.ds-menubtn{background:none;border:0;color:#e8e8e8;font-family:inherit;font-size:13.5px;
+ padding:7px 9px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.ds-menubtn:hover,.ds-menubtn.on{background:#3d3d3d}
+.ds-menuspacer{flex:1;min-width:8px}
+.ds-zoomlabel{font-size:12.5px;color:#bbb;min-width:42px;text-align:center}
+.ds-dropdown{position:fixed;top:calc(46px + env(safe-area-inset-top));left:8px;z-index:60;display:block;
+ max-height:calc(100dvh - 60px);overflow-y:auto;
+ background:#2a2a2a;border:1px solid #111;border-radius:8px;padding:5px;min-width:230px;
+ box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.ds-menuitem{display:block;width:100%;text-align:left;background:none;border:0;color:#e8e8e8;
+ font-family:inherit;font-size:13.5px;padding:9px 10px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.ds-menuitem:hover,.ds-menuitem:active{background:#0e6e7e;color:#fff}
+.ds-menusep{height:1px;background:#444;margin:5px 4px}
+.ds-pro-main{flex:1;min-height:0;display:grid;
+ grid-template-columns:56px minmax(0,1fr) 320px;grid-template-rows:minmax(0,1fr)}
+.ds-pro-main.panelclosed{grid-template-columns:56px minmax(0,1fr) 44px}
+/* Left vertical toolbar */
+.ds-toolbar{background:#2a2a2a;border-right:1px solid #111;display:flex;flex-direction:column;
+ align-items:center;gap:2px;padding:6px 3px;overflow-y:auto;scrollbar-width:none}
+.ds-toolbar::-webkit-scrollbar{display:none}
+.ds-tool{width:48px;background:none;border:0;border-radius:8px;color:#ddd;cursor:pointer;
+ font-family:inherit;padding:6px 1px 4px;line-height:1.15}
+.ds-tool:hover{background:#3d3d3d}
+.ds-tool.on{background:#0e6e7e;color:#fff}
+.ds-toolglyph{display:block;font-size:19px}
+.ds-toollabel{display:block;font-size:8.5px;white-space:nowrap;overflow:hidden}
+.ds-toolcolour{width:30px;height:30px;border-radius:6px;border:2px solid #888;margin-top:8px;flex:none}
+/* Centre stage */
+.ds-stage{display:flex;flex-direction:column;min-width:0;min-height:0;background:#383838}
+.ds-viewport{position:relative;flex:1;min-height:0;overflow:hidden;background:#383838;
+ display:flex;align-items:center;justify-content:center;padding:26px}
+#dsCanvas{max-width:100%;max-height:100%;width:auto;height:auto;display:block;
+ touch-action:none;cursor:grab;background:#fff;
+ box-shadow:0 6px 30px rgba(0,0,0,.55);transform-origin:center center}
 #dsCanvas:active{cursor:grabbing}
-.ds-topbar{display:flex;align-items:center;gap:8px;margin:0 0 12px}
-.ds-topbar .ttl{flex:1;min-width:0;font-weight:700;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ds-tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
-.ds-tools .smallbtn{margin:0;padding:9px 12px}
-.ds-tools .smallbtn.on{background:var(--brand);color:#fff;border-color:transparent;font-weight:700}
-.ds-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ds-ruler{position:absolute;background:#2a2a2a;pointer-events:none;z-index:2}
+.ds-ruler-top{top:0;left:18px;right:0;height:18px;border-bottom:1px solid #111;
+ background-image:repeating-linear-gradient(90deg,#666 0 1px,transparent 1px 50px),
+  repeating-linear-gradient(90deg,#4a4a4a 0 1px,transparent 1px 10px);
+ background-size:100% 9px,100% 5px;background-repeat:repeat-x;background-position:bottom left}
+.ds-ruler-left{left:0;top:18px;bottom:0;width:18px;border-right:1px solid #111;
+ background-image:repeating-linear-gradient(0deg,#666 0 1px,transparent 1px 50px),
+  repeating-linear-gradient(0deg,#4a4a4a 0 1px,transparent 1px 10px);
+ background-size:9px 100%,5px 100%;background-repeat:repeat-y;background-position:top right}
+.ds-statusbar{flex:none;display:flex;gap:14px;align-items:center;background:#2a2a2a;
+ border-top:1px solid #111;padding:5px 10px;font-size:12px;color:#bbb;
+ white-space:nowrap;overflow:hidden}
+.ds-statusbar .ds-hint{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#8fd8e0}
+/* Right / bottom panels */
+.ds-sidepanel{background:#2a2a2a;border-left:1px solid #111;display:flex;flex-direction:column;
+ min-height:0;min-width:0}
+.ds-tabrail{background:#2a2a2a;border-left:1px solid #111;display:flex;flex-direction:column;
+ align-items:center;gap:4px;padding:8px 2px}
+.ds-railbtn{background:none;border:0;color:#ddd;font-size:19px;padding:8px 6px;
+ border-radius:8px;cursor:pointer}
+.ds-railbtn:hover{background:#3d3d3d}
+.ds-tabs{display:flex;gap:2px;overflow-x:auto;padding:6px 6px 0;scrollbar-width:none;flex:none;
+ -webkit-overflow-scrolling:touch}
 .ds-tabs::-webkit-scrollbar{display:none}
-.ds-tab{flex:none;background:var(--chip);border:1px solid var(--border);color:var(--brand-dark);
- border-radius:999px;padding:10px 15px;font-size:14px;cursor:pointer;font-family:inherit}
-body.dark .ds-tab{color:var(--brand-light)}
-.ds-tab.on{background:var(--brand);color:#fff;border-color:transparent;font-weight:700}
-.ds-panel{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;
- box-shadow:0 2px 6px rgba(10,40,60,.10)}
-.ds-panel h3{margin:2px 0 10px;font-size:15.5px}
+.ds-tab{flex:none;background:#333;border:1px solid #111;border-bottom:0;color:#ccc;
+ border-radius:8px 8px 0 0;padding:8px 10px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.ds-tab.on{background:#3a3a3a;color:#fff;font-weight:700;box-shadow:inset 0 2px 0 #00bcd4}
+.ds-tabclose{margin-left:auto}
+.ds-panel{background:#3a3a3a;flex:1;overflow-y:auto;padding:14px;min-height:0;
+ -webkit-overflow-scrolling:touch}
+.ds-panel h3{margin:2px 0 10px;font-size:14.5px;color:#fff}
+.ds-panel label{color:#ccc}
+.ds-panel .tip{color:#a8c8ce}
+.ds-panel input[type=text]{background:#2a2a2a;color:#eee;border:1px solid #555}
+.ds-panel input[type=range]{accent-color:#00bcd4}
+.ds-pro .btn{background:#0e6e7e;color:#fff;border:1px solid #0a4f5a;min-height:44px}
+.ds-pro .btn.ghost{background:#2a2a2a;color:#e8e8e8;border:1px solid #555}
+.ds-pro .btn:hover{filter:brightness(1.12)}
+.ds-tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.ds-tools .smallbtn{margin:0;padding:8px 11px;background:#2a2a2a;color:#e8e8e8;border:1px solid #555}
+.ds-tools .smallbtn.on{background:#0e6e7e;color:#fff;border-color:transparent;font-weight:700}
+.ds-tools .smallbtn.red{color:#ff9a9a}
 .ds-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.ds-grid.icons{grid-template-columns:repeat(8,1fr)}
-.ds-cell{background:var(--field);border:1px solid var(--border);border-radius:14px;padding:10px 4px;
- cursor:pointer;font-family:inherit;color:var(--ink);font-size:13px;text-align:center;line-height:1.25}
-.ds-cell .g{display:block;font-size:24px;margin-bottom:3px}
-.ds-cell:active{background:var(--selected)}
+.ds-grid.icons{grid-template-columns:repeat(6,1fr)}
+.ds-cell{background:#2a2a2a;border:1px solid #4a4a4a;border-radius:10px;padding:10px 4px;
+ cursor:pointer;font-family:inherit;color:#e8e8e8;font-size:12.5px;text-align:center;line-height:1.25}
+.ds-cell .g{display:block;font-size:23px;margin-bottom:3px}
+.ds-cell:active,.ds-cell:hover{background:#0e6e7e;color:#fff}
 .ds-swatches{display:flex;flex-wrap:wrap;gap:8px}
-.ds-sw{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);cursor:pointer;
- font-size:16px;font-weight:700;color:#fff;font-family:inherit;padding:0}
-.ds-sw.on{box-shadow:inset 0 0 0 3px var(--ink)}
-.ds-grad{width:64px;height:46px;border-radius:12px;border:1px solid var(--border);cursor:pointer;
+.ds-sw{width:40px;height:40px;border-radius:50%;border:1px solid #666;cursor:pointer;
+ font-size:15px;font-weight:700;color:#fff;font-family:inherit;padding:0}
+.ds-sw.on{box-shadow:inset 0 0 0 3px #00bcd4}
+.ds-grad{width:60px;height:44px;border-radius:10px;border:1px solid #666;cursor:pointer;
  color:#fff;font-weight:700;font-family:inherit}
-.ds-layer{display:flex;align-items:center;gap:8px;background:var(--field);border:1px solid var(--border);
- border-radius:14px;padding:10px 12px;margin:0 0 8px;cursor:pointer}
-.ds-layer.on{border-color:var(--brand);background:var(--selected)}
-.ds-layer .nm{flex:1;min-width:0;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ds-layer .smallbtn{margin:0;padding:6px 10px}
-.ds-rgb{display:flex;align-items:center;gap:10px;margin:6px 0}
-.ds-rgb b{width:18px}
-.ds-rgb input[type=range]{flex:1}
-.ds-custom{display:flex;align-items:center;gap:12px;margin:12px 0 4px}
-.ds-custom input[type=color]{width:64px;height:48px;border:1px solid var(--border);border-radius:12px;
- background:var(--field);padding:4px;cursor:pointer}
+.ds-layer{display:flex;align-items:center;gap:7px;background:#2a2a2a;border:1px solid #4a4a4a;
+ border-radius:10px;padding:8px 9px;margin:0 0 7px;cursor:pointer;color:#e8e8e8}
+.ds-layer.on{border-color:#00bcd4;background:#173a40}
+.ds-layer.hidden{opacity:.45}
+.ds-layer .nm{flex:1;min-width:0;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-layerswatch{width:18px;height:18px;border-radius:4px;border:1px solid #777;flex:none}
+.ds-iconbtn{background:none;border:0;color:#ddd;font-size:16px;padding:5px 4px;
+ border-radius:6px;cursor:pointer;flex:none}
+.ds-iconbtn:hover{background:#444}
+.ds-sliderrow{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:13px}
+.ds-sliderrow span{flex:none;width:104px;color:#ccc}
+.ds-sliderrow input[type=range]{flex:1;min-width:0}
+.ds-sliderrow b{flex:none;min-width:44px;text-align:right;color:#fff}
+.ds-custom{display:flex;align-items:center;gap:12px;margin:12px 0 4px;color:#ccc}
+.ds-custom input[type=color]{width:60px;height:44px;border:1px solid #555;border-radius:10px;
+ background:#2a2a2a;padding:4px;cursor:pointer}
+/* Phone / narrow: slim toolbar, panels as a collapsible bottom sheet */
+@media(max-width:820px){
+ .ds-pro-main{grid-template-columns:46px minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto}
+ .ds-pro-main.panelclosed{grid-template-columns:46px minmax(0,1fr) 40px;
+  grid-template-rows:minmax(0,1fr)}
+ .ds-toolbar{padding:4px 2px}
+ .ds-tool{width:42px}
+ .ds-toolglyph{font-size:17px}
+ .ds-toollabel{font-size:7.5px}
+ .ds-sidepanel{grid-column:1/-1;border-left:0;border-top:1px solid #111;max-height:36dvh}
+ .ds-viewport{padding:22px 14px}
+ .ds-docname{display:none}
+ .ds-menubtn{font-size:13px;padding:7px 7px}
+ .ds-dropdown{min-width:210px}
+ .ds-statusbar .ds-hint{display:none}
+ .ds-grid.icons{grid-template-columns:repeat(8,1fr)}
+}
+
+/* Design Studio PRO — phone/iPhone: edge-to-edge, page zoom stays locked,
+   slim left toolbar, collapsible bottom panel (see max-width block above) */
+.ds-pro{max-width:100vw;overflow:hidden}
+#dsCanvas{touch-action:none}
 </style>
 </head>
 <body>
@@ -1456,11 +1553,17 @@ function saveCrop(){
  toast(L("Sawirka waa kaydsamay ✓","Photo saved ✓"));
 }
 function closeCrop(){document.getElementById("overlay").innerHTML="";cropImg=null;}
-/* ================= DESIGN STUDIO / NAQSHADEE (v2.0, sida Canva) =================
-   Model mirrors Android Design.java: element types 0 text, 1 shape, 2 icon,
-   3 image; shapes 0 rect,1 circle,2 line,3 triangle,4 star,5 heart,6 arrow,
-   7 badge; list order = layers (0 back, last front). Colours are hex strings
-   (8-digit #rrggbbaa allowed for translucent template shapes). */
+/* ================= DESIGN STUDIO PRO / NAQSHADEE (v2.1, sida Photoshop/Photopea) =================
+   Model parity with Android v2.1: element types 0 text, 1 shape, 2 icon,
+   3 image, plus NEW brush (type "brush", points [[x,y],...] in absolute design
+   coords, strokeWidth). Every element: opacity 0-100 (default 100), visible
+   (default true), locked (default false), brightness/contrast/saturation
+   -100..100 (default 0), filterMode 0 none / 1 bw / 2 sepia / 3 blur.
+   Shapes 0 rect,1 circle,2 line,3 triangle,4 star,5 heart,6 arrow,7 badge,
+   8 frame (outline). List order = layers (0 back, last front).
+   Colours are hex strings (8-digit #rrggbbaa allowed for translucent shapes).
+   Old saved designs (localStorage cvmWebDesignDraft / cvmWebDesigns) are
+   normalized on load, filling every new default, so they still open. */
 var DS_SIZES=[[1080,1080],[1080,1920],[1240,1754],[1920,1080]];
 var DS_SIZE_SO=["Labajibbaar 1080×1080","Story 1080×1920","A4 Poster","Banner 1920×1080"];
 var DS_SIZE_EN=["Square 1080×1080","Story 1080×1920","A4 Poster","Banner 1920×1080"];
@@ -1471,9 +1574,9 @@ var DS_GRADS=[["#0e6e7e","#1565c0"],["#ad1457","#6a1b9a"],["#ef6c00","#ffc107"],
  ["#2e7d32","#8bc34a"],["#ffffff","#e8eff4"],["#311b92","#00acc1"],["#880e4f","#ff7043"]];
 var DS_ICONS=["⭐","❤️","🔥","🎉","🎂","🎈","🏆","📣","📢","🛍️","🏪","🍽️","☕","🚗","🏠","📱",
  "💼","🎓","⚽","🎵","🌙","☀️","🌴","🐪","✈️","💡","✅","👍","🙏","📍","📞","✉️"];
-var DS_SHAPE_GLYPHS=["⬛","⚫","➖","🔺","⭐","❤️","➡️","🏷️"];
-var DS_SHAPE_SO=["Laba-jibbaar","Wareeg","Xariiq","Saddex-xagal","Xiddig","Qalbi","Fallaa","Calaamad"];
-var DS_SHAPE_EN=["Rectangle","Circle","Line","Triangle","Star","Heart","Arrow","Badge"];
+var DS_SHAPE_GLYPHS=["⬛","⚫","➖","🔺","⭐","❤️","➡️","🏷️","⬜"];
+var DS_SHAPE_SO=["Laba-jibbaar","Wareeg","Xariiq","Saddex-xagal","Xiddig","Qalbi","Fallaa","Calaamad","Frame"];
+var DS_SHAPE_EN=["Rectangle","Circle","Line","Triangle","Star","Heart","Arrow","Badge","Frame"];
 var DS_FONT_SO=["Caadi ah","Serif (rasmi)","Mono","Sans dhumuc","Gacan-qoraal","Fudud"];
 var DS_FONT_EN=["Default","Serif (formal)","Mono","Sans bold","Handwriting","Light"];
 var DS_FONT_CSS=["Roboto,-apple-system,'Segoe UI',Arial,sans-serif","Georgia,'Times New Roman',serif",
@@ -1483,14 +1586,48 @@ var DS_TPL_SO=["Poster Ganacsi","Status / Story","CV Cover","Shahaado","Menu Maq
 var DS_TPL_EN=["Business Poster","Status / Story","CV Cover","Certificate","Restaurant Menu","Announcement","Birthday / Party","Sale / Discount"];
 var DS_TPL_ICON=["🏪","📣","👤","🏆","🍽️","📢","🎂","🛍️"];
 var DS_LS={draft:"cvmWebDesignDraft",saved:"cvmWebDesigns"};
+var DS_TOOLS=[
+ ["move","✥","Dhaqaaji","Move"],["text","T","Qoraal","Text"],["shapes","⬛","Shapes","Shapes"],
+ ["brush","🖌","Brush","Brush"],["eraser","🧽","Tirtir","Eraser"],
+ ["eyedropper","💉","Midab qaado","Eyedropper"],["frame","⬜","Crop / Frame","Crop / Frame"],
+ ["zoom","🔍","Zoom","Zoom"],["hand","✋","Gacan (pan)","Hand"],
+ ["fill","🪣","Buuxi asalka","Fill"],["gradient","🌈","Gradient","Gradient"]];
 var dsDoc=null,dsSel=-1,dsTab=0,dsSize=0,dsSavedIdx=-1,dsInEditor=false,dsUndo=[];
 var dsImgCache={};
+var dsTool="move",dsMenu=null,dsMenuLeft=8,dsPanelOpen=true,dsRulers=true;
+var dsView={zoom:1,panX:0,panY:0};
+var dsCurrentColor="#0e6e7e",dsBrushColor="#c62828",dsBrushSize=18,dsTempBrush=null;
+function dsClamp(v,lo,hi,dflt){v=+v;if(isNaN(v))v=(dflt==null?lo:dflt);
+ return Math.max(lo,Math.min(hi,v));}
+function dsDefaults(e){
+ e.opacity=dsClamp(e.opacity==null?100:e.opacity,0,100,100);
+ e.visible=e.visible!==false;
+ e.locked=!!e.locked;
+ e.brightness=dsClamp(e.brightness||0,-100,100,0);
+ e.contrast=dsClamp(e.contrast||0,-100,100,0);
+ e.saturation=dsClamp(e.saturation||0,-100,100,0);
+ e.filterMode=Math.max(0,Math.min(3,e.filterMode|0));
+ return e;}
 function dsEl(type,shape,text,x,y,w,h,color,bold,font){
- return{type:type,shape:shape||0,text:text||"",x:x,y:y,w:w,h:h,rotation:0,
-  color:color||"#132a38",font:font||0,bold:!!bold,align:1};}
+ return dsDefaults({type:type,shape:shape||0,text:text||"",x:x,y:y,w:w,h:h,rotation:0,
+  color:color||"#132a38",font:font||0,bold:!!bold,align:1});}
 function dsText(t,x,y,w,h,color,bold,font){return dsEl(0,0,t,x,y,w,h,color,bold,font);}
 function dsShape(kind,x,y,w,h,color){return dsEl(1,kind,"",x,y,w,h,color);}
 function dsIcon(g,x,y,size){return dsEl(2,0,g,x,y,size,size,"#132a38");}
+function dsBrushBounds(points,strokeWidth){
+ var pad=(strokeWidth||18)/2,minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+ (points||[]).forEach(function(p){
+  minX=Math.min(minX,p[0]);minY=Math.min(minY,p[1]);
+  maxX=Math.max(maxX,p[0]);maxY=Math.max(maxY,p[1]);});
+ if(minX>maxX)return{x:0,y:0,w:1,h:1};
+ return{x:minX-pad,y:minY-pad,w:Math.max(1,maxX-minX+pad*2),
+  h:Math.max(1,maxY-minY+pad*2)};}
+function dsBrushEl(points,color,strokeWidth){
+ var pts=(points||[]).map(function(p){return[+p[0]||0,+p[1]||0];});
+ var sw=dsClamp(strokeWidth||dsBrushSize,1,200,18),b=dsBrushBounds(pts,sw);
+ return dsDefaults({type:"brush",shape:0,text:"",points:pts,strokeWidth:sw,
+  x:b.x,y:b.y,w:b.w,h:b.h,rotation:0,color:color||dsBrushColor,font:0,bold:false,align:1});}
+function dsIsBrush(e){return !!e&&(e.type==="brush"||e.type===4);}
 function dsDocNew(name,w,h,bg,bg2,grad,els){
  return{name:name,width:w,height:h,bgColor:bg||"#ffffff",bgColor2:bg2||"#e8eff4",
   bgGradient:!!grad,elements:els||[]};}
@@ -1566,12 +1703,29 @@ function dsNormalize(o){
   typeof o.bgColor2==="string"?o.bgColor2:"#e8eff4",!!o.bgGradient,[]);
  if(Array.isArray(o.elements))o.elements.forEach(function(e){
   if(!e||typeof e!=="object")return;
-  var n=dsEl(Math.max(0,Math.min(3,e.type|0)),Math.max(0,Math.min(7,e.shape|0)),
-   typeof e.text==="string"?e.text:"",+e.x||0,+e.y||0,
-   Math.max(20,+e.w||400),Math.max(14,+e.h||120),
-   typeof e.color==="string"?e.color:"#132a38",!!e.bold,
-   Math.max(0,Math.min(5,e.font|0)));
-  n.rotation=+e.rotation||0;n.align=Math.max(0,Math.min(2,e.align==null?1:e.align|0));
+  var n;
+  if(e.type==="brush"||e.type===4){
+   var pts=[];
+   if(Array.isArray(e.points))e.points.slice(0,4000).forEach(function(p){
+    if(Array.isArray(p)&&p.length>=2&&isFinite(+p[0])&&isFinite(+p[1]))
+     pts.push([+p[0],+p[1]]);});
+   n=dsBrushEl(pts,typeof e.color==="string"?e.color:"#c62828",
+    dsClamp(e.strokeWidth||18,1,200,18));
+   if(isFinite(+e.x)&&isFinite(+e.y)&&+e.w>0&&+e.h>0){
+    n.x=+e.x;n.y=+e.y;n.w=Math.max(1,+e.w);n.h=Math.max(1,+e.h);}
+  }else{
+   n=dsEl(Math.max(0,Math.min(3,e.type|0)),Math.max(0,Math.min(8,e.shape|0)),
+    typeof e.text==="string"?e.text:"",+e.x||0,+e.y||0,
+    Math.max(20,+e.w||400),Math.max(14,+e.h||120),
+    typeof e.color==="string"?e.color:"#132a38",!!e.bold,
+    Math.max(0,Math.min(5,e.font|0)));
+   n.align=Math.max(0,Math.min(2,e.align==null?1:e.align|0));
+  }
+  n.rotation=+e.rotation||0;
+  n.opacity=e.opacity;n.visible=e.visible;n.locked=e.locked;
+  n.brightness=e.brightness;n.contrast=e.contrast;
+  n.saturation=e.saturation;n.filterMode=e.filterMode;
+  dsDefaults(n);
   d.elements.push(n);});
  return d;
 }
@@ -1582,20 +1736,36 @@ function dsAutosave(){try{localStorage.setItem(DS_LS.draft,JSON.stringify(dsDoc)
 function dsChanged(){dsAutosave();dsDraw();}
 function dsRender(){
  var tabs=document.querySelector(".ds-tabs"),sx=tabs?tabs.scrollLeft:0;
+ var panel=document.querySelector(".ds-sidepanel"),sy=panel?panel.scrollTop:0;
  render(true);
  var t2=document.querySelector(".ds-tabs");if(t2)t2.scrollLeft=sx;
+ var p2=document.querySelector(".ds-sidepanel");if(p2)p2.scrollTop=sy;
+ dsApplyView();
 }
 function dsSavedList(){try{var a=JSON.parse(localStorage.getItem(DS_LS.saved));
  return Array.isArray(a)?a:[];}catch(e){return[];}}
 function dsOpenDoc(doc,savedIdx){
- dsDoc=dsNormalize(JSON.parse(JSON.stringify(doc)));dsSel=-1;dsTab=0;
+ dsDoc=dsNormalize(JSON.parse(JSON.stringify(doc)));dsSel=-1;dsTab=0;dsMenu=null;
+ dsTool="move";dsView={zoom:1,panX:0,panY:0};dsPanelOpen=true;
  dsSavedIdx=(savedIdx==null?-1:savedIdx);dsUndo=[];dsInEditor=true;
  dsAutosave();dsRender();window.scrollTo(0,0);
 }
+function dsDistToSegment(px,py,a,b){
+ var vx=b[0]-a[0],vy=b[1]-a[1],len2=vx*vx+vy*vy;
+ var t=len2?((px-a[0])*vx+(py-a[1])*vy)/len2:0;
+ t=Math.max(0,Math.min(1,t));
+ return Math.hypot(px-(a[0]+t*vx),py-(a[1]+t*vy));}
 function dsHitTest(px,py){
  if(!dsDoc)return -1;
  for(var i=dsDoc.elements.length-1;i>=0;i--){var e=dsDoc.elements[i];
-  var cx=e.x+e.w/2,cy=e.y+e.h/2,rad=-e.rotation*Math.PI/180;
+  if(e.visible===false)continue;
+  if(dsIsBrush(e)){
+   var tol=Math.max(24,(e.strokeWidth||18)/2+14),pts=e.points||[];
+   if(pts.length===1&&Math.hypot(px-pts[0][0],py-pts[0][1])<=tol)return i;
+   for(var j=0;j+1<pts.length;j++)
+    if(dsDistToSegment(px,py,pts[j],pts[j+1])<=tol)return i;
+   continue;}
+  var cx=e.x+e.w/2,cy=e.y+e.h/2,rad=-(e.rotation||0)*Math.PI/180;
   var dx=px-cx,dy=py-cy;
   var rx=dx*Math.cos(rad)-dy*Math.sin(rad)+cx,ry=dx*Math.sin(rad)+dy*Math.cos(rad)+cy;
   var pad=24;
@@ -1606,10 +1776,59 @@ function dsBringForward(idx){if(!dsDoc||idx<0||idx>=dsDoc.elements.length-1)retu
  var e=dsDoc.elements.splice(idx,1)[0];dsDoc.elements.splice(idx+1,0,e);return idx+1;}
 function dsSendBackward(idx){if(!dsDoc||idx<=0||idx>=dsDoc.elements.length)return -1;
  var e=dsDoc.elements.splice(idx,1)[0];dsDoc.elements.splice(idx-1,0,e);return idx-1;}
+function dsBringToFront(idx){if(!dsDoc||idx<0||idx>=dsDoc.elements.length)return -1;
+ var e=dsDoc.elements.splice(idx,1)[0];dsDoc.elements.push(e);
+ return dsDoc.elements.length-1;}
+function dsSendToBack(idx){if(!dsDoc||idx<0||idx>=dsDoc.elements.length)return -1;
+ var e=dsDoc.elements.splice(idx,1)[0];dsDoc.elements.unshift(e);return 0;}
 function dsDuplicate(idx){if(!dsDoc||idx<0||idx>=dsDoc.elements.length)return -1;
- var c=JSON.parse(JSON.stringify(dsDoc.elements[idx]));c.x+=40;c.y+=40;
+ var c=JSON.parse(JSON.stringify(dsDoc.elements[idx]));c.x+=40;c.y+=40;c.locked=false;
+ if(dsIsBrush(c)&&Array.isArray(c.points))
+  c.points=c.points.map(function(p){return[p[0]+40,p[1]+40];});
  dsDoc.elements.splice(idx+1,0,c);return idx+1;}
-/* ---------- drawing (mirrors Android drawDoc/drawElement) ---------- */
+function dsMoveElement(idx,nx,ny){
+ if(!dsDoc||idx<0||idx>=dsDoc.elements.length)return false;
+ var e=dsDoc.elements[idx];
+ if(e.locked)return false;
+ var dx=nx-e.x,dy=ny-e.y;e.x=nx;e.y=ny;
+ if(dsIsBrush(e)&&Array.isArray(e.points))
+  e.points=e.points.map(function(p){return[p[0]+dx,p[1]+dy];});
+ return true;}
+function dsResizeElement(idx,nw,nh){
+ if(!dsDoc||idx<0||idx>=dsDoc.elements.length)return false;
+ var e=dsDoc.elements[idx];
+ if(e.locked)return false;
+ nw=Math.max(24,nw);nh=Math.max(16,nh);
+ if(dsIsBrush(e)&&Array.isArray(e.points)&&e.w>0&&e.h>0){
+  var sx=nw/e.w,sy=nh/e.h,ox=e.x,oy=e.y;
+  e.points=e.points.map(function(p){
+   return[ox+(p[0]-ox)*sx,oy+(p[1]-oy)*sy];});
+  e.strokeWidth=dsClamp((e.strokeWidth||18)*Math.max(sx,sy),1,200,18);}
+ e.w=nw;e.h=nh;return true;}
+function dsSelectNext(){
+ if(!dsDoc||!dsDoc.elements.length){dsSel=-1;return -1;}
+ for(var k=1;k<=dsDoc.elements.length;k++){
+  var i=(dsSel+k)%dsDoc.elements.length;
+  if(dsDoc.elements[i].visible!==false){dsSel=i;return i;}}
+ dsSel=-1;return -1;}
+/* ---------- filters / opacity ---------- */
+function dsFilterString(e){
+ if(!e)return "none";
+ var parts=[];
+ var b=dsClamp(e.brightness||0,-100,100,0),
+     c=dsClamp(e.contrast||0,-100,100,0),
+     s=dsClamp(e.saturation||0,-100,100,0);
+ if(b)parts.push("brightness("+(1+b/100)+")");
+ if(c)parts.push("contrast("+(1+c/100)+")");
+ if(s)parts.push("saturate("+(1+s/100)+")");
+ if(e.filterMode===1)parts.push("grayscale(1)");
+ else if(e.filterMode===2)parts.push("sepia(1)");
+ else if(e.filterMode===3)parts.push("blur(8px)");
+ return parts.length?parts.join(" "):"none";}
+function dsApplyElementStyle(ctx,e){
+ ctx.globalAlpha=dsClamp(e.opacity==null?100:e.opacity,0,100,100)/100;
+ try{ctx.filter=dsFilterString(e);}catch(err){}}
+/* ---------- drawing ---------- */
 function dsFontSize(e){if(e.type===2)return Math.min(e.w,e.h)*0.85;
  return Math.max(14,e.h*0.62);}
 function dsRoundRect(ctx,x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();
@@ -1656,11 +1875,27 @@ function dsImgFor(src){
  var img=new Image();img.onload=function(){dsDraw();};img.src=src;
  dsImgCache[src]=img;return null;
 }
+function dsDrawBrush(ctx,e){
+ var pts=e.points||[];
+ if(!pts.length)return;
+ ctx.strokeStyle=e.color;ctx.lineWidth=e.strokeWidth||18;
+ ctx.lineCap="round";ctx.lineJoin="round";
+ ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+ if(pts.length===1)ctx.lineTo(pts[0][0]+0.1,pts[0][1]+0.1);
+ for(var i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);
+ ctx.stroke();}
 function dsDrawElement(ctx,e){
+ if(!e||e.visible===false)return;
  ctx.save();
- ctx.translate(e.x+e.w/2,e.y+e.h/2);ctx.rotate(e.rotation*Math.PI/180);
+ dsApplyElementStyle(ctx,e);
+ ctx.translate(e.x+e.w/2,e.y+e.h/2);ctx.rotate((e.rotation||0)*Math.PI/180);
  ctx.translate(-(e.x+e.w/2),-(e.y+e.h/2));
- if(e.type===1){ctx.fillStyle=e.color;dsShapePath(ctx,e);ctx.fill();}
+ if(dsIsBrush(e)){dsDrawBrush(ctx,e);}
+ else if(e.type===1){
+  if(e.shape===8){ctx.strokeStyle=e.color;
+   ctx.lineWidth=Math.max(6,Math.min(e.w,e.h)*0.045);
+   dsRoundRect(ctx,e.x,e.y,e.w,e.h,Math.min(e.w,e.h)*0.04);ctx.stroke();}
+  else{ctx.fillStyle=e.color;dsShapePath(ctx,e);ctx.fill();}}
  else if(e.type===3){
   var img=dsImgFor(e.text);
   if(img&&img.width){ctx.save();dsRoundRect(ctx,e.x,e.y,e.w,e.h,Math.min(e.w,e.h)*0.05);ctx.clip();
@@ -1690,14 +1925,16 @@ function dsDrawDoc(ctx,doc,showSelection){
  ctx.fillRect(0,0,doc.width,doc.height);
  ctx.save();ctx.beginPath();ctx.rect(0,0,doc.width,doc.height);ctx.clip();
  doc.elements.forEach(function(e){dsDrawElement(ctx,e);});
+ if(showSelection&&dsTempBrush)dsDrawElement(ctx,dsTempBrush);
  ctx.restore();
  if(showSelection){var e=dsSelEl();if(e){
   var cv=document.getElementById("dsCanvas");
-  var s=cv&&cv.getBoundingClientRect().width?cv.getBoundingClientRect().width/doc.width:0.35;
+  var s=cv&&cv.getBoundingClientRect&&cv.getBoundingClientRect().width?
+   cv.getBoundingClientRect().width/doc.width:0.35;
   ctx.save();
-  ctx.translate(e.x+e.w/2,e.y+e.h/2);ctx.rotate(e.rotation*Math.PI/180);
+  ctx.translate(e.x+e.w/2,e.y+e.h/2);ctx.rotate((e.rotation||0)*Math.PI/180);
   ctx.translate(-(e.x+e.w/2),-(e.y+e.h/2));
-  ctx.strokeStyle="#0e6e7e";ctx.lineWidth=3/s;ctx.setLineDash([14/s,10/s]);
+  ctx.strokeStyle=e.locked?"#ef6c00":"#00bcd4";ctx.lineWidth=3/s;ctx.setLineDash([14/s,10/s]);
   ctx.strokeRect(e.x-8,e.y-8,e.w+16,e.h+16);
   ctx.setLineDash([]);
   [[e.x-8,e.y-8],[e.x+e.w+8,e.y-8],[e.x-8,e.y+e.h+8],[e.x+e.w+8,e.y+e.h+8]].forEach(function(c){
@@ -1712,7 +1949,16 @@ function dsDraw(){
  ctx.clearRect(0,0,cv.width,cv.height);
  dsDrawDoc(ctx,dsDoc,true);
 }
-/* ---------- export ---------- */
+/* ---------- view: zoom / pan / fit ---------- */
+function dsApplyView(){
+ var cv=document.getElementById("dsCanvas");
+ if(cv&&cv.style)cv.style.transform=
+  "translate("+dsView.panX+"px,"+dsView.panY+"px) scale("+dsView.zoom+")";
+ var zl=document.getElementById("dsZoomLabel");
+ if(zl)zl.textContent=Math.round(dsView.zoom*100)+"%";}
+function dsZoomBy(f){dsView.zoom=dsClamp(dsView.zoom*f,0.15,8,1);dsApplyView();}
+function dsZoomFit(){dsView={zoom:1,panX:0,panY:0};dsApplyView();}
+/* ---------- export (invisible excluded, filters + opacity applied) ---------- */
 function dsSafeName(){var n=(dsDoc?dsDoc.name:"").trim().replace(/[^A-Za-z0-9 _-]/g,"")
  .trim().replace(/\s+/g,"-");return n||"Naqshad";}
 function dsRenderCanvas(){
@@ -1737,8 +1983,6 @@ function dsExportImage(kind){
   a.href=url;a.download=dsSafeName()+"."+kind;a.click();}
 }
 function dsPdfBytes(jpeg,w,h,pageW,pageH){
- /* Minimal 1-page PDF with a DCTDecode (JPEG) image XObject, 150dpi page
-    size like Android: points = px * 72 / 150. */
  var enc=function(s){var a=[];for(var i=0;i<s.length;i++)a.push(s.charCodeAt(i)&255);return a;};
  var content="q "+pageW+" 0 0 "+pageH+" 0 0 cm /Im0 Do Q\n";
  var objs=[
@@ -1791,20 +2035,31 @@ function dsShare(){
 }
 /* ---------- actions ---------- */
 function dsAddElement(e){dsSnapshot();dsDoc.elements.push(e);
- dsSel=dsDoc.elements.length-1;dsAutosave();dsRender();}
+ dsSel=dsDoc.elements.length-1;dsTab=1;dsPanelOpen=true;dsAutosave();dsRender();}
 function dsAddShape(kind){
  var w=dsDoc.width,h=dsDoc.height;
  var ew=kind===2?Math.min(420,w*0.5):Math.min(320,w*0.38);
  var eh=kind===2?26:Math.min(320,h*0.3);
- dsAddElement(dsShape(kind,(w-ew)/2,(h-eh)/2,ew,eh,"#0e6e7e"));}
+ dsAddElement(dsShape(kind,(w-ew)/2,(h-eh)/2,ew,eh,dsCurrentColor));}
+function dsAddFrame(){
+ var m=Math.min(dsDoc.width,dsDoc.height)*0.06;
+ dsAddElement(dsShape(8,m,m,dsDoc.width-2*m,dsDoc.height-2*m,dsCurrentColor));}
 function dsAddIcon(g){var s=Math.min(220,dsDoc.width*0.26);
  dsAddElement(dsIcon(g,(dsDoc.width-s)/2,(dsDoc.height-s)/2,s));}
-function dsAddText(kind){
- dsTab=1;
- var w=dsDoc.width,h=dsDoc.height;
- if(kind===0)dsAddElement(dsText(L("Cinwaan weyn","Big heading"),w*0.1,h*0.4,w*0.8,140,"#132a38",true,3));
- else if(kind===1)dsAddElement(dsText(L("Cinwaan yar","Subheading"),w*0.15,h*0.48,w*0.7,90,"#0e6e7e",true,0));
- else dsAddElement(dsText(L("Qoraalkaaga halkan ku qor","Write your text here"),w*0.15,h*0.52,w*0.7,110,"#132a38",false,0));}
+function dsAddText(kind,atX,atY){
+ var w=dsDoc.width,h=dsDoc.height,e;
+ if(kind===0)e=dsText(L("Cinwaan weyn","Big heading"),w*0.1,h*0.4,w*0.8,140,"#132a38",true,3);
+ else if(kind===1)e=dsText(L("Cinwaan yar","Subheading"),w*0.15,h*0.48,w*0.7,90,dsCurrentColor,true,0);
+ else e=dsText(L("Qoraalkaaga halkan ku qor","Write your text here"),w*0.15,h*0.52,w*0.7,110,"#132a38",false,0);
+ if(atX!=null){e.x=atX-e.w/2;e.y=atY-e.h/2;}
+ dsAddElement(e);}
+function dsAddBrushStroke(points,color,strokeWidth){
+ if(!points||!points.length)return -1;
+ dsSnapshot();
+ dsDoc.elements.push(dsBrushEl(points,color||dsBrushColor,
+  strokeWidth||dsBrushSize));
+ dsSel=dsDoc.elements.length-1;dsAutosave();
+ return dsSel;}
 function dsPickImage(){
  var inp=document.createElement("input");inp.type="file";inp.accept="image/*";
  inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;
@@ -1824,30 +2079,99 @@ function dsPickImage(){
  inp.click();
 }
 function dsApplyColour(c){
+ dsCurrentColor=c;dsBrushColor=c;
  var e=dsSelEl();
- if(e)e.color=c;else{dsDoc.bgColor=c;dsDoc.bgGradient=false;}
+ if(e&&!e.locked)e.color=c;
  dsChanged();
 }
 function dsColourPick(c){dsSnapshot();dsApplyColour(c);dsRender();}
-function dsBgPick(c){dsSnapshot();dsDoc.bgColor=c;dsDoc.bgGradient=false;dsAutosave();dsRender();}
+function dsBgPick(c){dsSnapshot();dsDoc.bgColor=c;dsDoc.bgGradient=false;
+ dsCurrentColor=c;dsAutosave();dsRender();}
 function dsGradPick(i){dsSnapshot();dsDoc.bgColor=DS_GRADS[i][0];
  dsDoc.bgColor2=DS_GRADS[i][1];dsDoc.bgGradient=true;dsAutosave();dsRender();}
+function dsFillAt(){dsSnapshot();dsDoc.bgColor=dsCurrentColor;
+ dsDoc.bgGradient=false;dsAutosave();dsDraw();}
+function dsGradientAt(){dsSnapshot();dsDoc.bgColor=dsCurrentColor;
+ if(!dsDoc.bgColor2||dsDoc.bgColor2===dsCurrentColor)dsDoc.bgColor2="#ffffff";
+ dsDoc.bgGradient=true;dsAutosave();dsDraw();}
 function dsFontPick(i){var e=dsSelEl();
  if(!e||e.type!==0){toast(L("Marka hore qoraal taabo","Tap a text first"));return;}
  dsSnapshot();e.font=i;dsAutosave();dsRender();}
+function dsEraseAt(px,py){
+ var idx=dsHitTest(px,py);
+ if(idx<0)idx=dsSel;
+ if(idx<0||idx>=dsDoc.elements.length)return -1;
+ if(dsDoc.elements[idx].locked){
+  toast("🔒 "+L("Layer-ku waa locked — marka hore fur","Layer is locked — unlock it first"));
+  return -1;}
+ dsSnapshot();dsDoc.elements.splice(idx,1);
+ if(dsSel===idx)dsSel=-1;else if(dsSel>idx)dsSel--;
+ dsAutosave();return idx;}
+function dsHex2(n){return("0"+Math.max(0,Math.min(255,n|0)).toString(16)).slice(-2);}
+function dsEyedropAt(px,py){
+ var colour=null;
+ try{
+  var cv=dsRenderCanvas(),ctx=cv.getContext("2d");
+  var d=ctx.getImageData(Math.max(0,Math.min(dsDoc.width-1,Math.round(px))),
+   Math.max(0,Math.min(dsDoc.height-1,Math.round(py))),1,1).data;
+  colour="#"+dsHex2(d[0])+dsHex2(d[1])+dsHex2(d[2]);
+ }catch(e){}
+ if(!colour){
+  var idx=dsHitTest(px,py);
+  colour=idx>=0?String(dsDoc.elements[idx].color||"#000000").slice(0,7):dsDoc.bgColor;}
+ dsCurrentColor=colour;dsBrushColor=colour;
+ toast("💉 "+colour);
+ return colour;}
+function dsLockedToast(){toast("🔒 "+L("Layer-ku waa locked — marka hore fur","Layer is locked — unlock it first"));}
 function dsSelAction(act){
- var e=dsSelEl();if(!e)return;
- if(act==="del"){dsSnapshot();dsDoc.elements.splice(dsSel,1);dsSel=-1;}
+ var e=dsSelEl();if(!e){toast(L("Marka hore shay dooro","Select an element first"));return;}
+ if(act==="del"){
+  if(e.locked){dsLockedToast();return;}
+  dsSnapshot();dsDoc.elements.splice(dsSel,1);dsSel=-1;}
  else if(act==="dup"){dsSnapshot();dsSel=dsDuplicate(dsSel);}
- else if(act==="rot"){dsSnapshot();e.rotation=(e.rotation+15)%360;}
+ else if(act==="rot"){
+  if(e.locked){dsLockedToast();return;}
+  dsSnapshot();e.rotation=((e.rotation||0)+15)%360;}
+ else if(act==="rot90"){
+  if(e.locked){dsLockedToast();return;}
+  dsSnapshot();e.rotation=((e.rotation||0)+90)%360;}
  else if(act==="fwd"){dsSnapshot();var n=dsBringForward(dsSel);if(n>=0)dsSel=n;}
  else if(act==="back"){dsSnapshot();var m=dsSendBackward(dsSel);if(m>=0)dsSel=m;}
+ else if(act==="front"){dsSnapshot();var f=dsBringToFront(dsSel);if(f>=0)dsSel=f;}
+ else if(act==="toback"){dsSnapshot();var b=dsSendToBack(dsSel);if(b>=0)dsSel=b;}
  else if(act==="big"||act==="small"){
-  dsSnapshot();var f=act==="big"?1.15:0.87;
-  var cx=e.x+e.w/2,cy=e.y+e.h/2;
-  e.w=Math.max(24,e.w*f);e.h=Math.max(16,e.h*f);e.x=cx-e.w/2;e.y=cy-e.h/2;}
+  if(e.locked){dsLockedToast();return;}
+  dsSnapshot();var fc=act==="big"?1.15:0.87;
+  var cx=e.x+e.w/2,cy=e.y+e.h/2,nw=e.w*fc,nh=e.h*fc;
+  if(dsResizeElement(dsSel,nw,nh)){e.x=cx-e.w/2;e.y=cy-e.h/2;}}
  dsAutosave();dsRender();
 }
+function dsToggleVisible(idx){
+ if(!dsDoc||idx<0||idx>=dsDoc.elements.length)return;
+ dsSnapshot();dsDoc.elements[idx].visible=dsDoc.elements[idx].visible===false;
+ dsAutosave();dsRender();}
+function dsToggleLocked(idx){
+ if(!dsDoc||idx<0||idx>=dsDoc.elements.length)return;
+ dsSnapshot();dsDoc.elements[idx].locked=!dsDoc.elements[idx].locked;
+ dsAutosave();dsRender();}
+function dsSetOpacity(v){
+ var e=dsSelEl();if(!e)return;
+ e.opacity=dsClamp(v,0,100,100);dsChanged();
+ var lb=document.getElementById("dsOpacityVal");
+ if(lb)lb.textContent=Math.round(e.opacity)+"%";}
+function dsFilterTargets(){
+ var e=dsSelEl();
+ return e?[e]:dsDoc.elements;}
+function dsSetFilter(prop,v){
+ dsFilterTargets().forEach(function(e){
+  e[prop]=dsClamp(v,-100,100,0);});
+ dsChanged();
+ var lb=document.getElementById("dsF_"+prop);
+ if(lb)lb.textContent=Math.round(v);}
+function dsSetFilterMode(m){
+ dsSnapshot();
+ dsFilterTargets().forEach(function(e){e.filterMode=m;});
+ dsAutosave();dsRender();}
 function dsUndoAction(){
  if(!dsUndo.length){toast(L("Wax la soo celiyo ma jiro","Nothing to undo"));return;}
  dsDoc=dsNormalize(JSON.parse(dsUndo.pop()));dsSel=-1;dsAutosave();dsRender();
@@ -1873,6 +2197,7 @@ function dsTextStyle(act){
  else if(act==="centre")e.align=1;
  else if(act==="right")e.align=2;
  else if(act==="bigger"||act==="smaller"){
+  if(e.locked){dsUndo.pop();dsLockedToast();return;}
   var f=act==="bigger"?1.18:0.85,cy=e.y+e.h/2;
   e.h=Math.max(24,e.h*f);e.y=cy-e.h/2;}
  dsAutosave();dsRender();
@@ -1895,11 +2220,282 @@ function dsDeleteSaved(i){
  dsRender();
 }
 function dsLayerName(e){
+ if(dsIsBrush(e))return "🖌 Brush";
  if(e.type===0)return "✏️ "+(e.text||"").split("\n")[0].slice(0,28);
  if(e.type===1)return DS_SHAPE_GLYPHS[e.shape]+" "+
   (settings.english?DS_SHAPE_EN[e.shape]:DS_SHAPE_SO[e.shape]);
  if(e.type===2)return e.text+" "+L("Icon","Icon");
  return "🖼️ "+L("Sawir","Photo");
+}
+/* ---------- tools / menus ---------- */
+function dsSetTool(t){
+ dsTool=t;dsMenu=null;
+ if(t==="shapes"){dsTab=2;dsPanelOpen=true;}
+ if(t==="text"){dsTab=1;dsPanelOpen=true;}
+ if(t==="brush"||t==="fill"||t==="gradient"){dsTab=1;dsPanelOpen=true;}
+ if(t==="frame"){dsAddFrame();dsTool="move";return;}
+ dsRender();}
+function dsToggleMenu(name,btn){
+ if(btn&&btn.getBoundingClientRect){
+  var vw=(typeof window!=="undefined"&&window.innerWidth)||800;
+  dsMenuLeft=Math.max(8,Math.min(btn.getBoundingClientRect().left,vw-248));}
+ dsMenu=dsMenu===name?null:name;dsRender();}
+function dsMenuGo(fn){dsMenu=null;fn();}
+function dsNewDesign(){dsOpenDoc(dsBlank(dsSize));}
+function dsOpenGallery(){dsMenu=null;dsInEditor=false;dsRender();}
+function dsSetDocSize(i){
+ dsSnapshot();dsSize=i;
+ dsDoc.width=DS_SIZES[i][0];dsDoc.height=DS_SIZES[i][1];
+ dsZoomFit();dsAutosave();dsRender();}
+function dsRotateImage(){
+ var e=dsSelEl();
+ if(e){dsSelAction("rot90");return;}
+ dsSnapshot();var w=dsDoc.width;dsDoc.width=dsDoc.height;dsDoc.height=w;
+ dsZoomFit();dsAutosave();dsRender();}
+function dsOpenTab(i){dsTab=i;dsPanelOpen=true;dsMenu=null;dsRender();}
+function dsMenuHtml(){
+ function item(label,fn){return '<button class="ds-menuitem" onclick="dsMenuGo(function(){'+fn+'})">'+label+"</button>";}
+ function sep(){return '<div class="ds-menusep"></div>';}
+ var menus=[
+  ["File",
+   item("✚ Cusub (New)","dsNewDesign()")+
+   item("📂 Fur — kaydsan (Open saved)","dsOpenGallery()")+
+   item("💾 Kaydi (Save)","dsSaveDesign()")+sep()+
+   item("⬇️ Export PNG","dsExportImage('png')")+
+   item("⬇️ Export JPG","dsExportImage('jpg')")+
+   item("⬇️ Export PDF","dsExportPdf()")+
+   item("📤 Wadaag (Share)","dsShare()")+
+   sep()+item("← Dib u noqo (Back)","dsOpenGallery()")],
+  ["Edit",
+   item("↩ Undo","dsUndoAction()")+
+   item("⧉ Duplicate","dsSelAction('dup')")+
+   item("🗑 Tirtir (Delete)","dsSelAction('del')")],
+  ["Image",
+   DS_SIZES.map(function(s,i){
+    return item("📐 "+esc(settings.english?DS_SIZE_EN[i]:DS_SIZE_SO[i]),
+     "dsSetDocSize("+i+")");}).join("")+sep()+
+   item("🖼️ Sawir soo geli (Upload)","dsPickImage()")+
+   item("🔄 Rotate","dsRotateImage()")],
+  ["Layer",
+   item("⬆ Kor (Bring forward)","dsSelAction('fwd')")+
+   item("⬇ Hoos (Send backward)","dsSelAction('back')")+
+   item("⏫ Front (Bring to front)","dsSelAction('front')")+
+   item("⏬ Back (Send to back)","dsSelAction('toback')")+sep()+
+   item("👁 Muuji / Qari (Show/Hide)","dsToggleVisible(dsSel)")+
+   item("🔒 Lock / Unlock","dsToggleLocked(dsSel)")],
+  ["Select",
+   item("➡ Kan xiga (Select next)","dsSelectNext();dsRender()")+
+   item("✖ Deselect","dsSel=-1;dsRender()")],
+  ["Filter",
+   item("🎚 Filter panel","dsOpenTab(4)")+
+   item("⚫⚪ B&W","dsSetFilterMode(1)")+
+   item("🟤 Sepia","dsSetFilterMode(2)")+
+   item("🌫 Blur","dsSetFilterMode(3)")+
+   item("✖ None","dsSetFilterMode(0)")],
+  ["View",
+   item("🔍 Zoom in","dsZoomBy(1.25)")+
+   item("🔎 Zoom out","dsZoomBy(0.8)")+
+   item("⛶ Fit","dsZoomFit()")+
+   item("📏 Rulers "+(dsRulers?"✓":""),"dsRulers=!dsRulers;dsRender()")+
+   item("▦ Panels "+(dsPanelOpen?"✓":""),"dsPanelOpen=!dsPanelOpen;dsRender()")]
+ ];
+ return '<div class="ds-menubar">'+
+  '<button class="ds-menubtn ds-back" onclick="dsOpenGallery()" title="'+
+   L("Dib","Back")+'">←</button>'+
+  '<span class="ds-docname">🎨 '+esc(dsDoc.name)+"</span>"+
+  menus.map(function(m){
+   return '<span class="ds-menuwrap"><button class="ds-menubtn'+
+    (dsMenu===m[0]?" on":"")+'" onclick="dsToggleMenu(\''+m[0]+'\',this)">'+m[0]+"</button>"+
+    (dsMenu===m[0]?'<span class="ds-dropdown" style="left:'+dsMenuLeft+'px">'+m[1]+"</span>":"")+"</span>";}).join("")+
+  '<span class="ds-menuspacer"></span>'+
+  '<button class="ds-menubtn" onclick="dsUndoAction()" title="Undo">↩</button>'+
+  '<button class="ds-menubtn" onclick="dsZoomBy(0.8)">−</button>'+
+  '<span class="ds-zoomlabel" id="dsZoomLabel">'+Math.round(dsView.zoom*100)+"%</span>"+
+  '<button class="ds-menubtn" onclick="dsZoomBy(1.25)">+</button>'+
+  '<button class="ds-menubtn" onclick="dsZoomFit()">Fit</button>'+
+  '<button class="ds-menubtn" onclick="dsPanelOpen=!dsPanelOpen;dsRender()" title="Panels">▦</button>'+
+  "</div>";
+}
+function dsToolbarHtml(){
+ return '<div class="ds-toolbar">'+DS_TOOLS.map(function(t){
+  return '<button class="ds-tool'+(dsTool===t[0]?" on":"")+
+   '" title="'+esc(settings.english?t[3]:t[2])+'" onclick="dsSetTool(\''+t[0]+'\')">'+
+   '<span class="ds-toolglyph">'+t[1]+'</span><span class="ds-toollabel">'+
+   esc(settings.english?t[3]:t[2])+"</span></button>";}).join("")+
+  '<div class="ds-toolcolour" title="'+L("Midabka hadda","Current colour")+
+  '" style="background:'+dsCurrentColor+'"></div></div>';
+}
+/* ---------- right / bottom panels ---------- */
+function dsSliderRow(label,id,min,max,val,oninput,onchange,valId){
+ return '<label class="ds-sliderrow"><span>'+label+'</span>'+
+  '<input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+
+  '" onpointerdown="dsSnapshot()" oninput="'+oninput+'" onchange="'+onchange+'">'+
+  '<b id="'+valId+'">'+val+"</b></label>";}
+function dsPanelHtml(){
+ var e=dsSelEl(),h="";
+ if(dsTab===0){ /* Layers */
+  h="<h3>📚 Layers — "+L("kan ugu horreeya waa kan ugu sarreeya","first is on top")+"</h3>";
+  if(e)h+=dsSliderRow(L("Opacity (daah-furnaan)","Opacity"),"dsOpacity",0,100,
+   Math.round(e.opacity),"dsSetOpacity(this.value)","dsRender()","dsOpacityVal")
+   .replace("</b>","%</b>");
+  if(!dsDoc.elements.length)h+=tip(L("Waxba ma jiraan weli.","Nothing here yet."));
+  for(var i=dsDoc.elements.length-1;i>=0;i--)(function(idx){
+   var el=dsDoc.elements[idx];
+   h+='<div class="ds-layer'+(idx===dsSel?" on":"")+(el.visible===false?" hidden":"")+
+    '" onclick="dsSel='+idx+';dsRender()">'+
+    '<span class="ds-layerswatch" style="background:'+
+     (String(el.color||"#888").slice(0,7))+'"></span>'+
+    '<span class="nm">'+esc(dsLayerName(el))+"</span>"+
+    '<button class="ds-iconbtn" title="'+L("Muuji/Qari","Show/Hide")+
+     '" onclick="event.stopPropagation();dsToggleVisible('+idx+')">'+
+     (el.visible===false?"🙈":"👁")+"</button>"+
+    '<button class="ds-iconbtn" title="Lock"'+
+     ' onclick="event.stopPropagation();dsToggleLocked('+idx+')">'+
+     (el.locked?"🔒":"🔓")+"</button>"+
+    '<button class="ds-iconbtn" title="Kor"'+
+     ' onclick="event.stopPropagation();dsSel='+idx+';dsSelAction(\'fwd\')">⬆</button>'+
+    '<button class="ds-iconbtn" title="Hoos"'+
+     ' onclick="event.stopPropagation();dsSel='+idx+';dsSelAction(\'back\')">⬇</button></div>';
+  })(i);
+ }else if(dsTab===1){ /* Properties */
+  var cur=e?String(e.color||dsCurrentColor).slice(0,7):dsCurrentColor;
+  h="<h3>🎛 Properties"+(e?" — "+esc(dsLayerName(e)):"")+"</h3>";
+  if(!e)h+=tip(L("Shay taabo si aad u doorato. Midabka halkan waa midabka brush/fill ee hadda.",
+                 "Tap an element to select it. Colour here is the current brush/fill colour."));
+  h+='<div class="ds-swatches">'+DS_PALETTE.map(function(c){
+    return '<button class="ds-sw'+(cur===c?" on":"")+'" style="background:'+c+
+     '" onclick="dsColourPick(\''+c+'\')">'+(cur===c?"✓":"")+"</button>";}).join("")+"</div>"+
+   '<div class="ds-custom"><input type="color" id="dsCustomColour" value="'+
+   (cur.length===7?cur:"#132a38")+'" onfocus="dsSnapshot()" oninput="dsApplyColour(this.value)" onchange="dsRender()">'+
+   "<span>"+L("Midabkaaga samee (custom)","Custom colour")+"</span></div>";
+  if(e){
+   h+=dsSliderRow("Opacity","dsOpacity",0,100,Math.round(e.opacity),
+     "dsSetOpacity(this.value)","dsRender()","dsOpacityVal").replace("</b>","%</b>");
+   h+=dsSliderRow(L("Wareeg (rotation)","Rotation"),"dsRot",-180,180,
+     Math.round(e.rotation||0),
+     "dsSelEl().rotation=+this.value;document.getElementById('dsRotVal').textContent=this.value+'°';dsChanged()",
+     "dsRender()","dsRotVal").replace("</b>","°</b>");
+   var sizePct=Math.round(e.w/dsDoc.width*100);
+   h+=dsSliderRow(L("Cabbir (size)","Size"),"dsSizeSlider",5,160,sizePct,
+     "dsSizeSlider(this.value)","dsRender()","dsSizeVal").replace("</b>","%</b>");
+   h+='<div class="ds-tools">'+
+    (e.type===0?'<button class="smallbtn" onclick="dsEditText()">✏️ '+L("Beddel","Edit")+"</button>":"")+
+    '<button class="smallbtn" onclick="dsSelAction(\'small\')">➖</button>'+
+    '<button class="smallbtn" onclick="dsSelAction(\'big\')">➕</button>'+
+    '<button class="smallbtn" onclick="dsSelAction(\'rot\')">🔄 15°</button>'+
+    '<button class="smallbtn" onclick="dsSelAction(\'dup\')">⧉ '+L("Koobbi","Duplicate")+"</button>"+
+    '<button class="smallbtn" onclick="dsToggleVisible(dsSel)">'+
+     (e.visible===false?"👁 "+L("Muuji","Show"):"🙈 "+L("Qari","Hide"))+"</button>"+
+    '<button class="smallbtn" onclick="dsToggleLocked(dsSel)">'+
+     (e.locked?"🔓 Unlock":"🔒 Lock")+"</button>"+
+    '<button class="smallbtn red" onclick="dsSelAction(\'del\')">🗑 '+L("Tirtir","Delete")+"</button></div>";
+   if(e.type===0){
+    var names=settings.english?DS_FONT_EN:DS_FONT_SO;
+    h+="<h3 style=\"margin-top:14px\">🔤 Font</h3>"+
+     '<div class="ds-tools"><button class="smallbtn'+(e.bold?" on":"")+
+     '" onclick="dsTextStyle(\'bold\')"><b>B</b> Bold</button>'+
+     '<button class="smallbtn'+(e.align===0?" on":"")+'" onclick="dsTextStyle(\'left\')">⬅</button>'+
+     '<button class="smallbtn'+(e.align===1?" on":"")+'" onclick="dsTextStyle(\'centre\')">↔</button>'+
+     '<button class="smallbtn'+(e.align===2?" on":"")+'" onclick="dsTextStyle(\'right\')">➡</button>'+
+     '<button class="smallbtn" onclick="dsTextStyle(\'smaller\')">A−</button>'+
+     '<button class="smallbtn" onclick="dsTextStyle(\'bigger\')">A+</button></div>'+
+     names.map(function(n,i){
+      return '<button class="btn ghost left" style="font-family:'+DS_FONT_CSS[i]+
+       '" onclick="dsFontPick('+i+')">'+(e.font===i?"✓ ":"")+esc(n)+" — Aa Bb</button>";}).join("");
+   }
+  }
+  h+="<h3 style=\"margin-top:14px\">🖌 Brush</h3>"+
+   dsSliderRow(L("Brush size","Brush size"),"dsBrushSizeSlider",2,120,dsBrushSize,
+    "dsBrushSize=+this.value;document.getElementById('dsBrushVal').textContent=this.value;var s=dsSelEl();if(s&&s.type==='brush'){s.strokeWidth=dsBrushSize;dsChanged();}",
+    "dsRender()","dsBrushVal")+
+   '<button class="btn ghost" onclick="dsSetTool(\'brush\')">🖌 '+
+   L("Brush ku sawir","Draw with brush")+"</button>"+
+   '<button class="btn ghost" onclick="dsAddText(0)">✏️ '+
+   L("Cinwaan weyn ku dar","Add big heading")+"</button>"+
+   '<button class="btn ghost" onclick="dsAddText(2)">✏️ '+
+   L("Qoraal ku dar","Add body text")+"</button>";
+ }else if(dsTab===2){ /* Elements */
+  h="<h3>🧩 Elements — shapes</h3>"+'<div class="ds-grid">'+
+   DS_SHAPE_GLYPHS.map(function(g,i){
+    return '<button class="ds-cell" onclick="dsAddShape('+i+')"><span class="g">'+g+"</span>"+
+     esc(settings.english?DS_SHAPE_EN[i]:DS_SHAPE_SO[i])+"</button>";}).join("")+"</div>"+
+   "<h3 style=\"margin-top:16px\">Icons &amp; graphics</h3>"+'<div class="ds-grid icons">'+
+   DS_ICONS.map(function(g){
+    return '<button class="ds-cell" onclick="dsAddIcon(\''+g+'\')"><span class="g">'+g+"</span></button>";}).join("")+"</div>"+
+   "<h3 style=\"margin-top:16px\">✏️ "+L("Qoraal / Sawir","Text / Photo")+"</h3>"+
+   '<button class="btn" onclick="dsAddText(0)">'+L("Cinwaan weyn ku dar","Add big heading")+"</button>"+
+   '<button class="btn ghost" onclick="dsAddText(1)">'+L("Cinwaan yar ku dar","Add subheading")+"</button>"+
+   '<button class="btn ghost" onclick="dsAddText(2)">'+L("Qoraal ku dar","Add body text")+"</button>"+
+   '<button class="btn ghost" onclick="dsPickImage()">📷 '+L("Sawir soo geli","Upload a photo")+"</button>"+
+   '<button class="btn ghost" onclick="dsAddFrame()">⬜ Frame</button>';
+ }else if(dsTab===3){ /* Background */
+  h="<h3>🌈 "+L("Asalka naqshadda (Background)","Background")+'</h3><div class="ds-swatches">'+
+   DS_PALETTE.map(function(c){
+    return '<button class="ds-sw'+(!dsDoc.bgGradient&&dsDoc.bgColor===c?" on":"")+
+     '" style="background:'+c+'" onclick="dsBgPick(\''+c+'\')">'+
+     (!dsDoc.bgGradient&&dsDoc.bgColor===c?"✓":"")+"</button>";}).join("")+"</div>"+
+   "<h3 style=\"margin-top:16px\">Gradient</h3>"+'<div class="ds-swatches">'+
+   DS_GRADS.map(function(p,i){
+    return '<button class="ds-grad" style="background:linear-gradient(135deg,'+p[0]+","+p[1]+
+     ')" onclick="dsGradPick('+i+')">'+
+     (dsDoc.bgGradient&&dsDoc.bgColor===p[0]?"✓":"")+"</button>";}).join("")+"</div>"+
+   tip(L("Fill 🪣: canvas-ka taabo si asalka midabka hadda u noqdo. Gradient 🌈: asalka laba midab ka dhig.",
+         "Fill 🪣: tap the canvas to set the background to the current colour. Gradient 🌈: two-colour background."));
+ }else if(dsTab===4){ /* Filter */
+  var t=e||{brightness:0,contrast:0,saturation:0,filterMode:0};
+  h="<h3>🎚 Filter"+(e?" — "+esc(dsLayerName(e)):
+    " — "+L("dhammaan layers","all layers"))+"</h3>";
+  if(!e)h+=tip(L("Shay ma dooran — filter-ku dhammaan layers ayuu ku dhacayaa. Hal shay dooro haddii aad mid keliya rabto.",
+                 "Nothing selected — the filter applies to all layers. Select one element to filter only it."));
+  h+=dsSliderRow("Brightness","dsFB",-100,100,Math.round(t.brightness||0),
+    "dsSetFilter('brightness',this.value)","dsRender()","dsF_brightness")+
+   dsSliderRow("Contrast","dsFC",-100,100,Math.round(t.contrast||0),
+    "dsSetFilter('contrast',this.value)","dsRender()","dsF_contrast")+
+   dsSliderRow("Saturation","dsFS",-100,100,Math.round(t.saturation||0),
+    "dsSetFilter('saturation',this.value)","dsRender()","dsF_saturation")+
+   '<div class="ds-tools">'+
+   [[0,"✖ None"],[1,"⚫⚪ B&W"],[2,"🟤 Sepia"],[3,"🌫 Blur"]].map(function(m){
+    return '<button class="smallbtn'+(e&&e.filterMode===m[0]?" on":"")+
+     '" onclick="dsSetFilterMode('+m[0]+')">'+m[1]+"</button>";}).join("")+"</div>"+
+   tip(L("Filter-ku sawirka iyo naqshadda labadaba wuu ku dhacayaa, export-kana waa isku mid.",
+         "Filters apply to photos and design elements, and export matches the editor."));
+ }else{ /* Export */
+  h="<h3>⬇️ Export / "+L("Kaydi","Save")+"</h3>"+
+   '<label>'+L("Magaca naqshadda","Design name")+'</label>'+
+   '<input type="text" id="dsName" value="'+esc(dsDoc.name)+'">'+
+   '<button class="btn" onclick="dsSaveDesign()">💾 '+L("Naqshadda kaydi","Save design")+"</button>"+
+   '<div class="btnrow"><button class="btn ghost" onclick="dsExportImage(\'png\')">PNG</button>'+
+   '<button class="btn ghost" onclick="dsExportImage(\'jpg\')">JPG</button></div>'+
+   '<button class="btn ghost" onclick="dsExportPdf()">PDF</button>'+
+   '<button class="btn ghost" onclick="dsShare()">📤 '+L("Wadaag (WhatsApp)","Share (WhatsApp)")+"</button>"+
+   tip(L("Cabbirka dhoofinta: ","Export size: ")+dsDoc.width+"×"+dsDoc.height+"px. "+
+    L("Layers-ka qarsoon (👁 off) export-ka kuma jiraan.",
+      "Hidden layers (👁 off) are excluded from export."));
+ }
+ return h;
+}
+function dsSizeSlider(pct){
+ var e=dsSelEl();if(!e||e.locked)return;
+ var nw=dsDoc.width*(+pct)/100,ratio=e.h/Math.max(1,e.w);
+ var cx=e.x+e.w/2,cy=e.y+e.h/2;
+ if(dsResizeElement(dsSel,nw,nw*ratio)){e.x=cx-e.w/2;e.y=cy-e.h/2;}
+ var lb=document.getElementById("dsSizeVal");
+ if(lb)lb.textContent=Math.round(pct)+"%";
+ dsChanged();}
+function dsSideHtml(){
+ var tabs=[["📚","Layers"],["🎛","Properties"],["🧩","Elements"],
+  ["🌈","Background"],["🎚","Filter"],["⬇️","Export"]];
+ if(!dsPanelOpen)
+  return '<div class="ds-tabrail">'+tabs.map(function(t,i){
+   return '<button class="ds-railbtn" title="'+t[1]+'" onclick="dsOpenTab('+i+')">'+
+    t[0]+"</button>";}).join("")+"</div>";
+ return '<div class="ds-sidepanel"><div class="ds-tabs">'+
+  tabs.map(function(t,i){
+   return '<button class="ds-tab'+(dsTab===i?" on":"")+'" onclick="dsTab='+i+';dsRender()">'+
+    t[0]+" "+t[1]+"</button>";}).join("")+
+  '<button class="ds-tab ds-tabclose" onclick="dsPanelOpen=false;dsRender()" title="'+
+  L("Xir panel-ka","Close panel")+'">✖</button></div>'+
+  '<div class="ds-panel">'+dsPanelHtml()+"</div></div>";
 }
 /* ---------- screens ---------- */
 function dsGalleryHtml(){
@@ -1924,9 +2520,9 @@ function dsGalleryHtml(){
    '<button class="smallbtn red" onclick="dsDeleteSaved('+i+')">'+L("Tirtir","Delete")+"</button></div>";}).join("");
  var draft=null;
  try{draft=dsNormalize(JSON.parse(localStorage.getItem(DS_LS.draft)));}catch(e){}
- return sect(L("🎨 Naqshadee (Design Studio)","🎨 Design Studio"))+
-  tip(L("Sida Canva: cabbir dooro, template ama bog madhan, elements iyo qoraal ku dar, midab iyo font beddel, kadib PNG/JPG/PDF dhoofi.",
-       "Like Canva: pick a size, template or blank, add elements and text, change colours and fonts, then export PNG/JPG/PDF."))+
+ return sect(L("🎨 Naqshadee PRO (Design Studio)","🎨 Design Studio PRO"))+
+  tip(L("Sida Photoshop/Photopea: menu (File/Edit/Layer/Filter), toolbar (brush, eraser, eyedropper, fill, gradient), layers oo 👁/🔒/opacity leh, filter, zoom/pan — kadib PNG/JPG/PDF dhoofi.",
+       "Like Photoshop/Photopea: menus (File/Edit/Layer/Filter), toolbar (brush, eraser, eyedropper, fill, gradient), layers with 👁/🔒/opacity, filters, zoom/pan — then export PNG/JPG/PDF."))+
   '<div class="card">'+sect(L("Cabbirka naqshadda","Design size"))+
   '<div class="chipgrid">'+sizes+"</div>"+
   '<button class="btn" style="margin-top:12px" onclick="dsOpenDoc(dsBlank(dsSize))">'+
@@ -1937,188 +2533,152 @@ function dsGalleryHtml(){
   '<div class="ds-tplgrid">'+tpls+"</div></div>"+
   '<div class="card">'+sect(L("Naqshadaadka kaydsan","Your saved designs"))+rows+"</div>";
 }
-function dsPanelHtml(){
- var e=dsSelEl(),h="";
- if(dsTab===0){
-  h="<h3>"+L("🧩 Elements — shapes","🧩 Elements — shapes")+'</h3><div class="ds-grid">'+
-   DS_SHAPE_GLYPHS.map(function(g,i){
-    return '<button class="ds-cell" onclick="dsAddShape('+i+')"><span class="g">'+g+"</span>"+
-     esc(settings.english?DS_SHAPE_EN[i]:DS_SHAPE_SO[i])+"</button>";}).join("")+"</div>"+
-   "<h3 style=\"margin-top:16px\">"+L("Icons & graphics","Icons & graphics")+'</h3><div class="ds-grid icons">'+
-   DS_ICONS.map(function(g){
-    return '<button class="ds-cell" onclick="dsAddIcon(\''+g+'\')"><span class="g">'+g+"</span></button>";}).join("")+"</div>";
- }else if(dsTab===1){
-  h="<h3>"+L("✏️ Qoraal ku dar","✏️ Add text")+"</h3>"+
-   '<button class="btn" onclick="dsAddText(0)">'+L("Cinwaan weyn ku dar","Add big heading")+"</button>"+
-   '<button class="btn ghost" onclick="dsAddText(1)">'+L("Cinwaan yar ku dar","Add subheading")+"</button>"+
-   '<button class="btn ghost" onclick="dsAddText(2)">'+L("Qoraal ku dar","Add body text")+"</button>";
-  if(e&&e.type===0){
-   h+="<h3 style=\"margin-top:14px\">"+L("Qoraalka la doortay","Selected text")+"</h3>"+
-    '<button class="btn ghost" onclick="dsEditText()">'+L("✏️ Qoraalka beddel","✏️ Edit text")+"</button>"+
-    '<div class="ds-tools">'+
-    '<button class="smallbtn'+(e.bold?" on":"")+'" onclick="dsTextStyle(\'bold\')"><b>B</b> Bold</button>'+
-    '<button class="smallbtn'+(e.align===0?" on":"")+'" onclick="dsTextStyle(\'left\')">⬅</button>'+
-    '<button class="smallbtn'+(e.align===1?" on":"")+'" onclick="dsTextStyle(\'centre\')">↔</button>'+
-    '<button class="smallbtn'+(e.align===2?" on":"")+'" onclick="dsTextStyle(\'right\')">➡</button>'+
-    '<button class="smallbtn" onclick="dsTextStyle(\'smaller\')">A−</button>'+
-    '<button class="smallbtn" onclick="dsTextStyle(\'bigger\')">A+</button></div>';
-  }else h+=tip(L("Qoraal taabo si aad u beddesho, ama laba jeer taabo (double-tap).",
-                 "Tap a text to edit it, or double-tap it."));
- }else if(dsTab===2){
-  h="<h3>"+L("🖼️ Sawirro (Uploads)","🖼️ Uploads")+"</h3>"+
-   '<button class="btn" onclick="dsPickImage()">'+L("📷 Sawir soo geli","📷 Upload a photo")+"</button>"+
-   tip(L("Sawirkaagu qalabkan ayuu ku kaydsan yahay oo keliya. Jiid si aad u dhaqaajiso, pinch ama ➖/➕ si aad u weyneyso/yareyso.",
-         "Your photo stays on this device only. Drag to move, pinch or ➖/➕ to resize."));
- }else if(dsTab===3){
-  h="<h3>"+L("🌈 Asalka naqshadda (Background)","🌈 Background")+'</h3><div class="ds-swatches">'+
-   DS_PALETTE.map(function(c){
-    return '<button class="ds-sw'+(!dsDoc.bgGradient&&dsDoc.bgColor===c?" on":"")+
-     '" style="background:'+c+'" onclick="dsBgPick(\''+c+'\')">'+
-     (!dsDoc.bgGradient&&dsDoc.bgColor===c?"✓":"")+"</button>";}).join("")+"</div>"+
-   "<h3 style=\"margin-top:16px\">"+L("Gradient (laba midab)","Gradient (two colours)")+
-   '</h3><div class="ds-swatches">'+
-   DS_GRADS.map(function(p,i){
-    return '<button class="ds-grad" style="background:linear-gradient(135deg,'+p[0]+","+p[1]+
-     ')" onclick="dsGradPick('+i+')">'+
-     (dsDoc.bgGradient&&dsDoc.bgColor===p[0]?"✓":"")+"</button>";}).join("")+"</div>";
- }else if(dsTab===4){
-  var cur=e?e.color:dsDoc.bgColor;
-  var rgb=[1,3,5].map(function(i){return parseInt(cur.slice(i,i+2),16)||0;});
-  h="<h3>"+(e?L("🎨 Midabka shayga la doortay","🎨 Colour of selected element")
-    :L("🎨 Midab dooro — marka hore shay taabo, ama asalka ayaa isbeddelaya",
-       "🎨 Pick a colour — tap an element first, or the background changes"))+
-   '</h3><div class="ds-swatches">'+
-   DS_PALETTE.map(function(c){
-    return '<button class="ds-sw'+(e&&e.color===c?" on":"")+'" style="background:'+c+
-     '" onclick="dsColourPick(\''+c+'\')">'+(e&&e.color===c?"✓":"")+"</button>";}).join("")+"</div>"+
-   '<div class="ds-custom"><input type="color" id="dsCustomColour" value="'+
-   (cur.length===7?cur:"#132a38")+'" onfocus="dsSnapshot()" oninput="dsApplyColour(this.value)" onchange="dsRender()">'+
-   "<span>"+L("Midabkaaga samee (custom)","Custom colour")+"</span></div>"+
-   ["R","G","B"].map(function(lb,i){
-    return '<div class="ds-rgb"><b>'+lb+'</b><input type="range" min="0" max="255" value="'+rgb[i]+
-     '" onpointerdown="dsSnapshot()" oninput="dsRgb(this,'+i+')" onchange="dsRender()"></div>';}).join("");
- }else if(dsTab===5){
-  var names=settings.english?DS_FONT_EN:DS_FONT_SO;
-  h="<h3>"+L("🔤 Font-ka qoraalka la doortay","🔤 Font of selected text")+"</h3>"+
-   names.map(function(n,i){
-    return '<button class="btn ghost left" style="font-family:'+DS_FONT_CSS[i]+
-     '" onclick="dsFontPick('+i+')">'+(e&&e.type===0&&e.font===i?"✓ ":"")+esc(n)+
-     " — Aa Bb Cc</button>";}).join("");
- }else if(dsTab===6){
-  h="<h3>"+L("📚 Layers — kan ugu horreeya waa kan ugu sarreeya",
-             "📚 Layers — first is on top")+"</h3>";
-  if(!dsDoc.elements.length)h+=tip(L("Waxba ma jiraan weli.","Nothing here yet."));
-  for(var i=dsDoc.elements.length-1;i>=0;i--)(function(idx){
-   var el=dsDoc.elements[idx];
-   h+='<div class="ds-layer'+(idx===dsSel?" on":"")+'" onclick="dsSel='+idx+';dsRender()">'+
-    '<span class="nm">'+esc(dsLayerName(el))+"</span>"+
-    '<button class="smallbtn" onclick="event.stopPropagation();dsSel='+idx+
-    ';dsSelAction(\'fwd\')" title="Bring forward">⬆</button>'+
-    '<button class="smallbtn" onclick="event.stopPropagation();dsSel='+idx+
-    ';dsSelAction(\'back\')" title="Send backward">⬇</button></div>';
-  })(i);
- }else{
-  h="<h3>"+L("⬇️ Dhoofin (Export)","⬇️ Export")+"</h3>"+
-   '<label>'+L("Magaca naqshadda","Design name")+'</label>'+
-   '<input type="text" id="dsName" value="'+esc(dsDoc.name)+'">'+
-   '<button class="btn" onclick="dsSaveDesign()">'+L("💾 Naqshadda kaydi","💾 Save design")+"</button>"+
-   '<div class="btnrow"><button class="btn ghost" onclick="dsExportImage(\'png\')">PNG</button>'+
-   '<button class="btn ghost" onclick="dsExportImage(\'jpg\')">JPG</button></div>'+
-   '<button class="btn ghost" onclick="dsExportPdf()">PDF</button>'+
-   '<button class="btn ghost" onclick="dsShare()">'+L("📤 Wadaag (WhatsApp)","📤 Share (WhatsApp)")+"</button>"+
-   tip(L("Cabbirka dhoofinta: ","Export size: ")+dsDoc.width+"×"+dsDoc.height+"px. "+
-    L("iPhone: sawirku wuu furmayaa — Share → Save Image.",
-      "iPhone: the image opens — Share → Save Image."));
- }
- return h;
-}
-function dsRgb(input,ch){
- var e=dsSelEl(),cur=e?e.color:dsDoc.bgColor;
- var rgb=[1,3,5].map(function(i){return parseInt(cur.slice(i,i+2),16)||0;});
- rgb[ch]=+input.value;
- var hex="#"+rgb.map(function(v){return("0"+v.toString(16)).slice(-2);}).join("");
- dsApplyColour(hex);
-}
+function dsToolHint(){
+ var hints={
+  move:L("Shay taabo oo jiid. Pinch = weyney/yarey. Qoraal laba jeer taabo = beddel.",
+         "Tap and drag an element. Pinch resizes. Double-tap text to edit."),
+  text:L("Canvas-ka taabo meesha qoraalka cusub.","Tap the canvas where the new text goes."),
+  shapes:L("Shape dooro Elements panel-ka, ama canvas-ka taabo si laba-jibbaar u darato.",
+           "Pick a shape in Elements, or tap the canvas to add a rectangle."),
+  brush:L("Jiid si aad u sawirto. Midab iyo brush size Properties ka beddel.",
+          "Drag to draw. Change colour and brush size in Properties."),
+  eraser:L("Brush stroke ama shay taabo si aad u tirtirto.",
+           "Tap a brush stroke or element to delete it."),
+  eyedropper:L("Meel taabo si midabkeeda u qaadato.","Tap anywhere to pick its colour."),
+  frame:L("Frame ayaa ku darmaa.","A frame is added."),
+  zoom:L("Canvas-ka taabo = zoom in. Fit = soo celi.","Tap canvas to zoom in. Fit resets."),
+  hand:L("Jiid si canvas-ka u dhaqaajiso (pan). Pinch = zoom.",
+         "Drag to pan the canvas. Pinch zooms."),
+  fill:L("Canvas-ka taabo = asalka midabka hadda.","Tap canvas to fill the background."),
+  gradient:L("Canvas-ka taabo = gradient asalka.","Tap canvas for a gradient background.")};
+ return hints[dsTool]||hints.move;}
 function dsEditorHtml(){
- var tabs=[["🧩","Elements","Elements"],["✏️","Qoraal","Text"],["🖼️","Sawirro","Uploads"],
-  ["🌈","Asal","Background"],["🎨","Midab","Colour"],["🔤","Font","Font"],
-  ["📚","Layers","Layers"],["⬇️","Dhoofin","Export"]];
  var e=dsSelEl();
- var tools="";
- if(e){
-  tools='<div class="ds-tools">'+
-   (e.type===0?'<button class="smallbtn" onclick="dsEditText()">✏️ '+L("Beddel","Edit")+"</button>":"")+
-   '<button class="smallbtn" onclick="dsSelAction(\'small\')">➖</button>'+
-   '<button class="smallbtn" onclick="dsSelAction(\'big\')">➕</button>'+
-   '<button class="smallbtn" onclick="dsSelAction(\'rot\')">🔄 '+L("Wareeji","Rotate")+"</button>"+
-   '<button class="smallbtn" onclick="dsSelAction(\'dup\')">⧉ '+L("Koobbi","Duplicate")+"</button>"+
-   '<button class="smallbtn" onclick="dsSelAction(\'fwd\')">⬆ '+L("Horay","Forward")+"</button>"+
-   '<button class="smallbtn" onclick="dsSelAction(\'back\')">⬇ '+L("Dib","Backward")+"</button>"+
-   '<button class="smallbtn red" onclick="dsSelAction(\'del\')">🗑 '+L("Tirtir","Delete")+"</button></div>";
- }
- return '<div class="ds-topbar"><button class="smallbtn" style="margin:0" onclick="dsInEditor=false;dsRender()">← '+
-  L("Dib","Back")+'</button><span class="ttl">🎨 '+esc(dsDoc.name)+"</span>"+
-  '<button class="smallbtn" style="margin:0" onclick="dsUndoAction()">↩ '+L("Soo celi","Undo")+"</button>"+
-  '<button class="smallbtn" style="margin:0" onclick="dsTab=7;dsRender()">💾 '+L("Kaydi","Save")+"</button></div>"+
-  '<div class="ds-editor"><div class="ds-stage"><div class="ds-canvaswrap">'+
-  '<canvas id="dsCanvas" width="'+dsDoc.width+'" height="'+dsDoc.height+'"></canvas></div>'+
-  tools+
-  tip(L("Shay taabo si aad u doorato, jiid si aad u dhaqaajiso. Pinch ama ➖/➕ waa weyney/yarey. Qoraal laba jeer taabo si aad u beddesho.",
-        "Tap an element to select it, drag to move. Pinch or ➖/➕ resizes. Double-tap text to edit."))+
-  '</div><div class="ds-side"><div class="ds-tabs">'+
-  tabs.map(function(t,i){
-   return '<button class="ds-tab'+(dsTab===i?" on":"")+'" onclick="dsTab='+i+';dsRender()">'+
-    t[0]+" "+esc(settings.english?t[2]:t[1])+"</button>";}).join("")+"</div>"+
-  '<div class="ds-panel">'+dsPanelHtml()+"</div></div></div>";
+ return '<div class="ds-pro">'+dsMenuHtml()+
+  '<div class="ds-pro-main'+(dsPanelOpen?"":" panelclosed")+'">'+
+  dsToolbarHtml()+
+  '<div class="ds-stage"><div class="ds-viewport" id="dsViewport">'+
+  (dsRulers?'<div class="ds-ruler ds-ruler-top"></div><div class="ds-ruler ds-ruler-left"></div>':"")+
+  '<canvas id="dsCanvas" width="'+dsDoc.width+'" height="'+dsDoc.height+'"></canvas>'+
+  '</div><div class="ds-statusbar"><span>'+dsDoc.width+"×"+dsDoc.height+"px</span>"+
+  "<span>"+(e?esc(dsLayerName(e))+(e.locked?" 🔒":"")+(e.visible===false?" 🙈":""):
+   L("Waxba ma dooran","Nothing selected"))+"</span>"+
+  '<span class="ds-hint">'+esc(dsToolHint())+"</span></div></div>"+
+  dsSideHtml()+
+  "</div></div>";
 }
 function designHtml(){return dsInEditor&&dsDoc?dsEditorHtml():dsGalleryHtml();}
-/* ---------- canvas pointer handling (drag + pinch, page zoom stays locked) ---------- */
+/* ---------- canvas pointer handling: tools, drag, pinch, pan, wheel ---------- */
 function dsInitCanvas(){
  var cv=document.getElementById("dsCanvas");
  if(!cv||!dsDoc)return;
- dsDraw();
- var pointers={},drag=null,pinch=null,lastTap=0,lastTapIdx=-1;
+ dsDraw();dsApplyView();
+ var pointers={},drag=null,pinch=null,pan=null,brushPts=null;
+ var lastTap=0,lastTapIdx=-1,lockedWarned=false;
  function pos(ev){var r=cv.getBoundingClientRect();
   return{x:(ev.clientX-r.left)*dsDoc.width/r.width,
-         y:(ev.clientY-r.top)*dsDoc.height/r.height};}
+         y:(ev.clientY-r.top)*dsDoc.height/r.height,
+         sx:ev.clientX,sy:ev.clientY};}
+ cv.addEventListener("wheel",function(ev){
+  ev.preventDefault();
+  dsZoomBy(ev.deltaY<0?1.12:0.89);
+ },{passive:false});
  cv.addEventListener("pointerdown",function(ev){
   ev.preventDefault();
+  if(dsMenu){dsMenu=null;dsRender();return;}
   try{cv.setPointerCapture(ev.pointerId);}catch(e){}
   pointers[ev.pointerId]=pos(ev);
   var ids=Object.keys(pointers);
-  if(ids.length===2&&dsSelEl()&&drag){
+  if(ids.length===2){
    var a=pointers[ids[0]],b=pointers[ids[1]];
-   pinch={d:Math.hypot(a.x-b.x,a.y-b.y),w:dsSelEl().w,h:dsSelEl().h,
-          cx:dsSelEl().x+dsSelEl().w/2,cy:dsSelEl().y+dsSelEl().h/2};
-   drag=null;return;}
-  var p=pos(ev),idx=dsHitTest(p.x,p.y);
-  var now=Date.now();
+   var dist=Math.hypot(a.sx-b.sx,a.sy-b.sy);
+   if(dsTool==="move"&&dsSelEl()&&drag&&!dsSelEl().locked){
+    pinch={mode:"resize",d:Math.hypot(a.x-b.x,a.y-b.y),
+     w:dsSelEl().w,h:dsSelEl().h,
+     cx:dsSelEl().x+dsSelEl().w/2,cy:dsSelEl().y+dsSelEl().h/2};
+   }else{
+    pinch={mode:"view",d:dist,zoom:dsView.zoom,
+     panX:dsView.panX,panY:dsView.panY,
+     mx:(a.sx+b.sx)/2,my:(a.sy+b.sy)/2};}
+   drag=null;pan=null;brushPts=null;dsTempBrush=null;
+   return;}
+  var p=pos(ev);
+  if(dsTool==="hand"){pan={sx:p.sx,sy:p.sy,panX:dsView.panX,panY:dsView.panY};return;}
+  if(dsTool==="zoom"){dsZoomBy(ev.altKey?0.75:1.33);return;}
+  if(dsTool==="brush"){
+   dsSnapshot();brushPts=[[p.x,p.y]];
+   dsTempBrush=dsBrushEl(brushPts,dsBrushColor,dsBrushSize);dsDraw();return;}
+  if(dsTool==="eraser"){
+   if(dsEraseAt(p.x,p.y)>=0)dsRender();return;}
+  if(dsTool==="eyedropper"){dsEyedropAt(p.x,p.y);dsRender();return;}
+  if(dsTool==="fill"){dsFillAt();dsRender();return;}
+  if(dsTool==="gradient"){dsGradientAt();dsRender();return;}
+  if(dsTool==="text"){dsAddText(2,p.x,p.y);return;}
+  if(dsTool==="shapes"){
+   var ew=Math.min(320,dsDoc.width*0.38),eh=Math.min(320,dsDoc.height*0.3);
+   dsAddElement(dsShape(0,p.x-ew/2,p.y-eh/2,ew,eh,dsCurrentColor));return;}
+  /* move tool */
+  var idx=dsHitTest(p.x,p.y),now=Date.now();
   if(idx>=0&&idx===lastTapIdx&&now-lastTap<350&&dsDoc.elements[idx].type===0){
    dsSel=idx;lastTap=0;dsEditText();return;}
   lastTap=now;lastTapIdx=idx;
-  if(idx>=0){dsSel=idx;dsSnapshot();
-   drag={dx:p.x-dsDoc.elements[idx].x,dy:p.y-dsDoc.elements[idx].y,moved:false};
-   dsDraw();}
-  else if(dsSel!==-1){dsSel=-1;dsRender();}
+  if(idx>=0){
+   var wasSel=dsSel===idx;dsSel=idx;
+   var el=dsDoc.elements[idx];
+   if(el.locked){
+    if(!lockedWarned){dsLockedToast();lockedWarned=true;}
+    dsRender();return;}
+   dsSnapshot();
+   drag={dx:p.x-el.x,dy:p.y-el.y,moved:false};
+   if(!wasSel)dsRender();else dsDraw();
+  }else if(dsSel!==-1){dsSel=-1;dsRender();}
+  else pan={sx:p.sx,sy:p.sy,panX:dsView.panX,panY:dsView.panY};
  });
  cv.addEventListener("pointermove",function(ev){
   if(!pointers[ev.pointerId])return;
   pointers[ev.pointerId]=pos(ev);
-  var ids=Object.keys(pointers);
-  if(pinch&&ids.length>=2&&dsSelEl()){
+  var ids=Object.keys(pointers),p=pos(ev);
+  if(pinch&&ids.length>=2){
    var a=pointers[ids[0]],b=pointers[ids[1]];
-   var d=Math.hypot(a.x-b.x,a.y-b.y);
-   if(pinch.d>0){var f=Math.max(0.1,Math.min(6,d/pinch.d)),e=dsSelEl();
-    e.w=Math.max(24,pinch.w*f);e.h=Math.max(16,pinch.h*f);
-    e.x=pinch.cx-e.w/2;e.y=pinch.cy-e.h/2;dsDraw();}
+   if(pinch.mode==="resize"&&dsSelEl()){
+    var d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(pinch.d>0){var f=Math.max(0.1,Math.min(6,d/pinch.d)),e=dsSelEl();
+     if(dsResizeElement(dsSel,pinch.w*f,pinch.h*f)){
+      e.x=pinch.cx-e.w/2;e.y=pinch.cy-e.h/2;}
+     dsDraw();}
+   }else if(pinch.mode==="view"){
+    var dist=Math.hypot(a.sx-b.sx,a.sy-b.sy);
+    if(pinch.d>0){
+     dsView.zoom=dsClamp(pinch.zoom*dist/pinch.d,0.15,8,1);
+     dsView.panX=pinch.panX+((a.sx+b.sx)/2-pinch.mx);
+     dsView.panY=pinch.panY+((a.sy+b.sy)/2-pinch.my);
+     dsApplyView();}}
    return;}
-  if(drag&&dsSelEl()){var p=pos(ev),e2=dsSelEl();
-   e2.x=p.x-drag.dx;e2.y=p.y-drag.dy;drag.moved=true;dsDraw();}
+  if(brushPts){
+   var last=brushPts[brushPts.length-1];
+   if(Math.hypot(p.x-last[0],p.y-last[1])>4){
+    brushPts.push([p.x,p.y]);
+    dsTempBrush=dsBrushEl(brushPts,dsBrushColor,dsBrushSize);dsDraw();}
+   return;}
+  if(pan){
+   dsView.panX=pan.panX+(p.sx-pan.sx);
+   dsView.panY=pan.panY+(p.sy-pan.sy);
+   dsApplyView();return;}
+  if(drag&&dsSelEl()){
+   if(dsMoveElement(dsSel,p.x-drag.dx,p.y-drag.dy))drag.moved=true;
+   dsDraw();}
  });
  function up(ev){
   delete pointers[ev.pointerId];
-  if(pinch&&Object.keys(pointers).length<2){pinch=null;dsAutosave();}
-  if(drag){if(!drag.moved&&dsUndo.length)dsUndo.pop();drag=null;dsAutosave();dsRender();}
+  if(pinch&&Object.keys(pointers).length<2){pinch=null;dsAutosave();dsRender();}
+  if(brushPts){
+   var pts=brushPts;brushPts=null;dsTempBrush=null;
+   if(dsUndo.length)dsUndo.pop(); /* dsAddBrushStroke snapshots itself */
+   dsAddBrushStroke(pts,dsBrushColor,dsBrushSize);
+   dsRender();return;}
+  if(pan){pan=null;return;}
+  if(drag){if(!drag.moved&&dsUndo.length)dsUndo.pop();
+   drag=null;dsAutosave();dsRender();}
  }
  cv.addEventListener("pointerup",up);
  cv.addEventListener("pointercancel",up);
